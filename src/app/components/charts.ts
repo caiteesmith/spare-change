@@ -1,5 +1,5 @@
 // Small SVG charts that replace the Plotly figures. Hover titles stand in for Plotly tooltips.
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { money0f, monthYearShort } from '../core/format';
 
 export interface Segment { label: string; value: number; color: string }
@@ -37,28 +37,27 @@ export class StackBar {
   fmt = money0f;
 }
 
-/** Donut with center total (spending_mix_donut). */
+/** Donut with center total (spending_mix_donut). Slices are real ring-segment paths, eased in JS, so they always meet exactly. */
 @Component({
   selector: 'app-donut',
   template: `
     <div class="wrap">
       <svg viewBox="0 0 120 120" role="img" [attr.aria-label]="title()">
         @if (arcs().length === 0) {
-          <circle cx="60" cy="60" r="44" fill="none" stroke="var(--rule-2)" stroke-width="18" />
+          <circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="18" />
         }
         @for (a of arcs(); track a.label) {
-          <circle cx="60" cy="60" r="44" fill="none" [attr.stroke]="a.color" stroke-width="18" class="arc"
+          <path class="arc" [attr.d]="a.d" [attr.fill]="a.color"
             [class.dim]="hover() && hover() !== a.label" [class.lift]="hover() === a.label"
-            [style.stroke-dasharray]="a.dash" [style.stroke-dashoffset]="a.offset" transform="rotate(-90 60 60)"
             (mouseenter)="hover.set(a.label)" (mouseleave)="hover.set(null)">
             <title>{{ a.label }}: {{ fmt(a.value) }} ({{ a.pct }}%)</title>
-          </circle>
+          </path>
         }
         <text x="60" y="57" text-anchor="middle" class="t1">{{ fmt(total()) }}</text>
         <text x="60" y="71" text-anchor="middle" class="t2">per month</text>
       </svg>
       <ul>
-        @for (a of arcs(); track a.label) {
+        @for (a of legend(); track a.label) {
           <li [class.dim]="hover() && hover() !== a.label" (mouseenter)="hover.set(a.label)" (mouseleave)="hover.set(null)">
             <i [style.background]="a.color"></i><span>{{ a.label }}</span><b>{{ hover() === a.label ? fmt(a.value) : a.pct + '%' }}</b>
           </li>
@@ -70,38 +69,86 @@ export class StackBar {
   `,
   styles: `
     .wrap { display: flex; gap: 16px; align-items: center; }
-    svg { width: 124px; flex: none; }
+    svg { width: 124px; flex: none; overflow: visible; }
     .t1 { font: 600 13px var(--font-num); fill: var(--ink); }
     .t2 { font-size: 8px; fill: var(--ink-3); }
     ul { list-style: none; margin: 0; padding: 0; font-size: 13px; flex: 1; min-width: 0; }
-    li { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+    li { display: flex; align-items: center; gap: 6px; padding: 2px 0; transition: opacity .2s; cursor: default; }
     li span { flex: 1; color: var(--ink-2); }
     i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
-    .arc { transition: stroke-dasharray .6s var(--ease-out), stroke-dashoffset .6s var(--ease-out), opacity .2s, stroke-width .2s; cursor: pointer; }
+    .arc { transform-origin: 60px 60px; transition: opacity .2s, transform .25s var(--ease-spring); cursor: pointer; }
     .arc.dim, li.dim { opacity: .3; }
-    .arc.lift { stroke-width: 22; }
-    li { transition: opacity .2s; cursor: default; }
+    .arc.lift { transform: scale(1.06); }
   `,
 })
 export class Donut {
-  readonly hover = signal<string | null>(null);
   readonly segments = input.required<Segment[]>();
   readonly title = input('Breakdown');
-  readonly total = computed(() => this.segments().reduce((t, s) => t + Math.max(0, s.value), 0));
-  readonly arcs = computed(() => {
-    const C = 2 * Math.PI * 44;
-    const total = this.total();
-    let acc = 0;
-    return this.segments()
-      .filter((s) => s.value > 0)
-      .map((s) => {
-        const len = (s.value / total) * C;
-        const arc = { ...s, dash: `${len} ${C - len}`, offset: -acc, pct: Math.round((s.value / total) * 100) };
-        acc += len;
-        return arc;
-      });
-  });
+  readonly hover = signal<string | null>(null);
   fmt = money0f;
+
+  private readonly target = computed(() => this.segments().filter((s) => s.value > 0));
+  readonly total = computed(() => this.target().reduce((t, s) => t + s.value, 0));
+  /** Values on screen, eased toward the real ones so slices grow and shrink together. */
+  private readonly shown = signal<Record<string, number>>({});
+
+  readonly legend = computed(() => {
+    const total = this.total();
+    return this.target().map((s) => ({ ...s, pct: Math.round((s.value / total) * 100) }));
+  });
+
+  readonly arcs = computed(() => {
+    const shown = this.shown();
+    const segs = this.target().map((s) => ({ ...s, v: shown[s.label] ?? 0 })).filter((s) => s.v > 0);
+    const total = segs.reduce((t, s) => t + s.v, 0);
+    const realTotal = this.total();
+    let a0 = 0;
+    return segs.map((s) => {
+      const sweep = (s.v / total) * Math.PI * 2;
+      const arc = { ...s, d: ringPath(a0, a0 + sweep), pct: Math.round((s.value / realTotal) * 100) };
+      a0 += sweep;
+      return arc;
+    });
+  });
+
+  private raf = 0;
+
+  constructor() {
+    const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    effect(() => {
+      const goal: Record<string, number> = {};
+      for (const s of this.target()) goal[s.label] = s.value;
+      const from = untracked(this.shown);
+      cancelAnimationFrame(this.raf);
+      if (reduce || Object.keys(from).length === 0) {
+        this.shown.set(goal);
+        return;
+      }
+      const keys = new Set([...Object.keys(from), ...Object.keys(goal)]);
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const p = Math.min(1, (now - t0) / 600);
+        const e = 1 - (1 - p) ** 3;
+        const next: Record<string, number> = {};
+        for (const k of keys) next[k] = (from[k] ?? 0) + ((goal[k] ?? 0) - (from[k] ?? 0)) * e;
+        this.shown.set(p === 1 ? goal : next);
+        if (p < 1) this.raf = requestAnimationFrame(step);
+      };
+      this.raf = requestAnimationFrame(step);
+    });
+    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.raf));
+  }
+}
+
+/** A ring segment from angle a0 to a1 (radians, 0 = 12 o'clock, clockwise), radius 35 to 53. */
+function ringPath(a0: number, a1: number): string {
+  const R = 53;
+  const r = 35;
+  // A full ring can't be one arc; split it in two.
+  if (a1 - a0 >= Math.PI * 2 - 1e-6) return ringPath(0, Math.PI) + ' ' + ringPath(Math.PI, Math.PI * 2);
+  const pt = (rad: number, a: number) => [60 + rad * Math.sin(a), 60 - rad * Math.cos(a)].map((n) => n.toFixed(3)).join(' ');
+  const large = a1 - a0 > Math.PI ? 1 : 0;
+  return `M${pt(R, a0)} A${R} ${R} 0 ${large} 1 ${pt(R, a1)} L${pt(r, a1)} A${r} ${r} 0 ${large} 0 ${pt(r, a0)}Z`;
 }
 
 export interface HBarItem { label: string; value: number; note?: string; color?: string }

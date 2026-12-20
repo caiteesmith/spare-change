@@ -1,5 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NAME_MAX, ProfileService } from '../core/profile.service';
 import { SupabaseService } from '../core/supabase.service';
 
 @Component({
@@ -8,6 +9,15 @@ import { SupabaseService } from '../core/supabase.service';
   template: `
     @if (sb.user(); as user) {
       <p class="who">Logged in as <b>{{ user.email }}</b></p>
+      <form class="name" (ngSubmit)="saveName()">
+        <label class="field">What should we call you?
+          <span class="row">
+            <input type="text" name="nameDraft" [(ngModel)]="nameDraft" [maxlength]="max" autocomplete="given-name" placeholder="First name" />
+            <button class="btn" type="submit" [disabled]="busy() || nameDraft.trim() === profile.name()">Save</button>
+          </span>
+        </label>
+        @if (nameMsg()) { <p class="msg small" [class.error]="isError()">{{ nameMsg() }}</p> }
+      </form>
       <button class="btn full" (click)="sb.signOut()">Log out</button>
     } @else {
       <form (ngSubmit)="submit()">
@@ -16,6 +26,9 @@ import { SupabaseService } from '../core/supabase.service';
           <button type="button" [class.on]="mode() === 'signup'" (click)="mode.set('signup'); message.set('')">Sign up</button>
         </div>
         <p class="small muted">An account lets you save your numbers and pick up where you left off.</p>
+        @if (mode() === 'signup') {
+          <label class="field">First name (optional) <input type="text" name="firstName" [(ngModel)]="firstName" [maxlength]="max" autocomplete="given-name" /></label>
+        }
         <label class="field">Email <input type="email" name="email" [(ngModel)]="email" required autocomplete="email" /></label>
         <label class="field">Password
           <input type="password" name="password" [(ngModel)]="password" required minlength="6"
@@ -34,6 +47,9 @@ import { SupabaseService } from '../core/supabase.service';
     form { display: grid; gap: 10px; }
     .wide { display: grid; grid-template-columns: 1fr 1fr; }
     p { margin: 0; }
+    .name { margin-bottom: 12px; gap: 6px; }
+    .row { display: flex; gap: 8px; }
+    .row input { flex: 1; min-width: 0; }
   `,
 })
 export class AccountPanel {
@@ -42,8 +58,35 @@ export class AccountPanel {
   readonly busy = signal(false);
   readonly message = signal('');
   readonly isError = signal(false);
+  readonly profile = inject(ProfileService);
+  readonly nameMsg = signal('');
+  readonly max = NAME_MAX;
   email = '';
   password = '';
+  firstName = '';
+  nameDraft = '';
+
+  constructor() {
+    // Keep the field showing the saved name (it arrives after login).
+    effect(() => {
+      this.nameDraft = this.profile.name();
+    });
+  }
+
+  async saveName() {
+    this.busy.set(true);
+    this.nameMsg.set('');
+    try {
+      await this.profile.setName(this.nameDraft);
+      this.isError.set(false);
+      this.nameMsg.set(this.nameDraft.trim() ? `Nice to meet you, ${this.nameDraft.trim()}!` : 'Name removed.');
+    } catch (e) {
+      this.isError.set(true);
+      this.nameMsg.set(`Couldn't save your name: ${(e as Error).message}`);
+    } finally {
+      this.busy.set(false);
+    }
+  }
 
   async submit() {
     this.busy.set(true);
@@ -53,7 +96,7 @@ export class AccountPanel {
         await this.sb.signIn(this.email, this.password);
         this.password = '';
       } else {
-        const needsConfirm = await this.sb.signUp(this.email, this.password);
+        const needsConfirm = await this.sb.signUp(this.email, this.password, this.firstName);
         this.isError.set(false);
         this.message.set(needsConfirm ? 'Check your email to confirm your account, then log in.' : 'Account created.');
         this.password = '';

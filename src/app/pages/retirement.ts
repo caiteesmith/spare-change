@@ -7,6 +7,7 @@ import { money0f, num } from '../core/format';
 import { PfStore } from '../core/pf-store.service';
 import { projectAt } from '../core/retirement';
 import { RetirementState, RetirementStore } from '../core/retirement-store.service';
+import { ProfileService } from '../core/profile.service';
 import { SupabaseService } from '../core/supabase.service';
 
 type NumKey = { [K in keyof RetirementState]: RetirementState[K] extends number ? K : never }[keyof RetirementState];
@@ -21,6 +22,7 @@ export class RetirementPage {
   readonly store = inject(RetirementStore);
   readonly pf = inject(PfStore);
   readonly sb = inject(SupabaseService);
+  readonly profile = inject(ProfileService);
   readonly s = this.store.state;
   readonly money = money0f;
   readonly thisYear = new Date().getFullYear();

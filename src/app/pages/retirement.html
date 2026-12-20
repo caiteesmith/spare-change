@@ -95,7 +95,7 @@
             <h3>Add your take-home pay to see your outlook</h3>
             <p>Retiring at {{ s().retireAge }}, your savings could support about <b>{{ money(r.sustainableIncome) }} a month</b> until age {{ s().planToAge }}.</p>
           } @else if (r.onTrack) {
-            <h3>You're on track</h3>
+            <h3>{{ profile.name() ? 'You’re on track, ' + profile.name() + '!' : 'You’re on track' }}</h3>
             <p>Retiring at {{ s().retireAge }}, you could spend about <b>{{ money(r.sustainableIncome) }} a month</b> until age {{ s().planToAge }},
               more than your goal of {{ money(r.targetIncome) }}.</p>
           } @else {

@@ -26,8 +26,9 @@ export class SupabaseService {
   }
 
   /** Returns true when the account still needs its email confirmed. */
-  async signUp(email: string, password: string): Promise<boolean> {
-    const { data, error } = await this.client.auth.signUp({ email, password });
+  async signUp(email: string, password: string, firstName = ''): Promise<boolean> {
+    const name = firstName.trim();
+    const { data, error } = await this.client.auth.signUp({ email, password, options: name ? { data: { first_name: name } } : undefined });
     if (error) throw error;
     return !data.session;
   }
@@ -36,6 +37,15 @@ export class SupabaseService {
   async sendFeatureRequest(req: { area: string; title: string; details: string; email: string | null }): Promise<void> {
     const { error } = await this.client.from('feature_requests').insert({ ...req, user_id: this.user()?.id ?? null });
     if (error) throw error;
+  }
+
+  /** Saves the account's first name on the user record, so there's no extra table. */
+  async setFirstName(firstName: string): Promise<void> {
+    const { data, error } = await this.client.auth.updateUser({ data: { first_name: firstName } });
+    if (error) throw error;
+    // updateUser fires USER_UPDATED, but set it now so the page doesn't wait on the event.
+    const s = this.session();
+    if (s && data.user) this.session.set({ ...s, user: data.user });
   }
 
   async signOut(): Promise<void> {

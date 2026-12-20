@@ -3,22 +3,24 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { money0f } from './format';
 import { PfStore } from './pf-store.service';
+import { ProfileService, withName } from './profile.service';
 import { ToastService } from './toast.service';
 
 export interface Step { key: string; label: string; done: boolean; anchor: string; color: string }
 
-const CHEERS: Record<string, string> = {
-  income: "Income's in. Nice start!",
-  fixed: 'Fixed bills done. Those are the big ones.',
-  essentials: 'Essentials covered. Over halfway there.',
-  fun: 'Fun money counts too. Good call including it.',
-  saving: 'Paying yourself first. Future you says thanks.',
+const CHEERS: Record<string, (name: string) => string> = {
+  income: (n) => `Income's in. ${withName('Nice start', n, '!')}`,
+  fixed: () => 'Fixed bills done. Those are the big ones.',
+  essentials: (n) => `Essentials covered. ${withName('Over halfway there', n, '!')}`,
+  fun: () => 'Fun money counts too. Good call including it.',
+  saving: () => 'Paying yourself first. Future you says thanks.',
 };
 
 @Injectable({ providedIn: 'root' })
 export class CoachService {
   private readonly store = inject(PfStore);
   private readonly toast = inject(ToastService);
+  private readonly profile = inject(ProfileService);
 
   readonly steps = computed<Step[]>(() => {
     const m = this.store.metrics();
@@ -58,14 +60,15 @@ export class CoachService {
         if (complete && !prev.complete) {
           this.completeBurst.update((n) => n + 1);
           if (remaining > 0) this.spareBurst.update((n) => n + 1);
-          this.toast.show(remaining >= 0 ? `Budget complete! You've got ${money0f(remaining)} of spare change.` : 'Budget complete! Now we can see exactly where to adjust.');
+          const name = this.profile.name();
+          this.toast.show(remaining >= 0 ? `${withName('Good job', name, '!')} Budget complete, with ${money0f(remaining)} of spare change.` : 'Budget complete! Now we can see exactly where to adjust.');
           return;
         }
         const newlyDone = steps.find((s) => s.done && !prev.done[s.key]);
         if (newlyDone) {
           this.justDone.set(newlyDone.key);
           setTimeout(() => this.justDone.set(null), 700);
-          this.toast.show(CHEERS[newlyDone.key]);
+          this.toast.show(CHEERS[newlyDone.key](this.profile.name()));
         }
         if (hasIncome && prev.remaining <= 0 && remaining > 0) {
           this.spareBurst.update((n) => n + 1);

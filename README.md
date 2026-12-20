@@ -50,9 +50,9 @@ src/app/
 
 ## Setup
 
-1. `npm install`
+1. Use Node 24 (`nvm use` reads `.nvmrc`), then `npm install`
 2. Put the Supabase URL and anon/publishable key from the old Streamlit secrets (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) in `src/environments/environment.ts`.
-3. `npm start` and open http://localhost:4200
+3. `npm run dev` (or `npm start`) and open http://localhost:4200
 
 The app reuses the existing `pf_state` and `mtg_state` tables (one row per user: `user_id`, `data` jsonb) and reads and writes the same JSON shape the Streamlit app did, so saved data carries over with no migration.
 

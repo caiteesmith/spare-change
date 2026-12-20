@@ -28,8 +28,8 @@ import { SupabaseService } from './core/supabase.service';
         <a routerLink="/budget" routerLinkActive="on">Budget</a>
         <a routerLink="/net-worth" routerLinkActive="on">Net Worth</a>
         <a routerLink="/debt" routerLinkActive="on">Debt</a>
-        <a routerLink="/mortgage" routerLinkActive="on">Mortgage Payoff</a>
         <a routerLink="/retirement" routerLinkActive="on">Retirement</a>
+        <a routerLink="/mortgage" routerLinkActive="on">Mortgage Payoff</a>
         <a routerLink="/about" routerLinkActive="on">About</a>
       </nav>
 
@@ -75,8 +75,8 @@ import { SupabaseService } from './core/supabase.service';
             <a routerLink="/budget">Budget</a>
             <a routerLink="/net-worth">Net Worth</a>
             <a routerLink="/debt">Debt</a>
-            <a routerLink="/mortgage">Mortgage Payoff</a>
             <a routerLink="/retirement">Retirement</a>
+            <a routerLink="/mortgage">Mortgage Payoff</a>
           </div>
           <div>
             <h4>SpareChange</h4>

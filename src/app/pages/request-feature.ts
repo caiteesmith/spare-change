@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { REPO_URL } from '../core/links';
 import { SupabaseService } from '../core/supabase.service';
 
-const AREAS = ['Budget', 'Overview', 'Net Worth', 'Debt', 'Mortgage Payoff', 'Something new'];
+const AREAS = ['Budget', 'Overview', 'Net Worth', 'Debt', 'Mortgage Payoff', 'Retirement', 'Something new'];
 
 @Component({
   selector: 'app-request-feature',

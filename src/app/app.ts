@@ -30,7 +30,6 @@ import { SupabaseService } from './core/supabase.service';
         <a routerLink="/debt" routerLinkActive="on">Debt</a>
         <a routerLink="/retirement" routerLinkActive="on">Retirement</a>
         <a routerLink="/mortgage" routerLinkActive="on">Mortgage Payoff</a>
-        <a routerLink="/about" routerLinkActive="on">About</a>
       </nav>
 
       <div class="right">

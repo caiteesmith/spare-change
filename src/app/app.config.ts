@@ -3,12 +3,12 @@ import { provideRouter, Routes, withComponentInputBinding, withInMemoryScrolling
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'overview' },
-  { path: 'overview', title: 'Spare Change', loadComponent: () => import('./pages/overview').then((m) => m.OverviewPage) },
-  { path: 'budget', title: 'Budget · Spare Change', loadComponent: () => import('./pages/budget').then((m) => m.BudgetPage) },
-  { path: 'net-worth', title: 'Net worth · Spare Change', loadComponent: () => import('./pages/net-worth').then((m) => m.NetWorthPage) },
-  { path: 'debt', title: 'Debt · Spare Change', loadComponent: () => import('./pages/debt').then((m) => m.DebtPage) },
-  { path: 'mortgage', title: 'Mortgage payoff · Spare Change', loadComponent: () => import('./pages/mortgage').then((m) => m.MortgagePage) },
-  { path: 'about', title: 'About · Spare Change', loadComponent: () => import('./pages/about').then((m) => m.AboutPage) },
+  { path: 'overview', title: 'SpareChange', loadComponent: () => import('./pages/overview').then((m) => m.OverviewPage) },
+  { path: 'budget', title: 'Budget · SpareChange', loadComponent: () => import('./pages/budget').then((m) => m.BudgetPage) },
+  { path: 'net-worth', title: 'Net worth · SpareChange', loadComponent: () => import('./pages/net-worth').then((m) => m.NetWorthPage) },
+  { path: 'debt', title: 'Debt · SpareChange', loadComponent: () => import('./pages/debt').then((m) => m.DebtPage) },
+  { path: 'mortgage', title: 'Mortgage payoff · SpareChange', loadComponent: () => import('./pages/mortgage').then((m) => m.MortgagePage) },
+  { path: 'about', title: 'About · SpareChange', loadComponent: () => import('./pages/about').then((m) => m.AboutPage) },
   { path: 'dashboard', redirectTo: 'overview' },
   { path: '**', redirectTo: 'overview' },
 ];

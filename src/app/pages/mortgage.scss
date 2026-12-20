@@ -2,7 +2,7 @@
 .inputs { display: grid; gap: 14px; }
 .inputs details.x { margin: 0; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.results-h { margin-bottom: 12px; }
+.results-h { margin-bottom: 12px; color: var(--on-bg); }
 section > .note, section > details.x, section > .card { margin-top: 12px; }
 section > .card:first-of-type { margin-top: 0; }
 .costs { list-style: none; margin: 0; padding: 0; font-size: 14px; }
@@ -15,6 +15,6 @@ section > .card:first-of-type { margin-top: 0; }
 .sched th { position: sticky; top: 0; background: var(--paper-2); text-align: right; font-weight: 600; color: var(--ink-2); padding: 7px 10px; white-space: nowrap; }
 .sched td { text-align: right; padding: 5px 10px; border-top: 1px solid var(--rule-2); white-space: nowrap; }
 .sched th:nth-child(-n+2), .sched td:nth-child(-n+2) { text-align: left; }
-.login-hint { margin-top: 12px; }
+.login-hint { margin-top: 12px; color: var(--on-bg-2); }
 @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .two { grid-template-columns: 1fr; } }

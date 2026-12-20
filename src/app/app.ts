@@ -14,7 +14,7 @@ import { SupabaseService } from './core/supabase.service';
     <header class="bar">
       <a class="brand" routerLink="/">
         <span class="coin" aria-hidden="true">¢</span>
-        <span>Spare Change</span>
+        <span>SpareChange</span>
       </a>
 
       <nav aria-label="Pages" #nav>
@@ -63,7 +63,7 @@ import { SupabaseService } from './core/supabase.service';
     <footer>
       <p>
         Your numbers stay in this browser until you log in and press Save. Nothing here connects to a bank.
-        <a routerLink="/about">About Spare Change</a>
+        <a routerLink="/about">About SpareChange</a>
       </p>
     </footer>
   `,
@@ -72,28 +72,28 @@ import { SupabaseService } from './core/supabase.service';
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap;
       padding: 12px clamp(16px, 3.5vw, 44px);
-      background: rgba(255, 255, 255, .72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
+      background: rgba(66, 26, 180, .6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, .14);
     }
-    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--on-bg); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
     .coin {
       width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
       font: 700 16px var(--font-num); color: #fff; background: linear-gradient(135deg, #ff8a3d, #ff4f8b 55%, #8b5cf6);
     }
     nav { display: flex; gap: 2px; flex-wrap: wrap; }
     nav { gap: 4px; position: relative; }
-    nav a { position: relative; z-index: 1; white-space: nowrap; color: var(--ink-2); text-decoration: none; padding: 6px 12px; font-size: 14px; font-weight: 500; border-radius: 8px; transition: color .2s; }
-    nav a:hover { color: var(--ink); }
+    nav a { position: relative; z-index: 1; white-space: nowrap; color: var(--on-bg-2); text-decoration: none; padding: 6px 12px; font-size: 14px; font-weight: 500; border-radius: 8px; transition: color .2s; }
+    nav a:hover { color: var(--on-bg); }
     nav a.on { color: var(--ink); }
     .pill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(70, 30, 110, .14), inset 0 0 0 1px var(--line); opacity: 0; }
     .pill.ready { opacity: 1; transition: transform .45s var(--ease-spring), width .45s var(--ease-spring), opacity .2s; }
     .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-    .status { color: var(--ink-3); display: inline-flex; align-items: center; gap: 7px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4f8b; animation: breathe 2s ease-in-out infinite; }
+    .status { color: var(--on-bg-2); display: inline-flex; align-items: center; gap: 7px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #ffb25b; animation: breathe 2s ease-in-out infinite; }
     @keyframes breathe { 50% { opacity: .35; } }
     .save { display: inline-flex; align-items: center; gap: 6px; min-width: 84px; justify-content: center; }
     .save svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; animation: draw .4s .05s var(--ease-out) forwards; }
-    .save.done { color: var(--good); border-color: rgba(18, 153, 106, .4); animation: pop .35s var(--ease-spring); }
+    .save.done { color: var(--good); background: #fff; border-color: rgba(18, 153, 106, .4); animation: pop .35s var(--ease-spring); }
     .save.done:disabled { opacity: 1; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes pop { 40% { transform: scale(1.06); } }
@@ -107,10 +107,10 @@ import { SupabaseService } from './core/supabase.service';
       position: absolute; right: 0; top: calc(100% + 8px); width: 300px; padding: 16px;
       background: rgba(255, 255, 255, .95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px -16px rgba(80, 30, 120, .35);
     }
-    main { padding: 32px clamp(16px, 3.5vw, 44px) 40px; min-height: calc(100vh - 140px); }
-    footer { padding: 18px clamp(16px, 3.5vw, 44px) 28px; color: var(--ink-3); font-size: 13px; }
+    main { flex: 1; padding: 32px clamp(16px, 3.5vw, 44px) 40px; }
+    footer { padding: 16px clamp(16px, 3.5vw, 44px) 22px; color: var(--on-bg-2); font-size: 13px; border-top: 1px solid rgba(255, 255, 255, .12); }
     footer p { max-width: 1240px; margin: 0 auto; }
-    footer a { margin-left: 6px; }
+    footer a { margin-left: 6px; color: var(--on-bg); }
 
     @media (max-width: 860px) {
       .bar { gap: 10px 16px; }

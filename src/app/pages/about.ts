@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <div class="page about">
       <header class="page-head">
-        <h1>About Spare Change</h1>
+        <h1>About SpareChange</h1>
         <p>A friendly budget for everyday life, so you always know what you have left.</p>
       </header>
 
@@ -23,7 +23,7 @@ import { RouterLink } from '@angular/router';
         </ul>
         <p>Using that spreadsheet, I paid off about $20,000 of debt by mid-2025, including 3 credit cards, a consolidation loan, an auto loan, a student loan, and my financed iPhone.</p>
         <p>That clarity helped me finally qualify for a solid mortgage and buy my home in August 2025.</p>
-        <p>Spare Change is that spreadsheet, rebuilt as a cleaner, friendlier tool so you don't have to DIY it from scratch.</p>
+        <p>SpareChange is that spreadsheet, rebuilt as a cleaner, friendlier tool so you don't have to DIY it from scratch.</p>
       </div>
 
       <div class="card">

@@ -1,15 +1,17 @@
-/* Spare Change: sunset gradient (orange to pink to purple) behind dark glass. */
+/* SpareChange: bold violet page, crisp white cards, orange-to-purple accents. */
 :root {
-  --bg: #fff3ea;
-  --panel: rgba(255, 255, 255, .88);
+  --bg: #5b2ee0;
+  --on-bg: #ffffff;
+  --on-bg-2: rgba(255, 255, 255, .8);
+  --panel: #ffffff;
   --panel-solid: #ffffff;
-  --panel-2: rgba(255, 255, 255, .92);
+  --panel-2: #faf8fd;
   --sunk: rgba(70, 30, 110, .05);
   --line: rgba(70, 30, 110, .13);
   --line-2: rgba(70, 30, 110, .08);
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
-  --shadow: 0 1px 2px rgba(70, 30, 110, .08), 0 14px 34px -16px rgba(110, 40, 140, .42);
+  --shadow: 0 1px 2px rgba(30, 10, 80, .12), 0 18px 40px -18px rgba(30, 8, 90, .55);
 
   --ink: #2a1740;   /* deep plum */
   --ink-2: #554469;
@@ -21,13 +23,13 @@
   --grad: linear-gradient(100deg, #ff8a3d 0%, #ff4f8b 50%, #8b5cf6 100%);
 
   --good: #12996a;
-  --good-wash: rgba(18, 153, 106, .10);
+  --good-wash: #e2f6ed;
   --warn: #b97500;
-  --warn-wash: rgba(255, 170, 40, .14);
+  --warn-wash: #fff0d4;
   --bad: #dc3159;
-  --bad-wash: rgba(220, 49, 89, .09);
+  --bad-wash: #ffe4ea;
   --info: #3a72d6;
-  --info-wash: rgba(58, 114, 214, .09);
+  --info-wash: #e4ecfc;
 
   /* Series */
   --c-living: #a093bb;    /* lavender gray: everyday spending stays calm */
@@ -62,7 +64,7 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--bg); }
+html { background: #5b2ee0; }
 body {
   margin: 0;
   color: var(--ink);
@@ -70,16 +72,32 @@ body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
-  /* A bright sunrise: peach, pink and lavender. */
-  background:
-    radial-gradient(900px 650px at 0% 0%, rgba(255, 140, 70, .85), transparent 60%),
-    radial-gradient(800px 600px at 55% 0%, rgba(255, 85, 150, .62), transparent 60%),
-    radial-gradient(1000px 800px at 100% 20%, rgba(140, 90, 255, .72), transparent 62%),
-    radial-gradient(900px 700px at 15% 100%, rgba(255, 150, 90, .55), transparent 60%),
-    radial-gradient(900px 700px at 90% 100%, rgba(200, 90, 230, .45), transparent 60%),
-    linear-gradient(160deg, #ffd6bd 0%, #ffcde2 45%, #dfd0ff 100%);
-  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
 }
+/* The gradient lives on a fixed layer so it fills the window at any scroll position (no seam on long pages). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #6a3df0 0%, #5b2ee0 40%, #5128d4 100%);
+}
+/* Scattered coins and sparkles, faint, on its own fixed layer above the violet. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .09;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%3E%20%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%229%22%20stroke-width%3D%221.2%22/%3E%20%3Ccircle%20cx%3D%22168%22%20cy%3D%2296%22%20r%3D%2210%22/%3E%20%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2210.5%22%20stroke-width%3D%221.2%22/%3E%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22196%22%20r%3D%227%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M37.5%2034.2a4.6%204.6%200%201%200%200%207.6M34%2031.5v13%22/%3E%20%3Cpath%20d%3D%22M92%20173.6a5.3%205.3%200%201%200%200%208.8M88%20170.5v15%22/%3E%20%3Cpath%20d%3D%22M120%2040v10M115%2045h10%22/%3E%20%3Cpath%20d%3D%22M30%20122v8M26%20126h8%22/%3E%20%3Cpath%20d%3D%22M190%2020v8M186%2024h8%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22150%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2294%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22200%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%22132%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2216%22%20r%3D%221.8%22/%3E%3C/g%3E%20%3C/svg%3E");
+  background-size: 220px 220px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .55) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .55) 100%);
+}
+app-root { flex: 1; display: flex; flex-direction: column; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.015em; }
 h1 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; letter-spacing: -0.03em; }
 h2 { font-size: 19px; line-height: 1.3; }
@@ -95,7 +113,8 @@ a { color: var(--brass-hi); }
 /* ---------- Layout ---------- */
 .page { max-width: 1240px; margin: 0 auto; }
 .page-head { margin-bottom: 26px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: end; justify-content: space-between; }
-.page-head p { color: var(--ink-2); margin: 6px 0 0; max-width: 62ch; }
+.page-head h1 { color: var(--on-bg); }
+.page-head p { color: var(--on-bg-2); margin: 6px 0 0; max-width: 62ch; }
 .section { margin-top: 40px; }
 .section > h2 { margin-bottom: 4px; }
 .section > .lede { color: var(--ink-2); font-size: 15px; margin-bottom: 14px; }
@@ -107,12 +126,12 @@ a { color: var(--brass-hi); }
 @media (max-width: 640px) { .c2, .c3, .c4 { grid-template-columns: 1fr; } }
 
 /* ---------- Panels ---------- */
-.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow); }
+.card { position: relative; background: var(--panel); border: 0; border-radius: 18px; padding: 20px; box-shadow: var(--shadow); }
 .card > h3 { margin-bottom: 12px; }
 .card + .card { margin-top: 16px; }
 .eyebrow { font-size: 13px; color: var(--ink-2); font-weight: 500; margin: 0 0 6px; }
 
-details.x { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+details.x { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 details.x > summary { padding: 12px 16px; font-weight: 500; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; }
 details.x > summary::-webkit-details-marker { display: none; }
 details.x > summary::before { content: ''; width: 7px; height: 7px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(-45deg); transition: transform .25s var(--ease-spring); flex: none; }
@@ -133,7 +152,7 @@ details.x + details.x { margin-top: 10px; }
 .metrics.sm .m-value { font-size: 19px; }
 
 /* ---------- Callouts ---------- */
-.note { border-radius: 10px; padding: 11px 14px; font-size: 14px; border: 1px solid; }
+.note { border-radius: 12px; padding: 11px 14px; font-size: 14px; border: 1px solid; color: var(--ink); }
 .note p:last-child, .note ul:last-child { margin-bottom: 0; }
 .note ul { margin: 6px 0 0; padding-left: 18px; }
 .note.good { background: var(--good-wash); border-color: var(--good); }

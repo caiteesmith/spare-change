@@ -1,19 +1,18 @@
 // The whole month on one screen. Read-only; every panel links to where its numbers are edited.
-import { Component, computed, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ChangeJar, JarLayer } from '../components/change-jar';
 import { Num } from '../components/num';
 import { Donut, HBarItem, HBars, Segment } from '../components/charts';
 import { money, money0f, num, pct } from '../core/format';
 import { PfStore } from '../core/pf-store.service';
-import { NAME_MAX, ProfileService, withName } from '../core/profile.service';
+import { ProfileService, withName } from '../core/profile.service';
 import { SupabaseService } from '../core/supabase.service';
 import { monthLabel } from '../core/models';
 
 @Component({
   selector: 'app-overview',
-  imports: [RouterLink, FormsModule, ChangeJar, Donut, HBars, Num],
+  imports: [RouterLink, ChangeJar, Donut, HBars, Num],
   templateUrl: './overview.html',
   styleUrl: './overview.scss',
 })
@@ -27,31 +26,12 @@ export class OverviewPage {
   readonly month = monthLabel();
   readonly sb = inject(SupabaseService);
   readonly profile = inject(ProfileService);
-  readonly nameMax = NAME_MAX;
-  readonly editingName = signal(false);
-  readonly nameError = signal('');
-  nameDraft = '';
-
   readonly greeting = computed(() => {
     const h = new Date().getHours();
     const part = h < 5 ? 'Hi' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
     return withName(part, this.profile.name(), '');
   });
 
-  editName() {
-    this.nameDraft = this.profile.name();
-    this.nameError.set('');
-    this.editingName.set(true);
-  }
-
-  async saveName() {
-    try {
-      await this.profile.setName(this.nameDraft);
-      this.editingName.set(false);
-    } catch {
-      this.nameError.set("Couldn't save your name. Try again.");
-    }
-  }
   readonly lastSaved = computed(() => {
     const at = this.store.state().savedAt;
     if (!at) return null;

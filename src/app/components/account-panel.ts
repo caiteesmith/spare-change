@@ -27,14 +27,14 @@ import { SupabaseService } from '../core/supabase.service';
         </div>
         <p class="small muted">An account lets you save your numbers and pick up where you left off.</p>
         @if (mode() === 'signup') {
-          <label class="field">First name (optional) <input type="text" name="firstName" [(ngModel)]="firstName" [maxlength]="max" autocomplete="given-name" /></label>
+          <label class="field">First name <input type="text" name="firstName" [(ngModel)]="firstName" required [maxlength]="max" autocomplete="given-name" /></label>
         }
         <label class="field">Email <input type="email" name="email" [(ngModel)]="email" required autocomplete="email" /></label>
         <label class="field">Password
           <input type="password" name="password" [(ngModel)]="password" required minlength="6"
             [attr.autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'" />
         </label>
-        <button class="btn primary full" type="submit" [disabled]="busy()">
+        <button class="btn primary full" type="submit" [disabled]="busy() || (mode() === 'signup' && !firstName.trim())">
           {{ mode() === 'login' ? 'Log in' : 'Create account' }}
         </button>
         @if (message()) { <p class="msg small" [class.error]="isError()">{{ message() }}</p> }

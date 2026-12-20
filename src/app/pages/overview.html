@@ -1,20 +1,7 @@
 <div class="page">
   <header class="page-head">
     <div>
-      <div class="hello">
-        @if (editingName()) {
-          <form class="name-form" (ngSubmit)="saveName()">
-            <label class="sr" for="hello-name">Your first name</label>
-            <input id="hello-name" type="text" name="nameDraft" [(ngModel)]="nameDraft" [maxlength]="nameMax" placeholder="Your first name" autocomplete="given-name" autofocus />
-            <button class="btn sm" type="submit">Save</button>
-            <button class="btn quiet sm" type="button" (click)="editingName.set(false)">Cancel</button>
-            @if (nameError()) { <span class="err">{{ nameError() }}</span> }
-          </form>
-        } @else {
-          <span class="greet" animate.enter="greet-in">{{ greeting() }}!</span>
-          <button class="name-btn" type="button" (click)="editName()">{{ profile.name() ? 'Edit name' : 'What should we call you?' }}</button>
-        }
-      </div>
+      <p class="greet" animate.enter="greet-in">{{ greeting() }}!</p>
       <h1>{{ month }}</h1>
       <p class="saved">
         @if (store.loading()) { Loading your saved numbers… }

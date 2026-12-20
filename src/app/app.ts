@@ -72,7 +72,7 @@ import { SupabaseService } from './core/supabase.service';
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap;
       padding: 12px clamp(16px, 3.5vw, 44px);
-      background: rgba(255, 255, 255, .55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, .72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
     .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }

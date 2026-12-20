@@ -132,7 +132,7 @@ import { PfStore } from '../core/pf-store.service';
     .totals li b { font-weight: 500; }
     .totals li.out b::before { content: '−'; color: var(--ink-3); margin-right: 3px; }
     .totals i { width: 8px; height: 8px; border-radius: 50%; }
-    .spare { transition: background .3s, border-color .3s; margin: 14px 0 16px; padding: 14px; border: 1px solid rgba(214, 177, 94, .3); border-radius: 12px; background: var(--accent-wash); display: grid; }
+    .spare { transition: background .3s, border-color .3s; margin: 14px 0 16px; padding: 14px; border: 1px solid rgba(255, 178, 91, .35); border-radius: 12px; background: var(--accent-wash); display: grid; }
     .spare span { color: var(--ink-2); font-size: 13px; }
     .spare b { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--gold-hi); }
     .spare small { color: var(--ink-2); font-size: 13px; }

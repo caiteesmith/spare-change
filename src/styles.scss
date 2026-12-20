@@ -1,9 +1,9 @@
-/* Spare Change: Ministry palette (bottle green, black, gold), modern and flat. */
+/* Spare Change: sunset gradient (orange to pink to purple) behind dark glass. */
 :root {
-  --bg: #050706;
-  --panel: rgba(17, 20, 19, .72);
-  --panel-solid: #111413;
-  --panel-2: rgba(30, 34, 32, .8);
+  --bg: #140b24;
+  --panel: rgba(20, 12, 34, .74);
+  --panel-solid: #170e28;
+  --panel-2: rgba(36, 24, 56, .82);
   --sunk: rgba(0, 0, 0, .35);
   --line: rgba(255, 255, 255, .08);
   --line-2: rgba(255, 255, 255, .05);
@@ -14,10 +14,10 @@
   --ink-2: #a9b5ad;
   --ink-3: #6f7d74;
 
-  --gold: #d6b15e;
-  --gold-hi: #e9cc85;
-  --gold-ink: #1a1405;
-  --green: #2f8f6a;
+  --gold: #ffb25b;
+  --gold-hi: #ffc982;
+  --gold-ink: #2a1300;
+  --grad: linear-gradient(100deg, #ff8a3d 0%, #ff4f8b 50%, #8b5cf6 100%);
 
   --good: #4fca8f;
   --good-wash: rgba(79, 202, 143, .10);
@@ -29,25 +29,25 @@
   --info-wash: rgba(121, 180, 214, .10);
 
   /* Series */
-  --c-living: #7f8c86;    /* pewter: everyday spending stays neutral */
-  --c-debt: #c95a5a;      /* muted red */
-  --c-saving: #6fb8c9;    /* cool teal */
-  --c-investing: #8d84d4; /* soft violet */
-  --c-remaining: #d6b15e; /* gold: spare change, always */
-  --c-over: #ef6b6b;
-  --c-balance: #8d84d4;
+  --c-living: #a39cb8;    /* lavender gray: everyday spending stays calm */
+  --c-debt: #ff5c7a;      /* pink-red */
+  --c-saving: #4cc9f0;    /* sky */
+  --c-investing: #a78bfa; /* violet */
+  --c-remaining: #ffb25b; /* warm gold: spare change, always */
+  --c-over: #ff5c7a;
+  --c-balance: #a78bfa;
 
   /* Names older components use */
   --brass: var(--gold);
   --brass-hi: var(--gold-hi);
-  --brass-lo: #8a6f30;
+  --brass-lo: #b0682a;
   --brass-ink: var(--gold-ink);
   --accent: var(--gold);
   --accent-2: var(--gold-hi);
   --accent-ink: var(--gold-ink);
-  --accent-wash: rgba(214, 177, 94, .10);
+  --accent-wash: rgba(255, 178, 91, .12);
   --link: var(--gold-hi);
-  --link-wash: rgba(214, 177, 94, .10);
+  --link-wash: rgba(255, 178, 91, .12);
   --focus: var(--gold-hi);
   --paper: var(--bg);
   --paper-2: var(--sunk);
@@ -69,11 +69,12 @@ body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
-  /* Bottle green fading to black: the only big field of green on the page. */
+  /* Sunset: orange at the top left, through pink, into deep purple. */
   background:
-    radial-gradient(900px 600px at 10% -10%, rgba(31, 110, 80, .45), transparent 65%),
-    radial-gradient(700px 500px at 95% 0%, rgba(214, 177, 94, .07), transparent 60%),
-    linear-gradient(170deg, #0b2a1f 0%, #07140f 28%, #050706 62%);
+    radial-gradient(1000px 700px at 0% 0%, rgba(255, 138, 61, .75), transparent 60%),
+    radial-gradient(900px 700px at 55% 10%, rgba(255, 79, 139, .45), transparent 60%),
+    radial-gradient(1100px 800px at 100% 30%, rgba(139, 92, 246, .55), transparent 65%),
+    linear-gradient(180deg, #2a1240 0%, #170c2a 55%, #100820 100%);
   background-attachment: fixed;
 }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.015em; }
@@ -142,8 +143,8 @@ details.x + details.x { margin-top: 10px; }
 .btn { border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font: inherit; font-weight: 500; font-size: 14px; padding: 8px 14px; border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-block; transition: background .15s, border-color .15s, transform .12s var(--ease-out), box-shadow .2s; }
 .btn:active:not(:disabled) { transform: scale(.97); }
 .btn:hover { border-color: rgba(220, 235, 225, .2); }
-.btn.primary { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); font-weight: 600; }
-.btn.primary:hover { background: var(--gold-hi); border-color: var(--gold-hi); box-shadow: 0 6px 22px -8px rgba(214, 177, 94, .7); }
+.btn.primary { background: var(--grad); background-size: 140% 100%; background-position: 0% 0; border-color: transparent; color: #fff; font-weight: 600; transition: background-position .4s var(--ease-out), transform .12s var(--ease-out), box-shadow .2s; }
+.btn.primary:hover { background-position: 100% 0; box-shadow: 0 8px 26px -8px rgba(255, 79, 139, .75); }
 .btn.danger { background: var(--bad); border-color: var(--bad); color: #1a0507; }
 .btn.quiet { background: transparent; border-color: transparent; color: var(--ink-2); }
 .btn.full { width: 100%; }
@@ -153,7 +154,7 @@ input[type=text], input[type=email], input[type=password], input[type=number], i
   transition: border-color .15s, box-shadow .2s;
   font: inherit; color: var(--ink); background: var(--sunk); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; width: 100%;
 }
-input:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(214, 177, 94, .18); }
+input:focus-visible { outline: none; border-color: #ff8a3d; box-shadow: 0 0 0 3px rgba(255, 138, 61, .22); }
 input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 input[type=date]::-webkit-calendar-picker-indicator { filter: invert(.85) sepia(.4); }
@@ -172,8 +173,8 @@ input[type=date]::-webkit-calendar-picker-indicator { filter: invert(.85) sepia(
 .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); transition: transform .35s var(--ease-spring), width .2s; }
 .switch input:active::after { width: 20px; }
 .switch input:checked:active::after { transform: translateX(14px); }
-.switch input:checked { background: var(--brass); }
-.switch input:checked::after { transform: translateX(18px); background: var(--brass-ink); }
+.switch input:checked { background: var(--grad); }
+.switch input:checked::after { transform: translateX(18px); background: #fff; }
 
 .seg-ctl { position: relative; display: inline-flex; background: var(--sunk); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; isolation: isolate; }
 .seg-ctl button { position: relative; border: 0; background: none; font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 7px; color: var(--ink-2); cursor: pointer; transition: color .2s; }

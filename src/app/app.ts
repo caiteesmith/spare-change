@@ -23,7 +23,7 @@ import { SupabaseService } from './core/supabase.service';
         <a routerLink="/budget" routerLinkActive="on">Budget</a>
         <a routerLink="/net-worth" routerLinkActive="on">Net worth</a>
         <a routerLink="/debt" routerLinkActive="on">Debt</a>
-        <a routerLink="/mortgage" routerLinkActive="on">Mortgage</a>
+        <a routerLink="/mortgage" routerLinkActive="on">Mortgage payoff</a>
       </nav>
 
       <div class="right">
@@ -72,13 +72,13 @@ import { SupabaseService } from './core/supabase.service';
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap;
       padding: 12px clamp(16px, 3.5vw, 44px);
-      background: rgba(7, 19, 15, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(20, 11, 36, .55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
     .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
     .coin {
       width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-      font: 700 16px var(--font-num); color: var(--gold-ink); background: var(--gold);
+      font: 700 16px var(--font-num); color: #fff; background: linear-gradient(135deg, #ff8a3d, #ff4f8b 55%, #8b5cf6);
     }
     nav { display: flex; gap: 2px; flex-wrap: wrap; }
     nav { gap: 4px; position: relative; }
@@ -105,7 +105,7 @@ import { SupabaseService } from './core/supabase.service';
     .acct { position: relative; }
     .pop {
       position: absolute; right: 0; top: calc(100% + 8px); width: 300px; padding: 16px;
-      background: rgba(17, 20, 19, .92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px -12px rgba(0,0,0,.7);
+      background: rgba(24, 14, 40, .94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px -12px rgba(0,0,0,.7);
     }
     main { padding: 32px clamp(16px, 3.5vw, 44px) 40px; min-height: calc(100vh - 140px); }
     footer { padding: 18px clamp(16px, 3.5vw, 44px) 28px; color: var(--ink-3); font-size: 13px; }

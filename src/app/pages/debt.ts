@@ -14,7 +14,7 @@ import { PfStore } from '../core/pf-store.service';
       <header class="page-head">
         <div>
           <h1>Debt</h1>
-          <p>Cards, car loans, student loans and the like. Minimum payments here count toward your monthly budget. Put your mortgage in the Mortgage tab instead.</p>
+          <p>Cards, car loans, student loans and the like. Minimum payments here count toward your monthly budget. Put your mortgage in Mortgage payoff instead.</p>
         </div>
       </header>
 
@@ -90,7 +90,7 @@ import { PfStore } from '../core/pf-store.service';
   styles: `
     .below { margin-top: 18px; }
     .below .card + .card { margin-top: 0; }
-    .hi { color: var(--brass-hi); font-weight: 500; }
+    .hi { color: var(--gold-hi); font-weight: 600; }
     .payoffs { list-style: none; margin: 12px 0 0; padding: 0; font-size: 15px; }
     .payoffs li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 7px 0; border-top: 1px solid var(--rule-2); }
     .payoffs b { font-weight: 500; }

@@ -18,7 +18,7 @@ A friendly, spreadsheet-style budget for everyday life, rebuilt in Angular from 
 
 **Debt**: balances, rates and payments; payoff dates per debt, alerts when a payment doesn't cover interest, a debt-burden gauge, and highest-rate vs. smallest-balance payoff order.
 
-**Mortgage**: payment from term or a known payment, full amortization schedule, extra monthly and one-time payments with interest and months saved, taxes, insurance, HOA, PMI and the estimated PMI drop-off at 80% LTV.
+**Mortgage payoff**: payment from term or a known payment, full amortization schedule, extra monthly and one-time payments with interest and months saved, taxes, insurance, HOA, PMI and the estimated PMI drop-off at 80% LTV.
 
 When you're logged in, one **Save** button in the header saves everything and shows whether you have unsaved changes.
 
@@ -27,7 +27,7 @@ When you're logged in, one **Save** button in the header saves everything and sh
 - **Frontend:** Angular 22 (standalone components, signals, zoneless)
 - **Backend:** Supabase Auth + Postgres via `@supabase/supabase-js`; no server of its own
 - **Charts:** hand-built SVG, including the animated change jar; no charting library
-- **Look:** modern dark glass panels over a bottle-green-to-black gradient, with gold for what matters (spare change, primary actions); Geist, self-hosted via Fontsource
+- **Look:** dark glass panels over a sunset gradient (orange to pink to purple), matching the favicon; warm gold for spare change, the gradient for primary actions; Geist, self-hosted via Fontsource
 - **Motion:** numbers count to new values and pulse, the active tab and toggles slide, bars, donut slices and the gauge needle animate, table rows ease in and out, Save confirms with a checkmark, and pages crossfade. All of it switches off with the system reduce-motion setting.
 - **Tests:** Vitest via the Angular CLI test builder
 

@@ -38,7 +38,7 @@ import { RouterLink } from '@angular/router';
           <dt>Your emergency minimum</dt>
           <dd>A grounded number showing what you truly need each month if your income stopped.</dd>
           <dt>Your mortgage payoff path</dt>
-          <dd>The <a routerLink="/mortgage">Mortgage Payoff Calculator</a> breaks down your amortization, total interest, and how extra payments change your payoff date.</dd>
+          <dd>The <a routerLink="/mortgage">Mortgage payoff</a> calculator breaks down your amortization, total interest, and how extra payments change your payoff date.</dd>
         </dl>
         <p>Together, these give you the same clarity that helped me pay down debt, feel in control, and eventually buy a home.</p>
       </div>

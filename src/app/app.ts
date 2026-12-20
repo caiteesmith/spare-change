@@ -90,7 +90,7 @@ import { SupabaseService } from './core/supabase.service';
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap;
       padding: 12px clamp(16px, 3.5vw, 44px);
-      background: rgba(66, 26, 180, .6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(70, 30, 190, .94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 255, 255, .14);
       box-shadow: 0 8px 30px -12px rgba(16, 4, 60, .5);
     }
@@ -107,8 +107,8 @@ import { SupabaseService } from './core/supabase.service';
     .pill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(70, 30, 110, .14), inset 0 0 0 1px var(--line); opacity: 0; }
     .pill.ready { opacity: 1; transition: transform .45s var(--ease-spring), width .45s var(--ease-spring), opacity .2s; }
     .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-    .autosave { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--on-bg-2); white-space: nowrap; }
-    .autosave.err { color: #ffd1dc; }
+    .autosave { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #fff; white-space: nowrap; background: rgba(20, 6, 70, .45); padding: 6px 12px; border-radius: 999px; }
+    .autosave.err { background: #c0264d; }
     .autosave .ok { width: 15px; height: 15px; fill: none; stroke: #7ef0b8; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .autosave .ok.draw { stroke-dasharray: 16; stroke-dashoffset: 16; animation: draw .4s .05s var(--ease-out) forwards; }
     .autosave.pop { animation: pop .4s var(--ease-spring); }

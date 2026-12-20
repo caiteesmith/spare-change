@@ -11,13 +11,18 @@ export class SupabaseService {
   readonly session = signal<Session | null>(null);
   readonly ready = signal(false);
   readonly user = computed(() => this.session()?.user ?? null);
+  /** True after arriving from a password reset email, until a new password is set. */
+  readonly recovering = signal(false);
 
   constructor() {
     this.client.auth.getSession().then(({ data }) => {
       this.session.set(data.session);
       this.ready.set(true);
     });
-    this.client.auth.onAuthStateChange((_event, session) => this.session.set(session));
+    this.client.auth.onAuthStateChange((event, session) => {
+      this.session.set(session);
+      if (event === 'PASSWORD_RECOVERY') this.recovering.set(true);
+    });
   }
 
   async signIn(email: string, password: string): Promise<void> {
@@ -46,6 +51,20 @@ export class SupabaseService {
     // updateUser fires USER_UPDATED, but set it now so the page doesn't wait on the event.
     const s = this.session();
     if (s && data.user) this.session.set({ ...s, user: data.user });
+  }
+
+  /** Emails a reset link. Supabase answers the same whether or not the address has an account. */
+  async sendPasswordReset(email: string): Promise<void> {
+    const { error } = await this.client.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${location.origin}/reset-password`,
+    });
+    if (error) throw error;
+  }
+
+  async updatePassword(password: string): Promise<void> {
+    const { error } = await this.client.auth.updateUser({ password });
+    if (error) throw error;
+    this.recovering.set(false);
   }
 
   async signOut(): Promise<void> {

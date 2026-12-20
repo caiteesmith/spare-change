@@ -66,7 +66,7 @@ Saved retirement plans go to a `ret_state` table (same shape and row-level secur
 
 Feature requests go to a `feature_requests` table. Run `supabase/feature_requests.sql` once in the Supabase SQL editor to create it. Anyone can add a request, but nobody can read them through the app; read them in the Supabase Table Editor.
 
-If you add the Netlify site to Supabase, also add its URL under Authentication > URL Configuration so the sign-up confirmation email links back to the right place.
+If you add the Netlify site to Supabase, also add its URL under Authentication > URL Configuration so the sign-up confirmation email links back to the right place. For password resets, also add `https://<your-site>/reset-password` and `http://localhost:4200/reset-password` under Redirect URLs.
 
 ## Deploying
 

@@ -9,6 +9,7 @@ const routes: Routes = [
   { path: 'debt', title: 'Debt · SpareChange', loadComponent: () => import('./pages/debt').then((m) => m.DebtPage) },
   { path: 'retirement', title: 'Retirement · SpareChange', loadComponent: () => import('./pages/retirement').then((m) => m.RetirementPage) },
   { path: 'mortgage', title: 'Mortgage payoff · SpareChange', loadComponent: () => import('./pages/mortgage').then((m) => m.MortgagePage) },
+  { path: 'reset-password', title: 'Reset Password · SpareChange', loadComponent: () => import('./pages/reset-password').then((m) => m.ResetPasswordPage) },
   { path: 'about', title: 'About · SpareChange', loadComponent: () => import('./pages/about').then((m) => m.AboutPage) },
   { path: 'your-data', title: 'Your Data · SpareChange', loadComponent: () => import('./pages/your-data').then((m) => m.YourDataPage) },
   { path: 'request-a-feature', title: 'Request a Feature · SpareChange', loadComponent: () => import('./pages/request-feature').then((m) => m.RequestFeaturePage) },

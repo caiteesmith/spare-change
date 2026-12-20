@@ -134,7 +134,7 @@ import { SupabaseService } from './core/supabase.service';
       background: rgba(255, 255, 255, .95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px -16px rgba(80, 30, 120, .35);
     }
     main { flex: 1; padding: 32px clamp(16px, 3.5vw, 44px) 40px; }
-    footer { margin-top: 24px; padding: 40px clamp(16px, 3.5vw, 44px) 24px; color: var(--on-bg-2); font-size: 14px; background: rgba(30, 8, 100, .35); border-top: 1px solid rgba(255, 255, 255, .12); }
+    footer { margin-top: 24px; padding: 40px clamp(16px, 3.5vw, 44px) 24px; color: var(--on-bg-2); font-size: 14px; background: linear-gradient(180deg, #3a1aa8, #2e1388); border-top: 1px solid rgba(255, 255, 255, .12); }
     .foot, .legal { max-width: 1240px; margin: 0 auto; }
     .foot { display: flex; justify-content: space-between; gap: 32px 48px; flex-wrap: wrap; }
     .foot-brand { max-width: 320px; }

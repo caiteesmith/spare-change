@@ -2,6 +2,8 @@ import { Injectable, computed, signal } from '@angular/core';
 import { createClient, Session, SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
 
+export type StateTable = 'pf_state' | 'mtg_state' | 'ret_state';
+
 @Injectable({ providedIn: 'root' })
 export class SupabaseService {
   readonly client: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseAnonKey);
@@ -40,14 +42,14 @@ export class SupabaseService {
     await this.client.auth.signOut();
   }
 
-  /** Reads the one JSON row a user has in pf_state or mtg_state. */
-  async loadState<T>(table: 'pf_state' | 'mtg_state', userId: string): Promise<T | null> {
+  /** Reads the one JSON row a user has in pf_state, mtg_state or ret_state. */
+  async loadState<T>(table: StateTable, userId: string): Promise<T | null> {
     const { data, error } = await this.client.from(table).select('data').eq('user_id', userId).limit(1);
     if (error) throw error;
     return (data?.[0]?.data as T) ?? null;
   }
 
-  async saveState(table: 'pf_state' | 'mtg_state', userId: string, data: unknown): Promise<void> {
+  async saveState(table: StateTable, userId: string, data: unknown): Promise<void> {
     const { error } = await this.client.from(table).upsert({ user_id: userId, data }, { onConflict: 'user_id' });
     if (error) throw error;
   }

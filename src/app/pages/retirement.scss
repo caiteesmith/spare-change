@@ -1,0 +1,47 @@
+.grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.inputs { display: grid; gap: 16px; }
+.group { display: grid; gap: 16px; }
+.group h2 { margin: 0; }
+.head-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn.sm { font-size: 13px; padding: 5px 10px; color: var(--link); }
+.top-hint { margin-top: -8px; }
+.hint { margin: 0; font-size: 12.5px; color: var(--ink-3); }
+.hint a { color: var(--link); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+
+.results-h { margin-bottom: 12px; color: var(--on-bg); }
+.results > .card, .results > details.x, .results > .note { margin-top: 12px; }
+.results > .card:first-of-type { margin-top: 0; }
+h3 { margin: 0 0 8px; }
+
+.verdict { border-top: 4px solid var(--c-remaining); }
+.verdict.good { border-top-color: var(--c-income); }
+.verdict h3 { font-size: 22px; letter-spacing: -0.01em; }
+.verdict p { margin: 0 0 8px; color: var(--ink-2); }
+.verdict p b { color: var(--ink); }
+.verdict .fix { color: var(--ink); background: color-mix(in srgb, var(--c-remaining) 10%, #fff); border-radius: 10px; padding: 9px 12px; }
+.bar { height: 10px; border-radius: 99px; background: var(--sunk, #ece8f5); overflow: hidden; margin-top: 14px; }
+.bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ff7a59, #8b5cf6); transition: width .5s var(--ease-out); }
+.verdict.good .bar span { background: linear-gradient(90deg, #10b981, #16a34a); }
+.bar-label { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-3) !important; margin: 6px 0 0 !important; }
+
+.split { display: flex; height: 10px; border-radius: 99px; overflow: hidden; margin-top: 16px; gap: 2px; }
+.split span { transition: flex .5s var(--ease-out); min-width: 2px; }
+.put { background: var(--c-fixed); }
+.grew { background: var(--c-investing); }
+.split-label { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin: 8px 0 0; }
+.split-label i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+.cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cmp th { text-align: left; font-weight: 500; font-size: 12.5px; color: var(--ink-3); padding: 0 8px 6px 0; }
+.cmp td { padding: 8px 8px 8px 0; border-top: 1px solid var(--rule-2); font-variant-numeric: tabular-nums; }
+.cmp tr.current td { font-weight: 600; }
+.cmp .you { font-size: 11px; font-weight: 600; color: #5b2ee0; background: #efe9ff; border-radius: 99px; padding: 2px 7px; margin-left: 6px; }
+.cmp .ok { color: var(--c-income); font-weight: 600; }
+
+.how ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+.how li { margin: 6px 0; }
+.login-hint { margin-top: 12px; color: var(--on-bg-2); }
+
+@media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .two { grid-template-columns: 1fr; } }

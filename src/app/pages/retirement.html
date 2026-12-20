@@ -1,0 +1,185 @@
+<div class="page">
+  <header class="page-head"><div>
+    <h1>Retirement</h1>
+    <p>See what your saving adds up to, how long it lasts, and what it would take to keep living the way you do now.
+      Everything is in today's dollars, so the numbers mean what they'd mean to you now.</p>
+  </div></header>
+
+  <div class="grid">
+    <!-- Inputs -->
+    <div class="inputs">
+      <section class="card group" aria-labelledby="you-h">
+        <h2 id="you-h">You</h2>
+        <label class="field">Your age today
+          <input type="number" min="16" max="100" step="1" [value]="s().currentAge" (change)="setAge('currentAge', $any($event.target).value)" />
+        </label>
+        <app-slider label="Retire at" [value]="s().retireAge" [min]="s().currentAge" [max]="80" suffix=" years old"
+          (valueChange)="setRetireAge($event)" />
+        <app-slider label="Plan for your money to last until" [value]="s().planToAge" [min]="s().retireAge + 1" [max]="105" suffix=" years old"
+          hint="Planning past your expected lifespan protects you if you live longer. 95 is a common choice." (valueChange)="setPlanToAge($event)" />
+      </section>
+
+      <section class="card group" aria-labelledby="save-h">
+        <div class="head-row">
+          <h2 id="save-h">What you're saving</h2>
+          @if (budgetDiffers()) {
+            <button class="btn quiet sm" type="button" (click)="store.useBudget()">Use my budget numbers</button>
+          }
+        </div>
+        @if (s().fromBudget) {
+          <p class="hint top-hint">Filled in from your <a routerLink="/budget">budget</a> and <a routerLink="/net-worth">net worth</a>. Change anything here; it won't change your budget.</p>
+        }
+        <label class="field">Retirement savings today
+          <span class="money-in"><input type="number" min="0" step="1000" [value]="s().currentBalance || ''" placeholder="0" (input)="setNum('currentBalance', $any($event.target).value)" /></span>
+          <span class="hint">401(k), 403(b), IRAs, and any investing you're setting aside for retirement.</span>
+        </label>
+        <div class="two">
+          <label class="field">You put in each month
+            <span class="money-in"><input type="number" min="0" step="25" [value]="s().monthlyContribution || ''" placeholder="0" (input)="setNum('monthlyContribution', $any($event.target).value)" /></span>
+          </label>
+          <label class="field">Employer match each month
+            <span class="money-in"><input type="number" min="0" step="25" [value]="s().employerMatch || ''" placeholder="0" (input)="setNum('employerMatch', $any($event.target).value)" /></span>
+          </label>
+        </div>
+        <app-slider label="Your contributions grow each year by" [value]="s().contributionGrowthPct" [min]="0" [max]="8" [step]="0.5" suffix="%" [decimals]="1"
+          hint="As your pay goes up. Matching inflation keeps your saving steady in today's dollars." (valueChange)="set('contributionGrowthPct', $event)" />
+      </section>
+
+      <section class="card group" aria-labelledby="inc-h">
+        <h2 id="inc-h">Income in retirement</h2>
+        <label class="field">Your take-home pay today, monthly
+          <span class="money-in"><input type="number" min="0" step="100" [value]="s().currentIncome || ''" placeholder="0" (input)="setNum('currentIncome', $any($event.target).value)" /></span>
+        </label>
+        <app-slider label="Live on this much of it" [value]="s().replacementPct" [min]="40" [max]="130" [step]="5" suffix="%"
+          [hint]="'That’s ' + money(s().currentIncome * s().replacementPct / 100) + ' a month. 100% keeps your income the same. Many people need less, since they stop saving for retirement and commuting.'"
+          (valueChange)="set('replacementPct', $event)" />
+        <div class="two">
+          <label class="field">Social Security, monthly
+            <span class="money-in"><input type="number" min="0" step="50" [value]="s().socialSecurity || ''" placeholder="0" (input)="setNum('socialSecurity', $any($event.target).value)" /></span>
+          </label>
+          <label class="field">Pension or other income, monthly
+            <span class="money-in"><input type="number" min="0" step="50" [value]="s().otherIncome || ''" placeholder="0" (input)="setNum('otherIncome', $any($event.target).value)" /></span>
+          </label>
+        </div>
+        <p class="hint">Get your Social Security estimate for your claiming age from <a href="https://www.ssa.gov/myaccount/" target="_blank" rel="noopener">my Social Security</a> at ssa.gov. Its estimates are in today's dollars. Pension and other income start when you retire.</p>
+        @if (s().socialSecurity > 0) {
+          <app-slider label="Start Social Security at" [value]="s().socialSecurityAge" [min]="62" [max]="70" suffix=" years old"
+            hint="Claiming later pays more each month. Use the estimate that matches this age." (valueChange)="set('socialSecurityAge', $event)" />
+        }
+      </section>
+
+      <section class="card group" aria-labelledby="as-h">
+        <h2 id="as-h">Assumptions</h2>
+        <p class="hint top-hint">No one knows future returns. Try a few settings to see how much they move the result.</p>
+        <app-slider label="Yearly growth while you're working" [value]="s().returnPct" [min]="0" [max]="12" [step]="0.25" suffix="%" [decimals]="2"
+          [presets]="growthPresets" hint="Before inflation. A mostly-stock mix has often averaged more over long periods, with big swings along the way."
+          (valueChange)="set('returnPct', $event)" />
+        <app-slider label="Yearly growth once you're retired" [value]="s().retiredReturnPct" [min]="0" [max]="10" [step]="0.25" suffix="%" [decimals]="2"
+          [presets]="retiredPresets" hint="Usually lower, as people move toward steadier investments." (valueChange)="set('retiredReturnPct', $event)" />
+        <app-slider label="Inflation" [value]="s().inflationPct" [min]="0" [max]="8" [step]="0.25" suffix="%" [decimals]="2"
+          [presets]="inflationPresets" hint="How fast prices rise. Higher inflation means your savings buy less later." (valueChange)="set('inflationPct', $event)" />
+        <app-slider label="Tax on what you withdraw" [value]="s().withdrawalTaxPct" [min]="0" [max]="35" [step]="1" suffix="%"
+          hint="Traditional 401(k) and IRA withdrawals are taxed as income; Roth withdrawals usually aren't. Use your best guess at your overall rate."
+          (valueChange)="set('withdrawalTaxPct', $event)" />
+      </section>
+    </div>
+
+    <!-- Results -->
+    <section class="results" aria-labelledby="out-h" aria-live="polite">
+      <h2 id="out-h" class="results-h">Your outlook</h2>
+      @if (error(); as e) {
+        <div class="note bad">{{ e }}</div>
+      } @else if (ok(); as r) {
+        <div class="card verdict" [class.good]="r.onTrack">
+          @if (r.targetIncome <= 0) {
+            <h3>Add your take-home pay to see your outlook</h3>
+            <p>Retiring at {{ s().retireAge }}, your savings could support about <b>{{ money(r.sustainableIncome) }} a month</b> until age {{ s().planToAge }}.</p>
+          } @else if (r.onTrack) {
+            <h3>You're on track</h3>
+            <p>Retiring at {{ s().retireAge }}, you could spend about <b>{{ money(r.sustainableIncome) }} a month</b> until age {{ s().planToAge }},
+              more than your goal of {{ money(r.targetIncome) }}.</p>
+          } @else {
+            <h3>You'd have about {{ money(r.sustainableIncome) }} a month</h3>
+            <p>That's {{ money(r.targetIncome - r.sustainableIncome) }} short of your goal of {{ money(r.targetIncome) }} a month.
+              @if (r.runsOutAge !== null) { Spending your goal, savings would run out around age {{ floor(r.runsOutAge) }}. }</p>
+            @if (isFinite(r.extraMonthlyNeeded)) {
+              <p class="fix">To close the gap, save <b>{{ money(r.extraMonthlyNeeded) }} more a month</b> starting now,
+                growing {{ s().contributionGrowthPct }}% a year like the rest of your contributions.</p>
+            } @else {
+              <p class="fix">You're already at retirement age, so saving more can't close the gap. Try retiring later or living on less.</p>
+            }
+          }
+          @if (coverage(); as c) {
+            <div class="bar" role="img" [attr.aria-label]="'Plan covers ' + c.toFixed(0) + '% of your goal'">
+              <span [style.width.%]="c > 100 ? 100 : c"></span>
+            </div>
+            <p class="bar-label"><span>Covers {{ c.toFixed(0) }}% of your goal</span><span>{{ money(r.targetIncome) }}/mo</span></p>
+          }
+        </div>
+
+        <div class="card">
+          <div class="metrics two">
+            <app-metric label="Savings at retirement" [value]="money(r.balanceAtRetirement)"
+              help="In today's dollars. This is what it would buy now." />
+            <app-metric label="In {{ ageIn(r.yearsToRetire) }} dollars" [value]="money(r.balanceAtRetirementNominal)"
+              help="The same amount as it would show on your statement that year, after inflation." />
+            <app-metric label="Needed at retirement for your goal" [value]="money(r.neededAtRetirement)"
+              help="Enough to cover your goal, after Social Security and other income, until your plan-to age." />
+            <app-metric label="Money lasts until" [value]="r.runsOutAge === null ? 'Age ' + s().planToAge + '+' : 'Age ' + floor(r.runsOutAge)"
+              help="Spending your goal each month." [negative]="r.runsOutAge !== null" />
+          </div>
+          @if (r.balanceAtRetirement > 0) {
+            <div class="split" aria-hidden="true">
+              <span class="put" [style.flex]="r.totalContributed"></span>
+              <span class="grew" [style.flex]="r.growth > 0 ? r.growth : 0"></span>
+            </div>
+            <p class="split-label">
+              <span><i class="put"></i>You and your employer put in {{ money(r.totalContributed) }}</span>
+              @if (r.growth > 0) { <span><i class="grew"></i>Growth adds {{ money(r.growth) }}</span> }
+            </p>
+          }
+        </div>
+
+        <div class="card chart">
+          <h3>Your savings over time</h3>
+          <app-retire-chart [path]="r.path" [retireAge]="s().retireAge" [ssAge]="s().socialSecurity > 0 ? s().socialSecurityAge : null" />
+        </div>
+
+        @if (compare().length > 1) {
+          <div class="card">
+            <h3>If you retired at a different age</h3>
+            <table class="cmp">
+              <thead><tr><th>Retire at</th><th>Monthly income</th><th>Extra to save for your goal</th></tr></thead>
+              <tbody>
+                @for (row of compare(); track row.age) {
+                  <tr [class.current]="row.current">
+                    <td>{{ row.age }}@if (row.current) { <span class="you">your plan</span> }</td>
+                    <td>{{ money(row.r.sustainableIncome) }}</td>
+                    <td>@if (row.r.onTrack) { <span class="ok">On track</span> } @else if (isFinite(row.r.extraMonthlyNeeded)) { {{ money(row.r.extraMonthlyNeeded) }}/mo } @else { Not possible }</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+
+        <details class="x how">
+          <summary>How this is calculated</summary>
+          <div class="body">
+            <ul>
+              <li>Everything is worked out month by month in today's dollars. Growth is turned into a real return with inflation removed exactly, rather than just subtracting the two.</li>
+              <li>While you work, savings grow each month and your contributions and match are added. Contributions rise once a year by the rate you set.</li>
+              <li>In retirement, each month you withdraw enough, after tax, to cover your goal minus Social Security and other income. The rest keeps growing.</li>
+              <li>"Monthly income" is the most you could spend every month, in today's dollars, without running out before your plan-to age.</li>
+              <li>Returns are treated as steady. Real markets go up and down, and a bad stretch right before or after retiring can matter a lot, so leave yourself some cushion.</li>
+              <li>It doesn't model required minimum distributions, account-by-account taxes, Medicare or healthcare costs, or Social Security changes. Use it for planning, not as financial advice.</li>
+            </ul>
+          </div>
+        </details>
+      }
+      @if (!sb.user()) {
+        <p class="small login-hint">Saved on this device. Log in to keep it on any device.</p>
+      }
+    </section>
+  </div>
+</div>

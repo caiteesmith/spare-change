@@ -37,7 +37,7 @@ import { SupabaseService } from '../core/supabase.service';
       <section class="card">
         <h2>What's saved</h2>
         <ul class="plain">
-          <li>The numbers and labels you type into Budget, Net Worth, Debt and Mortgage Payoff, plus any notes.</li>
+          <li>The numbers and labels you type into Budget, Net Worth, Debt, Mortgage Payoff and Retirement, plus any notes.</li>
           <li>When you last saved, so the overview can show it.</li>
           <li>Feature requests you send, with the email you choose to include. Only I can read them.</li>
           <li>Your email address and password, if you create an account. Passwords are handled by Supabase, our sign-in provider, and are never stored in readable form.</li>

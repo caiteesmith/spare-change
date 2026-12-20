@@ -6,6 +6,7 @@ import { ToastHost } from './components/toast-host';
 import { CoachService } from './core/coach.service';
 import { REPO_URL } from './core/links';
 import { MortgageStore } from './core/mortgage-store.service';
+import { RetirementStore } from './core/retirement-store.service';
 import { PfStore } from './core/pf-store.service';
 import { SupabaseService } from './core/supabase.service';
 
@@ -28,6 +29,7 @@ import { SupabaseService } from './core/supabase.service';
         <a routerLink="/net-worth" routerLinkActive="on">Net Worth</a>
         <a routerLink="/debt" routerLinkActive="on">Debt</a>
         <a routerLink="/mortgage" routerLinkActive="on">Mortgage Payoff</a>
+        <a routerLink="/retirement" routerLinkActive="on">Retirement</a>
         <a routerLink="/about" routerLinkActive="on">About</a>
       </nav>
 
@@ -74,6 +76,7 @@ import { SupabaseService } from './core/supabase.service';
             <a routerLink="/net-worth">Net Worth</a>
             <a routerLink="/debt">Debt</a>
             <a routerLink="/mortgage">Mortgage Payoff</a>
+            <a routerLink="/retirement">Retirement</a>
           </div>
           <div>
             <h4>SpareChange</h4>
@@ -155,6 +158,7 @@ export class App {
   readonly sb = inject(SupabaseService);
   private readonly pf = inject(PfStore);
   private readonly mtg = inject(MortgageStore);
+  private readonly ret = inject(RetirementStore);
   private readonly coach = inject(CoachService); // starts cheering as soon as the app loads
   private readonly host = inject(ElementRef);
   readonly acctOpen = signal(false);
@@ -167,8 +171,9 @@ export class App {
   readonly status = computed(() => {
     const a = this.pf.saveStatus().kind;
     const b = this.mtg.saveStatus().kind;
-    if (a === 'saving' || b === 'saving') return 'saving';
-    if (this.pf.dirty() || this.mtg.dirty()) return a === 'error' || b === 'error' ? 'error' : 'dirty';
+    const c = this.ret.saveStatus().kind;
+    if (a === 'saving' || b === 'saving' || c === 'saving') return 'saving';
+    if (this.pf.dirty() || this.mtg.dirty() || this.ret.dirty()) return [a, b, c].includes('error') ? 'error' : 'dirty';
     return 'saved';
   });
 
@@ -225,6 +230,7 @@ export class App {
     const jobs: Promise<void>[] = [];
     if (this.pf.dirty()) jobs.push(this.pf.save());
     if (this.mtg.dirty()) jobs.push(this.mtg.save());
+    if (this.ret.dirty()) jobs.push(this.ret.save());
     await Promise.all(jobs);
   }
 

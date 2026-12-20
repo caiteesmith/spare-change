@@ -9,6 +9,7 @@ const routes: Routes = [
   { path: 'debt', title: 'Debt · SpareChange', loadComponent: () => import('./pages/debt').then((m) => m.DebtPage) },
   { path: 'mortgage', title: 'Mortgage payoff · SpareChange', loadComponent: () => import('./pages/mortgage').then((m) => m.MortgagePage) },
   { path: 'about', title: 'About · SpareChange', loadComponent: () => import('./pages/about').then((m) => m.AboutPage) },
+  { path: 'your-data', title: 'Your Data · SpareChange', loadComponent: () => import('./pages/your-data').then((m) => m.YourDataPage) },
   { path: 'dashboard', redirectTo: 'overview' },
   { path: '**', redirectTo: 'overview' },
 ];

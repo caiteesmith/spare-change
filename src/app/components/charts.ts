@@ -127,7 +127,7 @@ export class Donut {
       const keys = new Set([...Object.keys(from), ...Object.keys(goal)]);
       const t0 = performance.now();
       const step = (now: number) => {
-        const p = Math.min(1, (now - t0) / 600);
+        const p = Math.min(1, Math.max(0, (now - t0) / 600));
         const e = 1 - (1 - p) ** 3;
         const next: Record<string, number> = {};
         for (const k of keys) next[k] = (from[k] ?? 0) + ((goal[k] ?? 0) - (from[k] ?? 0)) * e;

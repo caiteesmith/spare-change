@@ -4,6 +4,7 @@ import { filter } from 'rxjs';
 import { AccountPanel } from './components/account-panel';
 import { ToastHost } from './components/toast-host';
 import { CoachService } from './core/coach.service';
+import { REPO_URL } from './core/links';
 import { MortgageStore } from './core/mortgage-store.service';
 import { PfStore } from './core/pf-store.service';
 import { SupabaseService } from './core/supabase.service';
@@ -27,21 +28,24 @@ import { SupabaseService } from './core/supabase.service';
         <a routerLink="/net-worth" routerLinkActive="on">Net Worth</a>
         <a routerLink="/debt" routerLinkActive="on">Debt</a>
         <a routerLink="/mortgage" routerLinkActive="on">Mortgage Payoff</a>
+        <a routerLink="/about" routerLinkActive="on">About</a>
       </nav>
 
       <div class="right">
-        <span class="autosave" role="status" [class.err]="status() === 'error'" [class.pop]="justSaved()">
-          @if (!sb.user()) {
-            <svg viewBox="0 0 16 16" aria-hidden="true" class="ok"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
-            <span title="Your numbers stay in this browser. Log in to keep them on any device.">Saved on this device</span>
-          } @else {
-            @switch (status()) {
-              @case ('error') { Couldn't save <button class="retry" (click)="saveAll()">Retry</button> }
-              @case ('saved') { <svg viewBox="0 0 16 16" aria-hidden="true" class="ok" [class.draw]="justSaved()"><path d="M3 8.5l3.2 3L13 4.5" /></svg> Saved }
-              @default { <span class="spin" aria-hidden="true"></span> Saving… }
+        @if (sb.user() && status() === 'error') {
+          <span class="autosave err" role="status">Couldn't save <button class="retry" (click)="saveAll()">Retry</button></span>
+        } @else {
+          <a class="autosave" routerLink="/your-data" role="status" title="Where your numbers are saved" [class.pop]="justSaved()">
+            @if (!sb.user()) {
+              <svg viewBox="0 0 16 16" aria-hidden="true" class="ok"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
+              <span class="long">Saved on this device</span>
+            } @else if (status() === 'saved') {
+              <svg viewBox="0 0 16 16" aria-hidden="true" class="ok" [class.draw]="justSaved()"><path d="M3 8.5l3.2 3L13 4.5" /></svg> Saved
+            } @else {
+              <span class="spin" aria-hidden="true"></span> Saving…
             }
-          }
-        </span>
+          </a>
+        }
         <div class="acct">
           <button class="btn" (click)="acctOpen.set(!acctOpen())" [attr.aria-expanded]="acctOpen()">
             {{ sb.user() ? 'Account' : 'Log in' }}
@@ -74,8 +78,8 @@ import { SupabaseService } from './core/supabase.service';
           <div>
             <h4>SpareChange</h4>
             <a routerLink="/about">About</a>
-            <a routerLink="/about" fragment="your-data">Your data</a>
-            <a href="https://github.com/caiteesmith" target="_blank" rel="noopener">GitHub</a>
+            <a routerLink="/your-data">Your Data</a>
+            <a [href]="repo" target="_blank" rel="noopener">GitHub</a>
           </div>
         </nav>
       </div>
@@ -107,7 +111,8 @@ import { SupabaseService } from './core/supabase.service';
     .pill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(70, 30, 110, .14), inset 0 0 0 1px var(--line); opacity: 0; }
     .pill.ready { opacity: 1; transition: transform .45s var(--ease-spring), width .45s var(--ease-spring), opacity .2s; }
     .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-    .autosave { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #fff; white-space: nowrap; background: rgba(20, 6, 70, .45); padding: 6px 12px; border-radius: 999px; }
+    .autosave { text-decoration: none; transition: background .2s; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #fff; white-space: nowrap; background: rgba(20, 6, 70, .45); padding: 6px 12px; border-radius: 999px; }
+    .autosave:hover { background: rgba(20, 6, 70, .7); }
     .autosave.err { background: #c0264d; }
     .autosave .ok { width: 15px; height: 15px; fill: none; stroke: #7ef0b8; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .autosave .ok.draw { stroke-dasharray: 16; stroke-dashoffset: 16; animation: draw .4s .05s var(--ease-out) forwards; }
@@ -141,7 +146,7 @@ import { SupabaseService } from './core/supabase.service';
     @media (max-width: 860px) {
       .bar { gap: 10px 16px; }
       .bar nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; margin: 0 -12px; }
-      .autosave span[title] { display: none; }
+      .autosave .long { display: none; }
     }
   `,
 })
@@ -153,6 +158,7 @@ export class App {
   private readonly host = inject(ElementRef);
   readonly acctOpen = signal(false);
   readonly year = new Date().getFullYear();
+  readonly repo = REPO_URL;
   readonly justSaved = signal(false);
   readonly pill = signal({ x: 0, w: 0 });
   private readonly nav = viewChild<ElementRef<HTMLElement>>('nav');

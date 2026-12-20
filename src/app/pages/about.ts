@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { REPO_URL } from '../core/links';
 
 @Component({
   selector: 'app-about',
@@ -56,24 +57,18 @@ import { RouterLink } from '@angular/router';
         <p>It's not a bank-connected app, not a strict budget, and not about perfection. It's about clarity, confidence, and knowing the real numbers behind your choices.</p>
       </div>
 
-      <div class="card" id="your-data">
+      <div class="card">
         <h2>Your data</h2>
-        <ul class="plain">
-          <li>Everything saves automatically. Without an account, your numbers are kept in this browser only.</li>
-          <li>When you log in, they save to your account instead, so they follow you to any device. They're tied to your login and aren't shared with anyone.</li>
-          <li>SpareChange never connects to a bank and never pulls transactions. Everything is entered by you.</li>
-          <li><b>Clear all numbers</b> on the Budget page starts you over, including what's saved in your account if you're logged in.</li>
-        </ul>
+        <p>Your numbers save automatically, never touch your bank, and aren't shared with anyone. <a routerLink="/your-data">See exactly what's saved and how to clear it</a>.</p>
       </div>
 
       <p class="sig">Built by someone who has lived through these same money stresses and wants to make the path feel a little easier for anyone navigating them now.</p>
-      <p class="cta"><a class="btn primary" routerLink="/dashboard">Open the dashboard</a></p>
+      <p class="cta"><a class="btn primary" routerLink="/budget">Start your budget</a> <a class="btn" [href]="repo" target="_blank" rel="noopener">View on GitHub</a></p>
     </div>
   `,
   styles: `
     .about { max-width: 760px; }
     .card { margin-bottom: 16px; scroll-margin-top: 90px; }
-    #your-data li { margin: 6px 0; }
     h2 { margin-bottom: 10px; }
     dl { margin: 0 0 12px; }
     dt { font-weight: 600; margin-top: 10px; }
@@ -82,8 +77,10 @@ import { RouterLink } from '@angular/router';
     .quotes { list-style: none; padding: 0; margin: 0 0 12px; }
     .quotes li { font-family: var(--font-display); font-style: italic; font-size: 16px; padding: 6px 0 6px 14px; border-left: 3px solid var(--accent); margin: 6px 0; }
     .sig { text-align: center; color: var(--on-bg-2); font-size: 14px; margin: 24px 0 14px; }
-    .cta { text-align: center; }
+    .cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .cta .btn { text-decoration: none; display: inline-block; }
   `,
 })
-export class AboutPage {}
+export class AboutPage {
+  readonly repo = REPO_URL;
+}

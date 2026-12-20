@@ -47,7 +47,7 @@ export class Num {
       const t0 = performance.now();
       const dur = 550;
       const step = (now: number) => {
-        const p = Math.min(1, (now - t0) / dur);
+        const p = Math.min(1, Math.max(0, (now - t0) / dur));
         const e = 1 - (1 - p) ** 3;
         this.shown.set(p === 1 ? target : from + (target - from) * e);
         if (p < 1) this.raf = requestAnimationFrame(step);

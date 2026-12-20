@@ -86,7 +86,7 @@ interface Section { key: TableKey; id: string; title: string; hint: string; colo
             </section>
           }
 
-          <section class="card reset">
+          <section class="card reset" id="start-over">
             <h3>Start over</h3>
             <p class="small muted">Clears every table back to the starting rows. If you're logged in, this also clears the numbers saved in your account.</p>
             @if (confirmReset()) {
@@ -124,7 +124,7 @@ interface Section { key: TableKey; id: string; title: string; hint: string; colo
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
     .main { display: grid; gap: 16px; }
     .main .card + .card { margin-top: 0; }
-    .cat { scroll-margin-top: 80px; }
+    .cat, .reset { scroll-margin-top: 80px; }
     .cat-head { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin-bottom: 14px; }
     .cat-head h2 { font-size: 18px; }
     .cat-head p { margin: 1px 0 0; font-size: 13px; color: var(--ink-2); }

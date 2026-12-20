@@ -18,9 +18,11 @@ A friendly, spreadsheet-style budget for everyday life, rebuilt in Angular from 
 
 **Debt**: balances, rates and payments; payoff dates per debt, alerts when a payment doesn't cover interest, a debt-burden gauge, and highest-rate vs. smallest-balance payoff order.
 
-**Mortgage payoff**: payment from term or a known payment, full amortization schedule, extra monthly and one-time payments with interest and months saved, taxes, insurance, HOA, PMI and the estimated PMI drop-off at 80% LTV.
+**Mortgage Payoff**: payment from term or a known payment, full amortization schedule, extra monthly and one-time payments with interest and months saved, taxes, insurance, HOA, PMI and the estimated PMI drop-off at 80% LTV.
 
 Everything autosaves: to the browser for guests, and to your account (a moment after you stop typing) when logged in. The header shows Saving… and Saved, with a Retry if a save fails. Numbers entered as a guest move into the account on first login.
+
+**About** and **Your Data**: the story behind the app, and a plain-language page on what's saved, where, and how to clear it.
 
 ## Tech stack
 

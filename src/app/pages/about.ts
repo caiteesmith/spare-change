@@ -62,6 +62,11 @@ import { REPO_URL } from '../core/links';
         <p>Your numbers save automatically, never touch your bank, and aren't shared with anyone. <a routerLink="/your-data">See exactly what's saved and how to clear it</a>.</p>
       </div>
 
+      <div class="card">
+        <h2>Help shape it</h2>
+        <p>SpareChange grows from what people actually need. If something would make your budget easier, <a routerLink="/request-a-feature">request a feature</a>.</p>
+      </div>
+
       <p class="sig">Built by someone who has lived through these same money stresses and wants to make the path feel a little easier for anyone navigating them now.</p>
       <p class="cta"><a class="btn primary" routerLink="/budget">Start your budget</a> <a class="btn" [href]="repo" target="_blank" rel="noopener">View on GitHub</a></p>
     </div>

@@ -22,7 +22,7 @@ A friendly, spreadsheet-style budget for everyday life, rebuilt in Angular from 
 
 Everything autosaves: to the browser for guests, and to your account (a moment after you stop typing) when logged in. The header shows Saving… and Saved, with a Retry if a save fails. Numbers entered as a guest move into the account on first login.
 
-**About** and **Your Data**: the story behind the app, and a plain-language page on what's saved, where, and how to clear it.
+**About**, **Your Data** and **Request a Feature**: the story behind the app, a plain-language page on what's saved and how to clear it, and a form for suggesting features.
 
 ## Tech stack
 
@@ -59,6 +59,8 @@ src/app/
 3. `npm run dev` (or `npm start`) and open http://localhost:4200
 
 The app reuses the existing `pf_state` and `mtg_state` tables (one row per user: `user_id`, `data` jsonb) and reads and writes the same JSON shape the Streamlit app did, so saved data carries over with no migration.
+
+Feature requests go to a `feature_requests` table. Run `supabase/feature_requests.sql` once in the Supabase SQL editor to create it. Anyone can add a request, but nobody can read them through the app; read them in the Supabase Table Editor.
 
 If you add the Netlify site to Supabase, also add its URL under Authentication > URL Configuration so the sign-up confirmation email links back to the right place.
 

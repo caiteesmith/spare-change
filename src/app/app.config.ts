@@ -10,6 +10,7 @@ const routes: Routes = [
   { path: 'mortgage', title: 'Mortgage payoff · SpareChange', loadComponent: () => import('./pages/mortgage').then((m) => m.MortgagePage) },
   { path: 'about', title: 'About · SpareChange', loadComponent: () => import('./pages/about').then((m) => m.AboutPage) },
   { path: 'your-data', title: 'Your Data · SpareChange', loadComponent: () => import('./pages/your-data').then((m) => m.YourDataPage) },
+  { path: 'request-a-feature', title: 'Request a Feature · SpareChange', loadComponent: () => import('./pages/request-feature').then((m) => m.RequestFeaturePage) },
   { path: 'dashboard', redirectTo: 'overview' },
   { path: '**', redirectTo: 'overview' },
 ];

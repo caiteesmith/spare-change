@@ -30,6 +30,12 @@ export class SupabaseService {
     return !data.session;
   }
 
+  /** Adds a feature request. The table accepts inserts only, so nothing is read back. */
+  async sendFeatureRequest(req: { area: string; title: string; details: string; email: string | null }): Promise<void> {
+    const { error } = await this.client.from('feature_requests').insert({ ...req, user_id: this.user()?.id ?? null });
+    if (error) throw error;
+  }
+
   async signOut(): Promise<void> {
     await this.client.auth.signOut();
   }

@@ -79,6 +79,7 @@ import { SupabaseService } from './core/supabase.service';
             <h4>SpareChange</h4>
             <a routerLink="/about">About</a>
             <a routerLink="/your-data">Your Data</a>
+            <a routerLink="/request-a-feature">Request a Feature</a>
             <a [href]="repo" target="_blank" rel="noopener">GitHub</a>
           </div>
         </nav>

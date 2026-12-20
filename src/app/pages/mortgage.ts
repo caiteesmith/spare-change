@@ -39,10 +39,10 @@ export class MortgagePage {
     const ok = this.ok();
     if (!ok || !ok.result.schedule.length) return [];
     const out: LineSeries[] = [
-      { name: 'Original balance (no extra)', color: 'var(--ink-3)', dashed: true, points: ok.baseline.schedule.map((r) => ({ date: r.date, value: r.ending })) },
+      { name: 'Original balance (no extra)', color: 'var(--c-balance)', dashed: true, points: ok.baseline.schedule.map((r) => ({ date: r.date, value: r.ending })) },
     ];
     if (ok.monthsSaved > 0 || ok.interestSaved > 0) {
-      out.push({ name: 'With extra payments', color: 'var(--accent)', points: ok.result.schedule.map((r) => ({ date: r.date, value: r.ending })) });
+      out.push({ name: 'With extra payments', color: 'var(--c-investing)', points: ok.result.schedule.map((r) => ({ date: r.date, value: r.ending })) });
     }
     return out;
   });

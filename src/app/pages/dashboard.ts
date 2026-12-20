@@ -74,7 +74,7 @@ export class DashboardPage {
       { label: 'Debt payments', value: m.totalMonthlyDebtPayments, color: 'var(--c-debt)' },
       { label: 'Saving', value: m.savingTotal, color: 'var(--c-saving)' },
       { label: 'Investing', value: m.investingCashflow, color: 'var(--c-investing)' },
-      { label: 'Remaining', value: m.remaining, color: 'var(--c-remaining)' },
+      { label: 'Spare change', value: m.remaining, color: 'var(--c-remaining)' },
     ];
   });
 

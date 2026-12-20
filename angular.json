@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "the-financial-breakdown": {
+    "spare-change": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -63,10 +63,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "the-financial-breakdown:build:production"
+              "buildTarget": "spare-change:build:production"
             },
             "development": {
-              "buildTarget": "the-financial-breakdown:build:development"
+              "buildTarget": "spare-change:build:development"
             }
           },
           "defaultConfiguration": "development"

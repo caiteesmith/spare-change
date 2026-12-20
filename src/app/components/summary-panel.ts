@@ -2,12 +2,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { money, money0f, pct } from '../core/format';
 import { PfStore } from '../core/pf-store.service';
-import { Segment, StackBar } from './charts';
+import { ChangeJar, JarLayer } from './change-jar';
 import { Metric } from './edit-table';
 
 @Component({
   selector: 'app-summary-panel',
-  imports: [StackBar, Metric],
+  imports: [ChangeJar, Metric],
   template: `
     @if (store.isEmpty()) {
       <div class="card welcome">
@@ -33,8 +33,8 @@ import { Metric } from './edit-table';
       </div>
     } @else {
       <div class="card">
-        <h3>This Month at a Glance</h3>
-        <app-stack-bar [segments]="glance()" />
+        <h3>This Month's Jar</h3>
+        <app-change-jar [income]="m().netIncome" [layers]="jarLayers()" />
       </div>
 
       <div class="card">
@@ -163,17 +163,14 @@ export class SummaryPanel {
   money0f = money0f;
   pct = pct;
 
-  readonly glance = computed<Segment[]>(() => {
+  readonly jarLayers = computed<JarLayer[]>(() => {
     const m = this.m();
-    const segs: Segment[] = [
+    return [
       { label: 'Living expenses', value: m.expensesTotal, color: 'var(--c-living)' },
       { label: 'Debt payments', value: m.totalMonthlyDebtPayments, color: 'var(--c-debt)' },
       { label: 'Saving', value: m.savingTotal, color: 'var(--c-saving)' },
       { label: 'Investing', value: m.investingCashflow, color: 'var(--c-investing)' },
-      { label: 'Remaining', value: Math.max(m.remaining, 0), color: 'var(--c-remaining)' },
     ];
-    if (m.remaining < 0) segs.push({ label: 'Over budget', value: -m.remaining, color: 'var(--c-over)' });
-    return segs;
   });
 
   readonly split = computed(() => {

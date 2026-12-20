@@ -1,15 +1,16 @@
-# The Financial Breakdown
+# Spare Change
 
-*Break down the numbers before they break you down.*
+*Know what you've got left after life's bills.*
 
-Spreadsheet-style personal finance tools, rebuilt in Angular from the original Streamlit app. Use it without an account; log in to save your numbers and come back later. No bank connections, no scraping, everything is manual and transparent.
+A friendly, spreadsheet-style budget for everyday life, rebuilt in Angular from the original Streamlit app (formerly The Financial Breakdown). Use it without an account; log in to save your numbers and come back later. No bank connections, no scraping, everything is manual and transparent.
 
 ## What's inside
 
-**Personal Finance Dashboard**
+**Budget Dashboard**
+- The change jar: an animated jar of your monthly income that fills with living expenses, debt, saving and investing, with what's left on top as gold coins. Coins drop in when your spare change grows, and the jar overflows in red when you're over budget.
 - Monthly cash flow: income, fixed, essential and non-essential expenses, saving and investing, in editable tables that recalculate as you type
 - Optional paycheck breakdown (gross to net) with taxes, employee retirement, benefits, other/SSI, and company match
-- Summary: this month at a glance, what's left monthly, biweekly, weekly and daily, a needs/wants/save split, and a plain-language check-in
+- Summary: what's left monthly, biweekly, weekly and daily, a needs/wants/save split, and a plain-language check-in
 - Emergency minimum: fixed bills + essentials + minimum debt payments, at 1, 3, 6 and 12 months
 - Net worth: assets and liabilities
 - Consumer debt: per-debt and overall payoff estimates, alerts when a payment doesn't cover interest, a debt-burden gauge, and avalanche vs. snowball payoff order
@@ -24,7 +25,8 @@ Spreadsheet-style personal finance tools, rebuilt in Angular from the original S
 
 - **Frontend:** Angular 22 (standalone components, signals, zoneless)
 - **Backend:** Supabase Auth + Postgres via `@supabase/supabase-js`; no server of its own
-- **Charts:** hand-built SVG; no charting library
+- **Charts:** hand-built SVG, including the animated change jar; no charting library
+- **Look:** "Treasure chest" palette (gold, ruby, emerald, sapphire, amethyst) with light and dark themes
 - **Fonts:** Fraunces and Public Sans, self-hosted via Fontsource
 - **Tests:** Vitest via the Angular CLI test builder
 
@@ -41,7 +43,7 @@ src/app/
     pf-store.service.ts        Dashboard state, load/save
     mortgage-store.service.ts  Mortgage inputs, results, load/save
     supabase.service.ts        Client, auth session, state table reads/writes
-  components/                  Editable table, metric, charts, summary panel, account panel
+  components/                  Change jar, editable table, metric, charts, summary panel, account panel
   pages/                       Dashboard, Mortgage, About
 ```
 
@@ -57,7 +59,7 @@ If you add the Netlify site to Supabase, also add its URL under Authentication >
 
 ## Deploying
 
-`netlify.toml` builds with `npm run build`, publishes `dist/the-financial-breakdown/browser`, and rewrites every path to `index.html` so deep links work.
+`netlify.toml` builds with `npm run build`, publishes `dist/spare-change/browser`, and rewrites every path to `index.html` so deep links work.
 
 ## Tests
 
@@ -68,4 +70,4 @@ If you add the Netlify site to Supabase, also add its URL under Authentication >
 - Tables update live; there are no per-tab Save buttons. Saving to your account is still one explicit **Save my data** click.
 - With the paycheck breakdown off, its deductions are ignored everywhere (the old app zeroed them when you saved with the toggle off).
 - Logging out clears the numbers on screen.
-- Light and dark themes, and a layout that works on a phone.
+- New name, a brighter palette, the change jar, light and dark themes, and a layout that works on a phone.

@@ -7,8 +7,8 @@ import { RouterLink } from '@angular/router';
   template: `
     <div class="page about">
       <header class="page-head">
-        <h1>About this Dashboard</h1>
-        <p>Break down the numbers before they break you down.</p>
+        <h1>About Spare Change</h1>
+        <p>A friendly budget for everyday life, so you always know what you have left.</p>
       </header>
 
       <div class="card">
@@ -23,7 +23,7 @@ import { RouterLink } from '@angular/router';
         </ul>
         <p>Using that spreadsheet, I paid off about $20,000 of debt by mid-2025, including 3 credit cards, a consolidation loan, an auto loan, a student loan, and my financed iPhone.</p>
         <p>That clarity helped me finally qualify for a solid mortgage and buy my home in August 2025.</p>
-        <p>This dashboard is that spreadsheet, rebuilt as a cleaner, friendlier tool so you don't have to DIY it from scratch.</p>
+        <p>Spare Change is that spreadsheet, rebuilt as a cleaner, friendlier tool so you don't have to DIY it from scratch.</p>
       </div>
 
       <div class="card">
@@ -69,7 +69,7 @@ import { RouterLink } from '@angular/router';
     dd { margin: 2px 0 0; color: var(--ink-2); }
     ul.plain { margin-bottom: 12px; }
     .quotes { list-style: none; padding: 0; margin: 0 0 12px; }
-    .quotes li { font-family: var(--font-display); font-style: italic; font-size: 16px; padding: 6px 0 6px 14px; border-left: 3px solid var(--accent-wash); margin: 6px 0; }
+    .quotes li { font-family: var(--font-display); font-style: italic; font-size: 16px; padding: 6px 0 6px 14px; border-left: 3px solid var(--accent); margin: 6px 0; }
     .sig { text-align: center; color: var(--ink-2); font-size: 14px; margin: 24px 0 14px; }
     .cta { text-align: center; }
     .cta .btn { text-decoration: none; display: inline-block; }

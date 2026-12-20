@@ -1,17 +1,17 @@
 <div class="page">
   <header class="page-head">
-    <h1>Financial Breakdown</h1>
-    <p>Break down the numbers before they break you down. Everything updates as you type.</p>
+    <h1>Your Budget</h1>
+    <p>Know what you've got left after life's bills. Everything updates as you type.</p>
     @if (store.loading()) { <p class="small muted">Loading your saved numbers…</p> }
   </header>
 
   <!-- Monthly outlook -->
   <section class="card outlook" aria-label="Monthly outlook">
     <p class="eyebrow">Monthly Outlook · {{ s().monthLabel }}</p>
-    <div class="metrics">
+    <div class="metrics gems">
       <app-metric label="Net income" [value]="money(m().netIncome)" />
       <app-metric label="Expenses" [value]="money(m().totalOutflow)" />
-      <app-metric label="Leftover" [value]="money(m().remaining)" [negative]="m().remaining < 0" />
+      <app-metric label="Spare change" [value]="money(m().remaining)" [negative]="m().remaining < 0" />
       <app-metric label="Emergency min" [value]="money(m().emergencyMinimumMonthly)" />
       <app-metric label="Net worth" [value]="money(m().netWorth)" [negative]="m().netWorth < 0" />
       <app-metric label="Debt min" [value]="money(m().totalMonthlyDebtPayments)" />
@@ -117,7 +117,7 @@
     <h2 id="em-h">Emergency Minimum</h2>
     <p class="lede">What you'd actually need each month if income stopped: fixed bills, essentials, and minimum debt payments.</p>
     <div class="card">
-      <div class="metrics">
+      <div class="metrics gems">
         <app-metric label="Monthly" [value]="money(m().emergencyMinimumMonthly)" />
         <app-metric label="3 months" [value]="money(m().emergencyMinimumMonthly * 3)" />
         <app-metric label="6 months" [value]="money(m().emergencyMinimumMonthly * 6)" />

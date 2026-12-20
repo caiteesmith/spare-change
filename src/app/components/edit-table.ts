@@ -40,20 +40,21 @@ import { ColumnDef, Row } from '../core/models';
   styles: `
     .tbl { border: 1px solid var(--rule); border-radius: 12px; background: var(--sheet); overflow: hidden; }
     .head, .row { display: grid; align-items: center; }
-    .head { font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
+    .head { font-size: 12px; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
     .head span { padding: 7px 10px; }
     .row { border-bottom: 1px solid var(--rule-2); }
     .num { text-align: right; }
     input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; padding: 8px 10px; border-radius: 0; }
     input:focus { outline: none; background: var(--accent-wash); box-shadow: inset 0 -2px 0 var(--accent); }
+    input:focus-visible { outline: none; }
     input::placeholder { color: var(--ink-3); opacity: .7; }
     input[type=number] { font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
     input[type=number]::-webkit-inner-spin-button { display: none; }
     .x { border: 0; background: none; color: var(--ink-3); font-size: 18px; cursor: pointer; width: 32px; height: 32px; border-radius: 8px; }
     .x:hover { color: var(--bad); background: var(--bad-wash); }
     .foot { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 4px 4px; }
-    .add { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; font-size: 13px; padding: 6px 8px; cursor: pointer; border-radius: 8px; }
-    .add:hover { background: var(--accent-wash); }
+    .add { border: 0; background: none; color: var(--link); font: inherit; font-weight: 600; font-size: 13px; padding: 6px 8px; cursor: pointer; border-radius: 8px; }
+    .add:hover { background: var(--link-wash); }
     .total { font-size: 13px; color: var(--ink-2); padding-right: 6px; }
     .total b { color: var(--ink); margin-left: 6px; }
   `,

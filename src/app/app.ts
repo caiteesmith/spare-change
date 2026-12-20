@@ -20,13 +20,13 @@ function initialTheme(): Theme {
       <aside class="side" [class.open]="menuOpen()">
         <div class="brand">
           <span class="mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><rect x="4" y="17" width="5" height="11" rx="1.5"/><rect x="13.5" y="11" width="5" height="17" rx="1.5"/><rect x="23" y="4" width="5" height="24" rx="1.5"/></svg>
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M19.6 11.6a5.6 5.6 0 1 0 0 8.8M16 8.5v15" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
           </span>
-          <span>The Financial<br />Breakdown</span>
+          <span class="name">Spare<br />Change</span>
         </div>
 
         <nav aria-label="Pages" (click)="menuOpen.set(false)">
-          <a routerLink="/dashboard" routerLinkActive="on">Personal Finance Dashboard</a>
+          <a routerLink="/dashboard" routerLinkActive="on">Budget Dashboard</a>
           <a routerLink="/mortgage" routerLinkActive="on">Mortgage Payoff Calculator</a>
           <a routerLink="/about" routerLinkActive="on">About</a>
         </nav>
@@ -40,7 +40,7 @@ function initialTheme(): Theme {
 
       <header class="topbar">
         <button class="menu" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Menu">☰</button>
-        <span class="brand-sm">The Financial Breakdown</span>
+        <span class="brand-sm">Spare Change</span>
       </header>
 
       <main><router-outlet /></main>
@@ -50,12 +50,13 @@ function initialTheme(): Theme {
     .shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
     .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 22px 18px; border-right: 1px solid var(--rule); background: var(--paper-2); display: flex; flex-direction: column; gap: 22px; }
     .brand { display: flex; gap: 10px; align-items: center; font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1.15; }
-    .mark { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; flex: none; }
-    .mark svg { width: 20px; fill: var(--accent-ink); }
+    .mark { width: 38px; height: 38px; border-radius: 11px; background: conic-gradient(from 200deg, var(--c-debt), var(--accent), var(--c-investing), var(--c-living), var(--c-balance), var(--c-debt)); display: grid; place-items: center; flex: none; box-shadow: 0 6px 16px -6px rgba(123, 47, 247, .55); }
+    .mark svg { width: 24px; }
+    .name { font-size: 20px; }
     nav { display: grid; gap: 2px; }
     nav a { text-decoration: none; color: var(--ink-2); padding: 8px 10px; border-radius: 9px; font-size: 14px; font-weight: 500; }
     nav a:hover { background: var(--rule-2); color: var(--ink); }
-    nav a.on { background: var(--sheet); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+    nav a.on { background: var(--accent-wash); color: var(--ink); font-weight: 700; box-shadow: inset 4px 0 0 var(--accent); }
     .acct { border-top: 1px solid var(--rule); padding-top: 18px; }
     .theme { margin-top: auto; align-self: start; border: 0; background: none; color: var(--ink-3); font: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; }
     .theme:hover { color: var(--ink); }

@@ -31,14 +31,18 @@
   --info: #3a72d6;
   --info-wash: #e4ecfc;
 
-  /* Series */
-  --c-living: #a093bb;    /* lavender gray: everyday spending stays calm */
-  --c-debt: #ff4d6d;      /* pink-red */
-  --c-saving: #24b0e4;    /* sky */
-  --c-investing: #8b5cf6; /* violet */
-  --c-remaining: #ff9a2e; /* orange-gold: spare change, always */
+  /* Category colors: the same color means the same thing everywhere (jar, charts, Budget page). */
+  --c-income: #16a34a;     /* green: money coming in */
+  --c-fixed: #6366f1;      /* indigo: fixed bills */
+  --c-essentials: #0ea5e9; /* sky: essentials */
+  --c-fun: #ec4899;        /* pink: fun stuff */
+  --c-debt: #ef4444;       /* red: debt payments */
+  --c-saving: #10b981;     /* emerald: saving */
+  --c-investing: #8b5cf6;  /* violet: investing */
+  --c-remaining: #f59e0b;  /* gold: spare change, always */
   --c-over: #dc3159;
   --c-balance: #8b5cf6;
+  --c-living: var(--c-fixed);
 
   /* Names older components use */
   --brass: var(--gold);

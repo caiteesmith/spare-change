@@ -1,6 +1,6 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { computeMetrics, isEmptyState } from './pf-calcs';
-import { payloadToState, stateToPayload } from './pf-payload';
+import { localIsoSeconds, payloadToState, stateToPayload } from './pf-payload';
 import { Deductions, defaultPfState, PfPayload, PfState, Row, TableKey } from './models';
 import { SupabaseService } from './supabase.service';
 
@@ -55,7 +55,9 @@ export class PfStore {
     if (!id) return;
     this.saveStatus.set({ kind: 'saving' });
     try {
-      await this.sb.saveState('pf_state', id, stateToPayload(this.state(), this.metrics()));
+      const savedAt = localIsoSeconds();
+      await this.sb.saveState('pf_state', id, stateToPayload(this.state(), this.metrics(), savedAt));
+      this.state.update((s) => ({ ...s, savedAt }));
       this.savedSnap.set(JSON.stringify(this.state()));
       this.saveStatus.set({ kind: 'saved', message: 'Saved to your account.' });
     } catch (e) {

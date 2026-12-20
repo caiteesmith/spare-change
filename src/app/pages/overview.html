@@ -1,9 +1,14 @@
 <div class="page">
   <header class="page-head">
     <div>
-      <h1>{{ month() }}</h1>
+      <h1>{{ month }}</h1>
+      <p class="saved">
+        @if (store.loading()) { Loading your saved numbers… }
+        @else if (lastSaved(); as t) { Last saved {{ t }} }
+        @else if (sb.user()) { Not saved yet. Press Save at the top to keep these numbers. }
+        @else { Log in to save your numbers and pick up where you left off. }
+      </p>
     </div>
-    @if (store.loading()) { <p class="small muted">Loading your saved numbers…</p> }
   </header>
 
   <!-- Hero: the jar and the headline figures -->
@@ -68,7 +73,7 @@
       </div>
       <div class="card">
         <div class="head"><h3>Biggest expenses</h3><a routerLink="/budget">Edit</a></div>
-        <app-hbars [items]="topExpenses()" color="var(--c-living)" empty="Add expenses on the Budget page to see your biggest ones." />
+        <app-hbars [items]="topExpenses()" empty="Add expenses on the Budget page to see your biggest ones." />
       </div>
       <div class="card">
         <div class="head"><h3>Needs, wants, saving</h3></div>

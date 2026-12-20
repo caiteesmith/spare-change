@@ -40,6 +40,8 @@ export type TableKey = keyof PfTables;
 
 export interface PfState {
   monthLabel: string;
+  /** When these numbers were last saved to the account (ISO, local time), if ever. */
+  savedAt: string | null;
   useBreakdown: boolean;
   deductions: Deductions;
   tables: PfTables;
@@ -73,29 +75,32 @@ export interface ColumnDef {
   key: string;
   label: string;
   type: 'text' | 'number';
+  /** Notes and other optional columns stay hidden until the person asks for them. */
+  optional?: boolean;
   step?: number;
   max?: number;
   placeholder?: string;
 }
 
-const textCol = (key: string, placeholder = ''): ColumnDef => ({ key, label: key, type: 'text', placeholder });
-const moneyCol = (key: string, step = 25): ColumnDef => ({ key, label: key, type: 'number', step });
+const textCol = (key: string, label = key, placeholder = ''): ColumnDef => ({ key, label, type: 'text', placeholder });
+const notesCol: ColumnDef = { key: 'Notes', label: 'Notes', type: 'text', placeholder: 'Optional note', optional: true };
+const moneyCol = (key: string, label: string, step = 25): ColumnDef => ({ key, label, type: 'number', step });
 
 export const TABLE_COLUMNS: Record<TableKey, ColumnDef[]> = {
-  income: [textCol('Source'), moneyCol('Monthly Amount', 50), textCol('Notes')],
-  fixed_expenses: [textCol('Expense'), moneyCol('Monthly Amount'), textCol('Notes')],
-  essential_expenses: [textCol('Expense'), moneyCol('Monthly Amount'), textCol('Notes')],
-  nonessential_expenses: [textCol('Expense'), moneyCol('Monthly Amount'), textCol('Notes')],
-  saving: [textCol('Bucket'), moneyCol('Monthly Amount'), textCol('Notes')],
-  investing: [textCol('Bucket'), moneyCol('Monthly Amount'), textCol('Notes')],
-  assets: [textCol('Asset'), moneyCol('Value', 100), textCol('Notes')],
-  liabilities: [textCol('Liability'), moneyCol('Value', 100), textCol('Notes')],
+  income: [textCol('Source', 'Source', 'e.g. Paycheck'), moneyCol('Monthly Amount', 'Per month', 50), notesCol],
+  fixed_expenses: [textCol('Expense', 'Bill', 'e.g. Rent'), moneyCol('Monthly Amount', 'Per month'), notesCol],
+  essential_expenses: [textCol('Expense', 'Expense', 'e.g. Groceries'), moneyCol('Monthly Amount', 'Per month'), notesCol],
+  nonessential_expenses: [textCol('Expense', 'Expense', 'e.g. Dining out'), moneyCol('Monthly Amount', 'Per month'), notesCol],
+  saving: [textCol('Bucket', 'Goal', 'e.g. Emergency fund'), moneyCol('Monthly Amount', 'Per month'), notesCol],
+  investing: [textCol('Bucket', 'Account', 'e.g. Roth IRA'), moneyCol('Monthly Amount', 'Per month'), notesCol],
+  assets: [textCol('Asset', 'What you own', 'e.g. Savings'), moneyCol('Value', 'Value', 100), notesCol],
+  liabilities: [textCol('Liability', 'What you owe', 'e.g. Car loan'), moneyCol('Value', 'Balance', 100), notesCol],
   debt_details: [
-    textCol('Debt'),
-    moneyCol('Balance', 100),
-    { key: 'APR %', label: 'APR %', type: 'number', step: 0.01, max: 60 },
-    moneyCol('Monthly Payment', 10),
-    textCol('Notes'),
+    textCol('Debt', 'Debt', 'e.g. Credit card'),
+    moneyCol('Balance', 'Balance', 100),
+    { key: 'APR %', label: 'Rate (APR %)', type: 'number', step: 0.01, max: 60 },
+    moneyCol('Monthly Payment', 'Payment', 10),
+    notesCol,
   ],
 };
 
@@ -147,6 +152,7 @@ export function monthLabel(d = new Date()): string {
 export function defaultPfState(): PfState {
   return {
     monthLabel: monthLabel(),
+    savedAt: null,
     useBreakdown: false,
     deductions: emptyDeductions(),
     tables: defaultTables(),

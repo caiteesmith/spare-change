@@ -2,7 +2,7 @@
 // Mirrors apply_payload_to_state / build_payload_from_state in tools/pf_state.py.
 import { num } from './format';
 import { Metrics } from './pf-calcs';
-import { defaultPfState, PfPayload, PfState, PfTables, Row, TABLE_COLUMNS, TableKey } from './models';
+import { defaultPfState, monthLabel, PfPayload, PfState, PfTables, Row, TABLE_COLUMNS, TableKey } from './models';
 
 /** Keeps only the expected columns, in order, with numbers coerced (sanitize_editor_df). */
 export function sanitizeRows(key: TableKey, rows: unknown): Row[] {
@@ -34,6 +34,7 @@ export function payloadToState(payload: PfPayload | null | undefined): PfState {
 
   return {
     monthLabel: payload.month_label ?? base.monthLabel,
+    savedAt: typeof payload.saved_at === 'string' ? payload.saved_at : null,
     useBreakdown: !!payload.monthly_cash_flow?.paycheck_breakdown_enabled,
     deductions: {
       taxes: num(gb.taxes),
@@ -52,19 +53,19 @@ export function payloadToState(payload: PfPayload | null | undefined): PfState {
 }
 
 /** Python's datetime.now().isoformat(timespec="seconds"): local time, no zone. */
-function localIsoSeconds(d = new Date()): string {
+export function localIsoSeconds(d = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
 }
 
-export function stateToPayload(state: PfState, metrics: Metrics): PfPayload {
+export function stateToPayload(state: PfState, metrics: Metrics, savedAt = localIsoSeconds()): PfPayload {
   const d = state.deductions;
   const tables = {} as Record<TableKey, Row[]>;
   for (const key of Object.keys(state.tables) as TableKey[]) tables[key] = sanitizeRows(key, state.tables[key]);
 
   return {
-    saved_at: localIsoSeconds(),
-    month_label: state.monthLabel,
+    saved_at: savedAt,
+    month_label: monthLabel(),
     settings: { ...state.settings },
     gross_breakdown_optional: {
       taxes: num(d.taxes),

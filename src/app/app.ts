@@ -77,7 +77,7 @@ import { SupabaseService } from './core/supabase.service';
             <a routerLink="/budget">Budget</a>
             <a routerLink="/net-worth">Net Worth</a>
             <a routerLink="/debt">Debt</a>
-            <a routerLink="/mortgage">Mortgage payoff</a>
+            <a routerLink="/mortgage">Mortgage Payoff</a>
           </div>
           <div>
             <h4>SpareChange</h4>

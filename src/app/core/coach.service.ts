@@ -5,7 +5,7 @@ import { money0f } from './format';
 import { PfStore } from './pf-store.service';
 import { ToastService } from './toast.service';
 
-export interface Step { key: string; label: string; done: boolean; anchor: string }
+export interface Step { key: string; label: string; done: boolean; anchor: string; color: string }
 
 const CHEERS: Record<string, string> = {
   income: "Income's in. Nice start!",
@@ -23,11 +23,11 @@ export class CoachService {
   readonly steps = computed<Step[]>(() => {
     const m = this.store.metrics();
     return [
-      { key: 'income', label: 'Income', done: m.totalIncome > 0, anchor: 'income' },
-      { key: 'fixed', label: 'Fixed bills', done: m.fixedTotal > 0, anchor: 'spending' },
-      { key: 'essentials', label: 'Essentials', done: m.essentialTotal > 0, anchor: 'spending' },
-      { key: 'fun', label: 'Fun stuff', done: m.nonessentialTotal > 0, anchor: 'spending' },
-      { key: 'saving', label: 'Saving', done: m.savingTotal + m.investingTotal > 0, anchor: 'saving' },
+      { key: 'income', label: 'Income', done: m.totalIncome > 0, anchor: 'income', color: 'var(--c-income)' },
+      { key: 'fixed', label: 'Fixed bills', done: m.fixedTotal > 0, anchor: 'fixed', color: 'var(--c-fixed)' },
+      { key: 'essentials', label: 'Essentials', done: m.essentialTotal > 0, anchor: 'essentials', color: 'var(--c-essentials)' },
+      { key: 'fun', label: 'Fun stuff', done: m.nonessentialTotal > 0, anchor: 'fun', color: 'var(--c-fun)' },
+      { key: 'saving', label: 'Saving', done: m.savingTotal + m.investingTotal > 0, anchor: 'saving', color: 'var(--c-saving)' },
     ];
   });
   readonly doneCount = computed(() => this.steps().filter((s) => s.done).length);

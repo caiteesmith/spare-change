@@ -1,87 +1,90 @@
-// Monthly cash flow: income, bills and spending, saving and investing (tools/pf_ui_*.py).
-import { Component, computed, inject, signal } from '@angular/core';
+// Monthly cash flow: income, bills, spending, saving and investing (tools/pf_ui_*.py).
+// One card per category, each with its own color so it matches the jar and charts.
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EditTable } from '../components/edit-table';
 import { Num } from '../components/num';
 import { BudgetProgress } from '../components/budget-progress';
 import { CoinBurst } from '../components/coin-burst';
+import { CatIcon } from '../components/cat-icon';
 import { CoachService } from '../core/coach.service';
 import { money, money0f, num } from '../core/format';
 import { Deductions, Row, TABLE_COLUMNS, TableKey } from '../core/models';
 import { PfStore } from '../core/pf-store.service';
 
+interface Section { key: TableKey; id: string; title: string; hint: string; color: string; icon: string }
+
 @Component({
   selector: 'app-budget',
-  imports: [EditTable, RouterLink, Num, BudgetProgress, CoinBurst],
+  imports: [EditTable, RouterLink, Num, BudgetProgress, CoinBurst, CatIcon],
   template: `
     <div class="page">
       <header class="page-head">
         <div>
           <h1>Budget</h1>
-          <p>Monthly amounts. Totals update as you type; convert yearly bills by dividing by 12.</p>
+          <p>Use monthly amounts. For yearly bills, divide by 12. Everything adds up as you type.</p>
         </div>
       </header>
 
       <div class="layout">
         <div class="main">
           <app-budget-progress />
-          <section class="card" id="income">
-            <h2>Income</h2>
-            <p class="small muted">Every source of money coming in, including side income.</p>
-            <app-edit-table caption="Income" [columns]="cols.income" [rows]="rows('income')" totalKey="Monthly Amount" (rowsChange)="set('income', $event)" />
+
+          <!-- Income -->
+          <section class="card cat" id="income" style="--cat: var(--c-income)">
+            <header class="cat-head">
+              <app-cat-icon name="income" />
+              <div><h2>Income</h2><p>Every paycheck and side gig coming in.</p></div>
+              <b class="cat-total"><app-num [value]="m().totalIncome" /></b>
+            </header>
+            <app-edit-table caption="Income" accent="var(--c-income)" [columns]="cols.income" [rows]="rows('income')"
+              totalKey="Monthly Amount" (rowsChange)="set('income', $event)" />
 
             <div class="breakdown">
               <label class="switch">
                 <input type="checkbox" [checked]="s().useBreakdown" (change)="store.setUseBreakdown($any($event.target).checked)" />
-                My income above is gross pay; subtract paycheck deductions
+                These are gross amounts; subtract taxes and paycheck deductions
               </label>
               @if (s().useBreakdown) {
                 <div class="ded">
                   @for (f of deductionFields; track f.key) {
                     <label class="field">{{ f.label }}
                       <span class="money-in">
-                        <input type="number" min="0" step="25" inputmode="decimal" placeholder="0.00"
+                        <input type="number" min="0" step="25" inputmode="decimal" placeholder="0"
                           [value]="s().deductions[f.key] || ''" (input)="setDeduction(f.key, $any($event.target).value)" />
                       </span>
                       @if (f.help) { <span class="hint">{{ f.help }}</span> }
                     </label>
                   }
                 </div>
-                <p class="small muted net">Take-home: <b>{{ money(m().netIncome) }}</b> ({{ money(m().totalIncome) }} gross minus {{ money(m().manualDeductionsTotal) }})</p>
+                <p class="small muted net">Take-home: <b>{{ money(m().netIncome) }}</b></p>
               }
             </div>
           </section>
 
-          <section class="card" id="spending">
-            <h2>Bills and spending</h2>
-            <details class="x tips">
-              <summary>Where to look so nothing gets missed</summary>
-              <div class="body small">
-                <ul class="plain">
-                  <li><b>Bank and card statements:</b> search common merchants; watch for fees and interest</li>
-                  <li><b>Amazon:</b> Subscribe &amp; Save, recurring household orders</li>
-                  <li><b>Apple and Google:</b> storage plans, app subscriptions</li>
-                  <li><b>Streaming and memberships:</b> video, music, gym, clubs, Patreon</li>
-                  <li><b>Gaming:</b> online passes, subscriptions, in-game purchases</li>
-                </ul>
-              </div>
-            </details>
-            <h3 class="tbl-h">Fixed bills <small>the same every month</small></h3>
-            <app-edit-table caption="Fixed bills" [columns]="cols.fixed_expenses" [rows]="rows('fixed_expenses')" totalKey="Monthly Amount" (rowsChange)="set('fixed_expenses', $event)" />
-            <h3 class="tbl-h">Essentials <small>needed, but they vary</small></h3>
-            <app-edit-table caption="Essentials" [columns]="cols.essential_expenses" [rows]="rows('essential_expenses')" totalKey="Monthly Amount" (rowsChange)="set('essential_expenses', $event)" />
-            <h3 class="tbl-h">Non-essentials <small>the fun stuff</small></h3>
-            <app-edit-table caption="Non-essentials" [columns]="cols.nonessential_expenses" [rows]="rows('nonessential_expenses')" totalKey="Monthly Amount" (rowsChange)="set('nonessential_expenses', $event)" />
-          </section>
+          <details class="x tips">
+            <summary>Tip: where to find everything you spend</summary>
+            <div class="body small">
+              <ul class="plain">
+                <li><b>Bank and card statements:</b> scan the last 1 to 2 months for repeat charges, fees and interest</li>
+                <li><b>Amazon:</b> Subscribe &amp; Save and recurring household orders</li>
+                <li><b>Apple and Google:</b> storage plans and app subscriptions</li>
+                <li><b>Streaming and memberships:</b> video, music, gym, clubs</li>
+              </ul>
+            </div>
+          </details>
 
-          <section class="card" id="saving">
-            <h2>Saving and investing</h2>
-            <p class="small muted">What you actually put away each month. Many planners suggest about 15% of gross pay toward retirement, match included; it's a reference point, not a rule.</p>
-            <h3 class="tbl-h">Saving</h3>
-            <app-edit-table caption="Saving" [columns]="cols.saving" [rows]="rows('saving')" totalKey="Monthly Amount" (rowsChange)="set('saving', $event)" />
-            <h3 class="tbl-h">Investing</h3>
-            <app-edit-table caption="Investing" [columns]="cols.investing" [rows]="rows('investing')" totalKey="Monthly Amount" (rowsChange)="set('investing', $event)" />
-          </section>
+          @for (sec of spending; track sec.key) {
+            <section class="card cat" [id]="sec.id" [style.--cat]="sec.color">
+              <header class="cat-head">
+                <app-cat-icon [name]="sec.icon" />
+                <div><h2>{{ sec.title }}</h2><p>{{ sec.hint }}</p></div>
+                <b class="cat-total"><app-num [value]="totalOf(sec.key)" /></b>
+              </header>
+              <app-edit-table [caption]="sec.title" [accent]="sec.color" [columns]="cols[sec.key]" [rows]="rows(sec.key)"
+                totalKey="Monthly Amount" (rowsChange)="set(sec.key, $event)" />
+            </section>
+          }
 
           <section class="card reset">
             <h3>Start over</h3>
@@ -97,14 +100,14 @@ import { PfStore } from '../core/pf-store.service';
 
         <aside class="card totals" aria-label="Running totals">
           <h3>This month</h3>
+          <div class="in"><span>Coming in</span><b><app-num [value]="m().netIncome" /></b></div>
           <ul>
-            <li><span>Coming in</span><b><app-num [value]="m().netIncome" /></b></li>
-            <li class="out"><span><i style="background: var(--c-living)"></i>Fixed bills</span><b><app-num [value]="m().fixedTotal" /></b></li>
-            <li class="out"><span><i style="background: var(--c-living)"></i>Essentials</span><b><app-num [value]="m().essentialTotal" /></b></li>
-            <li class="out"><span><i style="background: var(--c-living)"></i>Non-essentials</span><b><app-num [value]="m().nonessentialTotal" /></b></li>
-            <li class="out"><span><i style="background: var(--c-debt)"></i>Debt payments <a routerLink="/debt">edit</a></span><b><app-num [value]="m().totalMonthlyDebtPayments" /></b></li>
-            <li class="out"><span><i style="background: var(--c-saving)"></i>Saving</span><b><app-num [value]="m().savingTotal" /></b></li>
-            <li class="out"><span><i style="background: var(--c-investing)"></i>Investing</span><b><app-num [value]="m().investingCashflow" /></b></li>
+            @for (t of outflows(); track t.label) {
+              <li [class.zero]="!t.value">
+                <span><i [style.background]="t.color"></i>{{ t.label }}@if (t.link) { <a [routerLink]="t.link">edit</a> }</span>
+                <b><app-num [value]="t.value" /></b>
+              </li>
+            }
           </ul>
           <div class="spare" [class.neg]="m().remaining < 0">
             <app-coin-burst [trigger]="coach.spareBurst()" />
@@ -119,33 +122,37 @@ import { PfStore } from '../core/pf-store.service';
   `,
   styles: `
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
-    .main { display: grid; gap: 18px; }
+    .main { display: grid; gap: 16px; }
     .main .card + .card { margin-top: 0; }
-    .main section.card { scroll-margin-top: 80px; }
-    h2 { margin-bottom: 6px; }
-    .tbl-h { font-size: 14px; margin: 20px 0 8px; }
-    .tbl-h small { font-size: 13px; color: var(--ink-3); font-weight: 400; margin-left: 6px; }
-    .breakdown { margin-top: 18px; }
+    .cat { scroll-margin-top: 80px; }
+    .cat-head { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .cat-head h2 { font-size: 18px; }
+    .cat-head p { margin: 1px 0 0; font-size: 13px; color: var(--ink-2); }
+    .cat-total { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: color-mix(in srgb, var(--cat) 78%, #000); }
+    .breakdown { margin-top: 14px; }
     .ded { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
     .net { margin: 12px 0 0; }
-    .tips { margin: 10px 0 0; }
+    .tips { margin: 0; }
     .reset .btn { margin-right: 8px; }
     .totals { position: sticky; top: 84px; }
+    .in { display: flex; justify-content: space-between; font-size: 15px; padding: 4px 0 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+    .in b { color: color-mix(in srgb, var(--c-income) 80%, #000); font-weight: 600; }
     .totals ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-    .totals li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule-2); }
+    .totals li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; transition: opacity .2s; }
+    .totals li.zero { opacity: .45; }
     .totals li span { color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
-    .totals li a { font-size: 13px; }
+    .totals li a { font-size: 12px; }
     .totals li b { font-weight: 500; }
-    .totals li.out b::before { content: '−'; color: var(--ink-3); margin-right: 3px; }
-    .totals i { width: 8px; height: 8px; border-radius: 50%; }
-    .spare { position: relative; transition: background .3s, border-color .3s; margin: 14px 0 16px; padding: 14px; border: 1px solid rgba(255, 154, 46, .4); border-radius: 12px; background: var(--accent-wash); display: grid; }
+    .totals li b::before { content: '−'; color: var(--ink-3); margin-right: 3px; }
+    .totals i { width: 10px; height: 10px; border-radius: 3px; }
+    .spare { position: relative; transition: background .3s, border-color .3s; margin: 14px 0 16px; padding: 14px; border: 1px solid rgba(245, 158, 11, .4); border-radius: 12px; background: #fff7e6; display: grid; }
     .spare span { color: var(--ink-2); font-size: 13px; }
-    .spare b { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--gold-hi); }
+    .spare b { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: #c2610c; }
     .spare small { color: var(--ink-2); font-size: 13px; }
     .spare.neg { border-color: var(--bad); background: var(--bad-wash); }
     .spare.neg span, .spare.neg b { color: var(--bad); }
     @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .totals { position: static; order: -1; } }
-    @media (max-width: 640px) { .ded { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .ded { grid-template-columns: 1fr; } .cat-head { grid-template-columns: auto 1fr; } .cat-total { grid-column: 2; } }
   `,
 })
 export class BudgetPage {
@@ -158,6 +165,14 @@ export class BudgetPage {
   money = money;
   money0f = money0f;
 
+  readonly spending: Section[] = [
+    { key: 'fixed_expenses', id: 'fixed', title: 'Fixed bills', hint: 'Same amount every month: rent, car payment, phone.', color: 'var(--c-fixed)', icon: 'fixed' },
+    { key: 'essential_expenses', id: 'essentials', title: 'Essentials', hint: "Needed, but the amount varies: groceries, gas, utilities.", color: 'var(--c-essentials)', icon: 'essentials' },
+    { key: 'nonessential_expenses', id: 'fun', title: 'Fun stuff', hint: 'The extras: dining out, subscriptions, shopping, travel.', color: 'var(--c-fun)', icon: 'fun' },
+    { key: 'saving', id: 'saving', title: 'Saving', hint: 'What you set aside each month for goals and emergencies.', color: 'var(--c-saving)', icon: 'saving' },
+    { key: 'investing', id: 'investing', title: 'Investing', hint: 'Retirement and brokerage contributions you make yourself.', color: 'var(--c-investing)', icon: 'investing' },
+  ];
+
   readonly deductionFields: { key: keyof Deductions; label: string; help?: string }[] = [
     { key: 'taxes', label: 'Taxes' },
     { key: 'retirement', label: 'Retirement (yours)' },
@@ -165,6 +180,23 @@ export class BudgetPage {
     { key: 'otherSsi', label: 'Other/SSI' },
     { key: 'match', label: 'Company match', help: 'Counts as retirement savings; does not reduce take-home.' },
   ];
+
+  outflows() {
+    const m = this.m();
+    return [
+      { label: 'Fixed bills', value: m.fixedTotal, color: 'var(--c-fixed)' },
+      { label: 'Essentials', value: m.essentialTotal, color: 'var(--c-essentials)' },
+      { label: 'Fun stuff', value: m.nonessentialTotal, color: 'var(--c-fun)' },
+      { label: 'Debt payments', value: m.totalMonthlyDebtPayments, color: 'var(--c-debt)', link: '/debt' },
+      { label: 'Saving', value: m.savingTotal, color: 'var(--c-saving)' },
+      { label: 'Investing', value: m.investingCashflow, color: 'var(--c-investing)' },
+    ];
+  }
+
+  totalOf(key: TableKey) {
+    const m = this.m();
+    return { fixed_expenses: m.fixedTotal, essential_expenses: m.essentialTotal, nonessential_expenses: m.nonessentialTotal, saving: m.savingTotal, investing: m.investingTotal }[key as 'saving'] ?? 0;
+  }
 
   rows(key: TableKey): Row[] {
     return this.s().tables[key] as unknown as Row[];

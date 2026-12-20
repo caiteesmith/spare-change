@@ -18,7 +18,7 @@ import { CoinBurst } from './coin-burst';
       <ol>
         @for (s of coach.steps(); track s.key) {
           <li>
-            <a [href]="'budget#' + s.anchor" (click)="jump($event, s.anchor)" [class.done]="s.done" [class.pop]="coach.justDone() === s.key">
+            <a [href]="'budget#' + s.anchor" (click)="jump($event, s.anchor)" [class.done]="s.done" [class.pop]="coach.justDone() === s.key" [style.--c]="s.color">
               <span class="tick" aria-hidden="true">
                 @if (s.done) { <svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg> }
               </span>
@@ -40,10 +40,11 @@ import { CoinBurst } from './coin-burst';
     a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 6px; border-radius: 999px; font-size: 13px; font-weight: 500;
         color: var(--ink-2); text-decoration: none; background: var(--panel-2); border: 1px solid var(--line); transition: background .25s, color .25s, border-color .25s; }
     a:hover { border-color: rgba(70, 30, 110, .25); color: var(--ink); }
-    .tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px dashed var(--ink-3); display: grid; place-items: center; transition: background .25s, border-color .25s; }
+    .tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px dashed var(--c, var(--ink-3)); display: grid; place-items: center; transition: background .25s, border-color .25s; }
     .tick svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14; stroke-dashoffset: 14; animation: draw .35s .05s var(--ease-out) forwards; }
     a.done { color: var(--ink); background: #fff; }
-    a.done .tick { border: 0; background: var(--grad); }
+    a.done .tick { border: 0; background: var(--c); }
+    a.done { border-color: color-mix(in srgb, var(--c) 35%, #fff); }
     a.pop { animation: pop .5s var(--ease-spring); }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes pop { 40% { transform: scale(1.12); } }

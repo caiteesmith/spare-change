@@ -104,7 +104,7 @@ export class Donut {
   fmt = money0f;
 }
 
-export interface HBarItem { label: string; value: number; note?: string }
+export interface HBarItem { label: string; value: number; note?: string; color?: string }
 
 /** Labeled horizontal bars (top_expenses_bar, debt_payoff_order_chart). */
 @Component({
@@ -113,7 +113,7 @@ export interface HBarItem { label: string; value: number; note?: string }
     @for (b of bars(); track $index) {
       <div class="row" [title]="b.label + ': ' + fmt(b.value) + (b.note ? ' · ' + b.note : '')">
         <span class="lbl">@if (numbered()) {<em>{{ $index + 1 }}</em>}{{ b.label }}</span>
-        <span class="track"><span class="bar" [style.width.%]="b.w" [style.background]="color()"></span></span>
+        <span class="track"><span class="bar" [style.width.%]="b.w" [style.background]="b.color || color()"></span></span>
         <span class="val">{{ fmt(b.value) }}@if (b.note) {<small>{{ b.note }}</small>}</span>
       </div>
     } @empty {

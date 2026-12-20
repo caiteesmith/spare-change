@@ -5,8 +5,8 @@
       <p class="saved">
         @if (store.loading()) { Loading your saved numbers… }
         @else if (lastSaved(); as t) { Last saved {{ t }} }
-        @else if (sb.user()) { Not saved yet. Press Save at the top to keep these numbers. }
-        @else { Log in to save your numbers and pick up where you left off. }
+        @else if (sb.user()) { Changes save automatically. }
+        @else { Saved on this device. Log in to keep your numbers on any device. }
       </p>
     </div>
   </header>

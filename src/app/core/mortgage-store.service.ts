@@ -1,4 +1,8 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { clearLocal, readLocal, writeLocal } from './local';
+
+const LOCAL_KEY = 'sparechange:mortgage';
+const AUTOSAVE_MS = 1200;
 import { isoDate, num, parseIsoDate } from './format';
 import {
   buildAmortizationSchedule,
@@ -77,6 +81,7 @@ export class MortgageStore {
 
   readonly inputs = signal<MortgageInputs>(defaultMortgageInputs());
   readonly saveStatus = signal<SaveStatus>({ kind: 'idle' });
+  readonly loading = signal(false);
   private readonly savedSnap = signal(JSON.stringify(defaultMortgageInputs()));
   readonly dirty = computed(() => JSON.stringify(this.inputs()) !== this.savedSnap());
   private loadedFor: string | null = null;
@@ -123,6 +128,9 @@ export class MortgageStore {
   });
 
   constructor() {
+    const local = readLocal<MortgageInputs>(LOCAL_KEY);
+    if (local && typeof local === 'object') this.inputs.set({ ...defaultMortgageInputs(), ...local });
+
     effect(() => {
       const id = this.sb.user()?.id ?? null;
       if (!this.sb.ready()) return;
@@ -134,7 +142,23 @@ export class MortgageStore {
         this.inputs.set(defaultMortgageInputs());
         this.savedSnap.set(JSON.stringify(this.inputs()));
         this.saveStatus.set({ kind: 'idle' });
+        clearLocal(LOCAL_KEY);
       }
+    });
+
+    // Autosave: this browser for guests, the account (after a pause in typing) when logged in.
+    effect((onCleanup) => {
+      const inputs = this.inputs();
+      if (!this.sb.ready() || this.loading()) return;
+      if (!this.sb.user()) {
+        const t = setTimeout(() => writeLocal(LOCAL_KEY, inputs), 300);
+        onCleanup(() => clearTimeout(t));
+        return;
+      }
+      if (this.saveStatus().kind === 'saving' || !this.dirty()) return;
+      // After a failed save, wait longer before trying again so a bad connection isn't hammered.
+      const t = setTimeout(() => void this.save(), this.saveStatus().kind === 'error' ? 10000 : AUTOSAVE_MS);
+      onCleanup(() => clearTimeout(t));
     });
   }
 
@@ -143,8 +167,11 @@ export class MortgageStore {
   }
 
   private async load(userId: string) {
+    this.loading.set(true);
     try {
       const saved = await this.sb.loadState<MtgPayload>('mtg_state', userId);
+      clearLocal(LOCAL_KEY);
+      // No saved mortgage yet: keep what they entered as a guest; autosave stores it.
       if (!saved?.inputs) return;
       const s = saved.inputs;
       const d = defaultMortgageInputs();
@@ -168,6 +195,8 @@ export class MortgageStore {
       this.savedSnap.set(JSON.stringify(this.inputs()));
     } catch (e) {
       console.error('Could not load saved mortgage', e);
+    } finally {
+      this.loading.set(false);
     }
   }
 
@@ -211,7 +240,7 @@ export class MortgageStore {
           housing_without_pmi: ok.housingWithoutPmi,
         },
       });
-      this.savedSnap.set(JSON.stringify(this.inputs()));
+      this.savedSnap.set(JSON.stringify(i));
       this.saveStatus.set({ kind: 'saved', message: 'Mortgage saved to your account.' });
     } catch (e) {
       this.saveStatus.set({ kind: 'error', message: `Save failed: ${(e as Error).message}` });

@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { AccountPanel } from './components/account-panel';
@@ -30,26 +30,18 @@ import { SupabaseService } from './core/supabase.service';
       </nav>
 
       <div class="right">
-        @if (sb.user()) {
-          <span class="status small" role="status">
+        <span class="autosave" role="status" [class.err]="status() === 'error'" [class.pop]="justSaved()">
+          @if (!sb.user()) {
+            <svg viewBox="0 0 16 16" aria-hidden="true" class="ok"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
+            <span title="Your numbers stay in this browser. Log in to keep them on any device.">Saved on this device</span>
+          } @else {
             @switch (status()) {
-              @case ('saving') { Saving… }
-              @case ('error') { <span class="error">Save failed</span> }
-              @case ('dirty') { <span class="dot" aria-hidden="true"></span>Unsaved changes }
-              @default { All changes saved }
+              @case ('error') { Couldn't save <button class="retry" (click)="saveAll()">Retry</button> }
+              @case ('saved') { <svg viewBox="0 0 16 16" aria-hidden="true" class="ok" [class.draw]="justSaved()"><path d="M3 8.5l3.2 3L13 4.5" /></svg> Saved }
+              @default { <span class="spin" aria-hidden="true"></span> Saving… }
             }
-          </span>
-          <button class="btn save" [class.primary]="status() !== 'saved'" [class.done]="justSaved()" (click)="saveAll()"
-            [disabled]="status() === 'saving' || status() === 'saved'">
-            @if (justSaved()) {
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg> Saved
-            } @else if (status() === 'saving') {
-              <span class="spin" aria-hidden="true"></span> Saving
-            } @else {
-              Save
-            }
-          </button>
-        }
+          }
+        </span>
         <div class="acct">
           <button class="btn" (click)="acctOpen.set(!acctOpen())" [attr.aria-expanded]="acctOpen()">
             {{ sb.user() ? 'Account' : 'Log in' }}
@@ -115,16 +107,15 @@ import { SupabaseService } from './core/supabase.service';
     .pill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(70, 30, 110, .14), inset 0 0 0 1px var(--line); opacity: 0; }
     .pill.ready { opacity: 1; transition: transform .45s var(--ease-spring), width .45s var(--ease-spring), opacity .2s; }
     .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-    .status { color: var(--on-bg-2); display: inline-flex; align-items: center; gap: 7px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #ffb25b; animation: breathe 2s ease-in-out infinite; }
-    @keyframes breathe { 50% { opacity: .35; } }
-    .save { display: inline-flex; align-items: center; gap: 6px; min-width: 84px; justify-content: center; }
-    .save svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; animation: draw .4s .05s var(--ease-out) forwards; }
-    .save.done { color: var(--good); background: #fff; border-color: rgba(18, 153, 106, .4); animation: pop .35s var(--ease-spring); }
-    .save.done:disabled { opacity: 1; }
+    .autosave { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--on-bg-2); white-space: nowrap; }
+    .autosave.err { color: #ffd1dc; }
+    .autosave .ok { width: 15px; height: 15px; fill: none; stroke: #7ef0b8; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .autosave .ok.draw { stroke-dasharray: 16; stroke-dashoffset: 16; animation: draw .4s .05s var(--ease-out) forwards; }
+    .autosave.pop { animation: pop .4s var(--ease-spring); }
+    .retry { border: 0; background: #fff; color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes pop { 40% { transform: scale(1.06); } }
-    .spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+    @keyframes pop { 40% { transform: scale(1.08); } }
+    .spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .pop-in { animation: pop-in .22s var(--ease-out); transform-origin: top right; }
     .pop-out { animation: pop-in .15s ease-in reverse forwards; transform-origin: top right; }
@@ -150,7 +141,7 @@ import { SupabaseService } from './core/supabase.service';
     @media (max-width: 860px) {
       .bar { gap: 10px 16px; }
       .bar nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; margin: 0 -12px; }
-      .status { display: none; }
+      .autosave span[title] { display: none; }
     }
   `,
 })
@@ -175,6 +166,16 @@ export class App {
   });
 
   constructor() {
+    // Little check-mark pop each time an autosave lands.
+    let prev = this.status();
+    effect(() => {
+      const now = this.status();
+      if (prev === 'saving' && now === 'saved') {
+        this.justSaved.set(true);
+        setTimeout(() => this.justSaved.set(false), 1400);
+      }
+      prev = now;
+    });
     const router = inject(Router);
     afterNextRender(() => {
       this.movePill();
@@ -212,15 +213,12 @@ export class App {
     this.pill.set({ x: on.offsetLeft, w: on.offsetWidth });
   }
 
+  /** Retry after a failed autosave. */
   async saveAll() {
     const jobs: Promise<void>[] = [];
     if (this.pf.dirty()) jobs.push(this.pf.save());
     if (this.mtg.dirty()) jobs.push(this.mtg.save());
     await Promise.all(jobs);
-    if (this.status() === 'saved') {
-      this.justSaved.set(true);
-      setTimeout(() => this.justSaved.set(false), 1800);
-    }
   }
 
   outside(e: MouseEvent) {

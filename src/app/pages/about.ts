@@ -59,10 +59,10 @@ import { RouterLink } from '@angular/router';
       <div class="card" id="your-data">
         <h2>Your data</h2>
         <ul class="plain">
-          <li>Your numbers stay in this browser until you log in and press <b>Save</b>.</li>
-          <li>Saved numbers are tied to your login and aren't shared with anyone.</li>
+          <li>Everything saves automatically. Without an account, your numbers are kept in this browser only.</li>
+          <li>When you log in, they save to your account instead, so they follow you to any device. They're tied to your login and aren't shared with anyone.</li>
           <li>SpareChange never connects to a bank and never pulls transactions. Everything is entered by you.</li>
-          <li><b>Clear all numbers</b> on the Budget page resets this browser; anything saved to your account stays until you save again.</li>
+          <li><b>Clear all numbers</b> on the Budget page starts you over, including what's saved in your account if you're logged in.</li>
         </ul>
       </div>
 

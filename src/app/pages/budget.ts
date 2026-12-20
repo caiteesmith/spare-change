@@ -88,7 +88,7 @@ interface Section { key: TableKey; id: string; title: string; hint: string; colo
 
           <section class="card reset">
             <h3>Start over</h3>
-            <p class="small muted">Clears every table back to the starting rows on this device. Anything saved to your account stays until you press Save again.</p>
+            <p class="small muted">Clears every table back to the starting rows. If you're logged in, this also clears the numbers saved in your account.</p>
             @if (confirmReset()) {
               <button class="btn danger" (click)="store.reset(); confirmReset.set(false)">Yes, clear everything</button>
               <button class="btn quiet" (click)="confirmReset.set(false)">Keep my numbers</button>

@@ -20,7 +20,7 @@ A friendly, spreadsheet-style budget for everyday life, rebuilt in Angular from 
 
 **Mortgage payoff**: payment from term or a known payment, full amortization schedule, extra monthly and one-time payments with interest and months saved, taxes, insurance, HOA, PMI and the estimated PMI drop-off at 80% LTV.
 
-When you're logged in, one **Save** button in the header saves everything and shows whether you have unsaved changes.
+Everything autosaves: to the browser for guests, and to your account (a moment after you stop typing) when logged in. The header shows Saving… and Saved, with a Retry if a save fails. Numbers entered as a guest move into the account on first login.
 
 ## Tech stack
 
@@ -70,7 +70,7 @@ If you add the Netlify site to Supabase, also add its URL under Authentication >
 
 ## Differences from the Streamlit version
 
-- Tables update live. Saving to your account is one **Save** button in the header, which covers the budget and the mortgage.
+- Tables update live and everything autosaves.
 - With the paycheck breakdown off, its deductions are ignored everywhere (the old app zeroed them when you saved with the toggle off).
 - Logging out clears the numbers on screen.
 - New name, the change jar, a one-screen overview with editing split into its own pages, a modern dark look, and a layout that works on a phone.

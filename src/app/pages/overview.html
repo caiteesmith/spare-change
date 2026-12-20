@@ -38,8 +38,13 @@
         </a>
         <a class="fig" routerLink="/budget">
           <span class="lbl">Safe to spend</span>
-          <span class="val" [class.neg]="m().remaining < 0">{{ money0f(m().remaining / 4.33) }}<small>/week</small></span>
-          <span class="sub">{{ money0f(m().remaining / 30.4) }} a day</span>
+          @if (m().remaining < 0) {
+            <span class="val">$0<small>/week</small></span>
+            <span class="sub neg">{{ money(-m().remaining) }} short this month</span>
+          } @else {
+            <span class="val">{{ money0f(m().remaining / 4.33) }}<small>/week</small></span>
+            <span class="sub">{{ money0f(m().remaining / 30.4) }} a day</span>
+          }
         </a>
         <a class="fig" routerLink="/budget">
           <span class="lbl">Emergency minimum</span><span class="val">{{ money0f(m().emergencyMinimumMonthly) }}</span><span class="sub">a month if income stopped</span>

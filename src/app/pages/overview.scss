@@ -1,12 +1,12 @@
 .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
-.jar-card { padding: 24px; background: radial-gradient(500px 300px at 20% 0%, rgba(255, 138, 61, .12), transparent 70%), var(--panel); }
+.jar-card { padding: 24px; background: radial-gradient(500px 300px at 20% 0%, rgba(255, 154, 46, .14), transparent 70%), var(--panel); }
 .verdict { transition: background .3s, border-color .3s; }
 .verdict { margin: 18px 0 0; }
 
 .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.fig { position: relative; background: var(--panel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s var(--ease-out), background .2s; }
+.fig { position: relative; box-shadow: var(--shadow); background: var(--panel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s var(--ease-out), background .2s; }
 .fig::after { content: ''; position: absolute; top: 18px; right: 18px; width: 7px; height: 7px; border-top: 1.5px solid var(--ink-3); border-right: 1.5px solid var(--ink-3); transform: rotate(45deg) translate(-4px, 4px); opacity: 0; transition: opacity .2s, transform .25s var(--ease-out); }
-.fig:hover { border-color: rgba(255, 138, 61, .45); background: var(--panel-2); transform: translateY(-2px); }
+.fig:hover { border-color: rgba(255, 79, 139, .35); box-shadow: 0 16px 36px -18px rgba(255, 79, 139, .45); background: var(--panel-2); transform: translateY(-2px); }
 .fig:hover::after { opacity: 1; transform: rotate(45deg) translate(0, 0); border-color: var(--gold); }
 .fig:active { transform: translateY(0) scale(.99); }
 .fig:focus-visible { outline-offset: -3px; }
@@ -38,7 +38,7 @@
 .rule { margin: 6px 0 0; }
 
 .ladder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
-.ladder div { background: var(--sunk); border-radius: 12px; padding: 10px 12px; }
+.ladder div { background: rgba(255, 255, 255, .7); border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px; }
 .ladder dt { font-size: 13px; color: var(--ink-2); }
 .ladder dd { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
 

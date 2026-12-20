@@ -1,54 +1,55 @@
 /* Spare Change: sunset gradient (orange to pink to purple) behind dark glass. */
 :root {
-  --bg: #140b24;
-  --panel: rgba(20, 12, 34, .74);
-  --panel-solid: #170e28;
-  --panel-2: rgba(36, 24, 56, .82);
-  --sunk: rgba(0, 0, 0, .35);
-  --line: rgba(255, 255, 255, .08);
-  --line-2: rgba(255, 255, 255, .05);
+  --bg: #fff3ea;
+  --panel: rgba(255, 255, 255, .72);
+  --panel-solid: #ffffff;
+  --panel-2: rgba(255, 255, 255, .92);
+  --sunk: rgba(70, 30, 110, .05);
+  --line: rgba(70, 30, 110, .10);
+  --line-2: rgba(70, 30, 110, .06);
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --shadow: 0 1px 2px rgba(70, 30, 110, .05), 0 12px 32px -16px rgba(120, 50, 140, .28);
 
-  --ink: #eef0ea;
-  --ink-2: #a9b5ad;
-  --ink-3: #6f7d74;
+  --ink: #2a1740;   /* deep plum */
+  --ink-2: #66557e;
+  --ink-3: #9a8cae;
 
-  --gold: #ffb25b;
-  --gold-hi: #ffc982;
+  --gold: #ff9a2e;     /* spare change fills */
+  --gold-hi: #e0640f;  /* spare change text: darker for contrast on white */
   --gold-ink: #2a1300;
   --grad: linear-gradient(100deg, #ff8a3d 0%, #ff4f8b 50%, #8b5cf6 100%);
 
-  --good: #4fca8f;
-  --good-wash: rgba(79, 202, 143, .10);
-  --warn: #e3b552;
-  --warn-wash: rgba(227, 181, 82, .10);
-  --bad: #ef6b6b;
-  --bad-wash: rgba(239, 107, 107, .10);
-  --info: #79b4d6;
-  --info-wash: rgba(121, 180, 214, .10);
+  --good: #12996a;
+  --good-wash: rgba(18, 153, 106, .10);
+  --warn: #b97500;
+  --warn-wash: rgba(255, 170, 40, .14);
+  --bad: #dc3159;
+  --bad-wash: rgba(220, 49, 89, .09);
+  --info: #3a72d6;
+  --info-wash: rgba(58, 114, 214, .09);
 
   /* Series */
-  --c-living: #a39cb8;    /* lavender gray: everyday spending stays calm */
-  --c-debt: #ff5c7a;      /* pink-red */
-  --c-saving: #4cc9f0;    /* sky */
-  --c-investing: #a78bfa; /* violet */
-  --c-remaining: #ffb25b; /* warm gold: spare change, always */
-  --c-over: #ff5c7a;
-  --c-balance: #a78bfa;
+  --c-living: #b8aecb;    /* lavender gray: everyday spending stays calm */
+  --c-debt: #ff4d6d;      /* pink-red */
+  --c-saving: #24b0e4;    /* sky */
+  --c-investing: #8b5cf6; /* violet */
+  --c-remaining: #ff9a2e; /* orange-gold: spare change, always */
+  --c-over: #dc3159;
+  --c-balance: #8b5cf6;
 
   /* Names older components use */
   --brass: var(--gold);
   --brass-hi: var(--gold-hi);
-  --brass-lo: #b0682a;
+  --brass-lo: #d07a2a;
   --brass-ink: var(--gold-ink);
   --accent: var(--gold);
-  --accent-2: var(--gold-hi);
+  --accent-2: #ffc27a;
   --accent-ink: var(--gold-ink);
-  --accent-wash: rgba(255, 178, 91, .12);
-  --link: var(--gold-hi);
-  --link-wash: rgba(255, 178, 91, .12);
-  --focus: var(--gold-hi);
+  --accent-wash: rgba(255, 154, 46, .12);
+  --link: #c0305f;
+  --link-wash: rgba(255, 79, 139, .10);
+  --focus: #ff4f8b;
   --paper: var(--bg);
   --paper-2: var(--sunk);
   --sheet: var(--panel);
@@ -57,7 +58,7 @@
 
   --font-display: 'Geist Variable', system-ui, sans-serif;
   --font-num: 'Geist Variable', system-ui, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -69,12 +70,13 @@ body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
-  /* Sunset: orange at the top left, through pink, into deep purple. */
+  /* A bright sunrise: peach, pink and lavender. */
   background:
-    radial-gradient(1000px 700px at 0% 0%, rgba(255, 138, 61, .75), transparent 60%),
-    radial-gradient(900px 700px at 55% 10%, rgba(255, 79, 139, .45), transparent 60%),
-    radial-gradient(1100px 800px at 100% 30%, rgba(139, 92, 246, .55), transparent 65%),
-    linear-gradient(180deg, #2a1240 0%, #170c2a 55%, #100820 100%);
+    radial-gradient(900px 650px at 0% 0%, rgba(255, 160, 100, .55), transparent 60%),
+    radial-gradient(800px 600px at 55% 0%, rgba(255, 120, 170, .38), transparent 60%),
+    radial-gradient(1000px 800px at 100% 20%, rgba(160, 120, 255, .42), transparent 62%),
+    radial-gradient(900px 700px at 20% 100%, rgba(255, 190, 120, .30), transparent 60%),
+    linear-gradient(160deg, #fff0e4 0%, #ffeaf3 45%, #f1eaff 100%);
   background-attachment: fixed;
 }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.015em; }
@@ -104,7 +106,7 @@ a { color: var(--brass-hi); }
 @media (max-width: 640px) { .c2, .c3, .c4 { grid-template-columns: 1fr; } }
 
 /* ---------- Panels ---------- */
-.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow); }
 .card > h3 { margin-bottom: 12px; }
 .card + .card { margin-top: 16px; }
 .eyebrow { font-size: 13px; color: var(--ink-2); font-weight: 500; margin: 0 0 6px; }
@@ -142,22 +144,22 @@ details.x + details.x { margin-top: 10px; }
 /* ---------- Controls ---------- */
 .btn { border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font: inherit; font-weight: 500; font-size: 14px; padding: 8px 14px; border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-block; transition: background .15s, border-color .15s, transform .12s var(--ease-out), box-shadow .2s; }
 .btn:active:not(:disabled) { transform: scale(.97); }
-.btn:hover { border-color: rgba(220, 235, 225, .2); }
+.btn:hover { border-color: rgba(70, 30, 110, .22); }
 .btn.primary { background: var(--grad); background-size: 140% 100%; background-position: 0% 0; border-color: transparent; color: #fff; font-weight: 600; transition: background-position .4s var(--ease-out), transform .12s var(--ease-out), box-shadow .2s; }
 .btn.primary:hover { background-position: 100% 0; box-shadow: 0 8px 26px -8px rgba(255, 79, 139, .75); }
-.btn.danger { background: var(--bad); border-color: var(--bad); color: #1a0507; }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
 .btn.quiet { background: transparent; border-color: transparent; color: var(--ink-2); }
 .btn.full { width: 100%; }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
 
 input[type=text], input[type=email], input[type=password], input[type=number], input[type=date] {
   transition: border-color .15s, box-shadow .2s;
-  font: inherit; color: var(--ink); background: var(--sunk); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; width: 100%;
+  font: inherit; color: var(--ink); background: rgba(255, 255, 255, .8); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; width: 100%;
 }
-input:focus-visible { outline: none; border-color: #ff8a3d; box-shadow: 0 0 0 3px rgba(255, 138, 61, .22); }
+input:focus-visible { outline: none; border-color: #ff7a59; box-shadow: 0 0 0 3px rgba(255, 122, 89, .2); }
 input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-input[type=date]::-webkit-calendar-picker-indicator { filter: invert(.85) sepia(.4); }
+input[type=date]::-webkit-calendar-picker-indicator { opacity: .55; }
 .field { display: grid; align-content: start; gap: 5px; font-size: 13px; color: var(--ink-2); }
 .field .hint { font-size: 13px; color: var(--ink-3); }
 .money-in { position: relative; display: flex; align-items: center; }
@@ -169,8 +171,8 @@ input[type=date]::-webkit-calendar-picker-indicator { filter: invert(.85) sepia(
 .tabs button.on { color: var(--ink); border-bottom-color: var(--gold); }
 
 .switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 15px; }
-.switch input { appearance: none; width: 40px; height: 22px; border-radius: 11px; background: rgba(255, 255, 255, .14); position: relative; cursor: pointer; transition: background .25s; margin: 0; flex: none; }
-.switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); transition: transform .35s var(--ease-spring), width .2s; }
+.switch input { appearance: none; width: 40px; height: 22px; border-radius: 11px; background: rgba(70, 30, 110, .16); position: relative; cursor: pointer; transition: background .25s; margin: 0; flex: none; }
+.switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(70, 30, 110, .3); transition: transform .35s var(--ease-spring), width .2s; }
 .switch input:active::after { width: 20px; }
 .switch input:checked:active::after { transform: translateX(14px); }
 .switch input:checked { background: var(--grad); }
@@ -180,7 +182,7 @@ input[type=date]::-webkit-calendar-picker-indicator { filter: invert(.85) sepia(
 .seg-ctl button { position: relative; border: 0; background: none; font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 7px; color: var(--ink-2); cursor: pointer; transition: color .2s; }
 .seg-ctl button:hover { color: var(--ink); }
 .seg-ctl button.on { color: var(--ink); font-weight: 600; }
-.seg-ctl button.on::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: rgba(255, 255, 255, .09); box-shadow: 0 0 0 1px var(--line); animation: seg-in .3s var(--ease-spring); }
+.seg-ctl button.on::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: #fff; box-shadow: 0 1px 3px rgba(70, 30, 110, .15), 0 0 0 1px var(--line); animation: seg-in .3s var(--ease-spring); }
 @keyframes seg-in { from { transform: scale(.85); opacity: 0; } }
 
 ul.plain { margin: 0; padding-left: 18px; }
@@ -193,7 +195,7 @@ ul.plain li { margin: 3px 0; }
 
 /* Totals and figures pulse when their value changes */
 .pulse { animation: pulse .45s var(--ease-spring); }
-@keyframes pulse { 40% { transform: scale(1.06); color: var(--gold-hi); } }
+@keyframes pulse { 40% { transform: scale(1.06); color: #ff4f8b; } }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }

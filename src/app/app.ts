@@ -11,8 +11,9 @@ import { SupabaseService } from './core/supabase.service';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, AccountPanel, ToastHost],
-  host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'acctOpen.set(false)', '(window:resize)': 'movePill()' },
+  host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'acctOpen.set(false)', '(window:resize)': 'movePill()', '(window:scroll)': 'onScroll()' },
   template: `
+    <div class="glint" aria-hidden="true"></div>
     <header class="bar">
       <a class="brand" routerLink="/">
         <span class="coin" aria-hidden="true">¢</span>
@@ -177,6 +178,18 @@ export class App {
     const router = inject(Router);
     afterNextRender(() => this.movePill());
     router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => requestAnimationFrame(() => this.movePill()));
+  }
+
+  private scrollRaf = 0;
+
+  /** Moves the glint across the coin pattern as the page scrolls: one full sweep every 1,100px. */
+  onScroll() {
+    if (this.scrollRaf) return;
+    this.scrollRaf = requestAnimationFrame(() => {
+      this.scrollRaf = 0;
+      const t = (window.scrollY % 1100) / 1100;
+      document.documentElement.style.setProperty('--glint', t.toFixed(4));
+    });
   }
 
   /** Slides the highlight under whichever tab is active. */

@@ -84,28 +84,35 @@ body::before {
   pointer-events: none;
   background: linear-gradient(135deg, #8150fa 0%, #5b2ee0 42%, #3c1aa6 100%);
 }
-/* Scattered gold coins and sparkles that catch the light, on a fixed layer above the violet. */
+/* Scattered gold coins and sparkles: a faint texture on a fixed layer above the violet. */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* Polished gold showing only through the coin and sparkle shapes, with a glint of light sweeping across. */
-  background:
-    linear-gradient(115deg, transparent 0%, transparent 45%, rgba(255, 255, 255, .5) 47.5%, #fff 50%, rgba(255, 255, 255, .5) 52.5%, transparent 55%, transparent 100%) 0 0 / 260% 260%,
-    linear-gradient(135deg, #ffcf5c 0%, #fff0b8 22%, #f2b632 45%, #ffe697 65%, #e9a92a 85%, #ffd86e 100%) 0 0 / 100% 100%;
-  animation: glint 6s ease-in-out infinite;
+  background: linear-gradient(135deg, #ffcf5c 0%, #fff0b8 30%, #f2b632 60%, #ffd86e 100%);
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%3E%20%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%229%22%20stroke-width%3D%221.6%22/%3E%20%3Ccircle%20cx%3D%22168%22%20cy%3D%2296%22%20r%3D%2210%22/%3E%20%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2210.5%22%20stroke-width%3D%221.6%22/%3E%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22196%22%20r%3D%227%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M37.5%2034.2a4.6%204.6%200%201%200%200%207.6M34%2031.5v13%22/%3E%20%3Cpath%20d%3D%22M92%20173.6a5.3%205.3%200%201%200%200%208.8M88%20170.5v15%22/%3E%20%3Cpath%20d%3D%22M120%2040v10M115%2045h10%22/%3E%20%3Cpath%20d%3D%22M30%20122v8M26%20126h8%22/%3E%20%3Cpath%20d%3D%22M190%2020v8M186%2024h8%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22150%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2294%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22200%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%22132%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2216%22%20r%3D%221.8%22/%3E%3C/g%3E%20%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%3E%20%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%229%22%20stroke-width%3D%221.6%22/%3E%20%3Ccircle%20cx%3D%22168%22%20cy%3D%2296%22%20r%3D%2210%22/%3E%20%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2210.5%22%20stroke-width%3D%221.6%22/%3E%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22196%22%20r%3D%227%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M37.5%2034.2a4.6%204.6%200%201%200%200%207.6M34%2031.5v13%22/%3E%20%3Cpath%20d%3D%22M92%20173.6a5.3%205.3%200%201%200%200%208.8M88%20170.5v15%22/%3E%20%3Cpath%20d%3D%22M120%2040v10M115%2045h10%22/%3E%20%3Cpath%20d%3D%22M30%20122v8M26%20126h8%22/%3E%20%3Cpath%20d%3D%22M190%2020v8M186%2024h8%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22150%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2294%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22200%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%22132%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2216%22%20r%3D%221.8%22/%3E%3C/g%3E%20%3C/svg%3E");
   -webkit-mask-size: 220px 220px;
   mask-size: 220px 220px;
-  opacity: .85;
+  opacity: .2;
 }
-@keyframes glint {
-  0% { background-position: 120% 120%, 0 0; }
-  55%, 100% { background-position: -20% -20%, 0 0; }
+/* The same coins catch a band of light that sweeps across as you scroll (--glint is set from scroll position). */
+.glint {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 0%, transparent 44%, rgba(255, 244, 200, .6) 47%, #fff 50%, rgba(255, 244, 200, .6) 53%, transparent 56%, transparent 100%) 0 0 / 260% 260% no-repeat;
+  background-position: calc(92% - var(--glint, 0) * 84%) calc(92% - var(--glint, 0) * 84%);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%3E%20%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%229%22%20stroke-width%3D%221.6%22/%3E%20%3Ccircle%20cx%3D%22168%22%20cy%3D%2296%22%20r%3D%2210%22/%3E%20%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2210.5%22%20stroke-width%3D%221.6%22/%3E%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22196%22%20r%3D%227%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M37.5%2034.2a4.6%204.6%200%201%200%200%207.6M34%2031.5v13%22/%3E%20%3Cpath%20d%3D%22M92%20173.6a5.3%205.3%200%201%200%200%208.8M88%20170.5v15%22/%3E%20%3Cpath%20d%3D%22M120%2040v10M115%2045h10%22/%3E%20%3Cpath%20d%3D%22M30%20122v8M26%20126h8%22/%3E%20%3Cpath%20d%3D%22M190%2020v8M186%2024h8%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22150%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2294%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22200%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%22132%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2216%22%20r%3D%221.8%22/%3E%3C/g%3E%20%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%3E%20%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%229%22%20stroke-width%3D%221.6%22/%3E%20%3Ccircle%20cx%3D%22168%22%20cy%3D%2296%22%20r%3D%2210%22/%3E%20%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2210.5%22%20stroke-width%3D%221.6%22/%3E%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22196%22%20r%3D%227%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M37.5%2034.2a4.6%204.6%200%201%200%200%207.6M34%2031.5v13%22/%3E%20%3Cpath%20d%3D%22M92%20173.6a5.3%205.3%200%201%200%200%208.8M88%20170.5v15%22/%3E%20%3Cpath%20d%3D%22M120%2040v10M115%2045h10%22/%3E%20%3Cpath%20d%3D%22M30%20122v8M26%20126h8%22/%3E%20%3Cpath%20d%3D%22M190%2020v8M186%2024h8%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22150%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2294%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22200%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%22132%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2216%22%20r%3D%221.8%22/%3E%3C/g%3E%20%3C/svg%3E");
+  -webkit-mask-size: 220px 220px;
+  mask-size: 220px 220px;
+  opacity: .75;
 }
+@media (prefers-reduced-motion: reduce) { .glint { display: none; } }
 app-root { flex: 1; display: flex; flex-direction: column; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.015em; }
 h1 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; letter-spacing: -0.03em; }

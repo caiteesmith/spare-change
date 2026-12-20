@@ -24,9 +24,9 @@ import { SupabaseService } from './core/supabase.service';
         <span class="pill" aria-hidden="true" [style.transform]="'translateX(' + pill().x + 'px)'" [style.width.px]="pill().w" [class.ready]="pill().w > 0"></span>
         <a routerLink="/overview" routerLinkActive="on">Overview</a>
         <a routerLink="/budget" routerLinkActive="on">Budget</a>
-        <a routerLink="/net-worth" routerLinkActive="on">Net worth</a>
+        <a routerLink="/net-worth" routerLinkActive="on">Net Worth</a>
         <a routerLink="/debt" routerLinkActive="on">Debt</a>
-        <a routerLink="/mortgage" routerLinkActive="on">Mortgage payoff</a>
+        <a routerLink="/mortgage" routerLinkActive="on">Mortgage Payoff</a>
       </nav>
 
       <div class="right">
@@ -75,7 +75,7 @@ import { SupabaseService } from './core/supabase.service';
             <h4>Tools</h4>
             <a routerLink="/overview">Overview</a>
             <a routerLink="/budget">Budget</a>
-            <a routerLink="/net-worth">Net worth</a>
+            <a routerLink="/net-worth">Net Worth</a>
             <a routerLink="/debt">Debt</a>
             <a routerLink="/mortgage">Mortgage payoff</a>
           </div>

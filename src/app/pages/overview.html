@@ -82,7 +82,7 @@
               </div>
             </div>
           }
-          <p class="small muted rule">The marks show the 50 / 30 / 20 rule of thumb. Unassigned money ({{ pct(m().unallocatedPct) }}) is fine; it's your cushion.</p>
+          <p class="small muted rule">The marks show the 50/30/20 rule of thumb. Unassigned money ({{ pct(m().unallocatedPct) }}) is fine; it's your cushion.</p>
         } @else {
           <p class="small muted">Add income to see how your money splits.</p>
         }
@@ -104,7 +104,7 @@
       <div class="card">
         <div class="head"><h3>Debt</h3><a routerLink="/debt">Details</a></div>
         @if (m().totalDebtBalance <= 0) {
-          <p><b>No consumer debt.</b> <span class="muted">Every dollar that would go to interest can go to you.</span></p>
+          <p><b>No consumer debt.</b> <span class="muted"> Every dollar that would go to interest can go to you.</span></p>
         } @else {
           @if (m().debtHasNonAmortizing) {
             <p class="note bad small">At least one payment doesn't cover its interest, so that balance will never shrink.</p>

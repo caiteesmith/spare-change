@@ -1,0 +1,166 @@
+<div class="page">
+  <header class="page-head">
+    <h1>Mortgage Payoff Calculator</h1>
+    <p>Estimate your payoff date, total interest, and how much faster you can pay down your mortgage with extra payments.
+      It doesn't tell you what you <i>should</i> do; it just shows the tradeoffs clearly.</p>
+  </header>
+
+  <div class="grid">
+    <!-- Inputs -->
+    <section class="card inputs" aria-labelledby="in-h">
+      <h2 id="in-h">Your mortgage</h2>
+
+      <label class="field">Start date (first payment month)
+        <input type="date" [value]="i().startDate" (change)="store.set('startDate', $any($event.target).value)" />
+      </label>
+      <div class="two">
+        <label class="field">Loan balance
+          <span class="money-in"><input type="number" min="0" step="1000" [value]="i().principal" (input)="setNum('principal', $any($event.target).value)" /></span>
+        </label>
+        <label class="field">Interest rate (APR %)
+          <input type="number" min="0" max="30" step="0.125" [value]="i().aprPct" (input)="setNum('aprPct', $any($event.target).value)" />
+        </label>
+      </div>
+      <label class="field">Purchase price (for PMI drop-off)
+        <span class="money-in"><input type="number" min="0" step="5000" [value]="i().homeValue || ''" placeholder="0" (input)="setNum('homeValue', $any($event.target).value)" /></span>
+        <span class="hint">Used to estimate when the loan reaches 80% loan-to-value, when PMI usually comes off. Leave at 0 to skip.</span>
+      </label>
+
+      <div class="field">Payment mode
+        <div class="seg-ctl" role="radiogroup" aria-label="Payment mode">
+          @for (mode of modes; track mode) {
+            <button role="radio" [class.on]="i().mode === mode" [attr.aria-checked]="i().mode === mode" (click)="store.set('mode', mode)">
+              {{ mode === modes[0] ? 'Calculate my payment' : 'I know my payment' }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (i().mode === modes[0]) {
+        <label class="field">Term (years)
+          <input type="number" min="1" max="50" step="1" [value]="i().termYears" (input)="setNum('termYears', $any($event.target).value)" />
+        </label>
+        <div class="note info">Estimated monthly payment (principal + interest): <b>{{ money(store.payment()) }}</b></div>
+      } @else {
+        <label class="field">Monthly payment (principal + interest)
+          <span class="money-in"><input type="number" min="0" step="50" [value]="i().paymentManual" (input)="setNum('paymentManual', $any($event.target).value)" /></span>
+        </label>
+      }
+
+      <details class="x" open>
+        <summary>Monthly housing costs (optional)</summary>
+        <div class="body two">
+          <label class="field">Property taxes <span class="money-in"><input type="number" min="0" step="25" placeholder="0" [value]="i().taxes || ''" (input)="setNum('taxes', $any($event.target).value)" /></span></label>
+          <label class="field">Home insurance <span class="money-in"><input type="number" min="0" step="25" placeholder="0" [value]="i().insurance || ''" (input)="setNum('insurance', $any($event.target).value)" /></span></label>
+          <label class="field">PMI <span class="money-in"><input type="number" min="0" step="25" placeholder="0" [value]="i().pmi || ''" (input)="setNum('pmi', $any($event.target).value)" /></span></label>
+          <label class="field">HOA dues <span class="money-in"><input type="number" min="0" step="25" placeholder="0" [value]="i().hoa || ''" (input)="setNum('hoa', $any($event.target).value)" /></span></label>
+        </div>
+      </details>
+
+      <details class="x" open>
+        <summary>Extra payments (optional)</summary>
+        <div class="body two">
+          <label class="field">Extra monthly (toward principal) <span class="money-in"><input type="number" min="0" step="50" placeholder="0" [value]="i().extraMonthly || ''" (input)="setNum('extraMonthly', $any($event.target).value)" /></span></label>
+          <label class="field">One-time extra payment <span class="money-in"><input type="number" min="0" step="100" placeholder="0" [value]="i().extraOneTime || ''" (input)="setNum('extraOneTime', $any($event.target).value)" /></span>
+            <span class="hint">Applied with your first payment.</span>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <!-- Results -->
+    <section aria-labelledby="out-h">
+      <h2 id="out-h" class="results-h">Results</h2>
+      @if (error(); as e) {
+        <div class="note bad">{{ e }}</div>
+      } @else if (ok(); as r) {
+        <div class="card">
+          <div class="metrics two">
+            <app-metric label="Mortgage P&I" [value]="money(r.payment)" />
+            <app-metric label="Housing (with PMI)" [value]="money(r.housingWithPmi)" />
+            <app-metric label="Payoff (months)" [value]="r.result.months.toLocaleString()" />
+            <app-metric label="Total interest paid" [value]="money(r.result.totalInterest)" />
+            <app-metric label="Interest saved" [value]="money(r.interestSaved)" />
+            <app-metric label="Months saved" [value]="r.monthsSaved.toLocaleString()" />
+            @if (r.baseline.payoffDate && r.result.payoffDate) {
+              <app-metric label="Original payoff" [value]="short(r.baseline.payoffDate)" />
+              <app-metric label="Payoff with extra" [value]="short(r.result.payoffDate)" />
+            }
+          </div>
+        </div>
+
+        @if (r.pmiDropDate) {
+          <div class="note good">PMI drops off in <b>{{ long(r.pmiDropDate) }}</b>, reducing your monthly housing by <b>{{ money(i().pmi) }}</b>.</div>
+        } @else if (i().pmi > 0 && i().homeValue <= 0) {
+          <div class="note info">Enter a purchase price to estimate when PMI drops off (80% LTV based on original value).</div>
+        }
+        @if (r.result.payoffDate) {
+          <div class="note good">Estimated payoff date: <b>{{ long(r.result.payoffDate) }}</b></div>
+        }
+
+        <details class="x">
+          <summary>Monthly housing cost breakdown</summary>
+          <div class="body">
+            <ul class="costs">
+              <li><span>Principal &amp; interest</span><b>{{ money(r.payment) }}</b></li>
+              @if (i().taxes) { <li><span>Property taxes</span><b>{{ money(i().taxes) }}</b></li> }
+              @if (i().insurance) { <li><span>Insurance</span><b>{{ money(i().insurance) }}</b></li> }
+              @if (i().pmi) { <li><span>PMI @if (r.pmiDropDate) {(until {{ long(r.pmiDropDate) }})}</span><b>{{ money(i().pmi) }}</b></li> }
+              @if (i().hoa) { <li><span>HOA</span><b>{{ money(i().hoa) }}</b></li> }
+              <li class="tot"><span>Total</span><b>{{ money(r.housingWithPmi) }}</b></li>
+              @if (r.pmiDropDate) { <li><span>After PMI drops off</span><b>{{ money(r.housingWithoutPmi) }}</b></li> }
+            </ul>
+          </div>
+        </details>
+
+        @if (series().length) {
+          <div class="card chart">
+            <h3>Remaining balance over time</h3>
+            <app-line-chart [series]="series()" />
+          </div>
+        }
+
+        <details class="x" (toggle)="showSchedule.set($any($event.target).open)">
+          <summary>View amortization schedule ({{ r.result.months }} payments)</summary>
+          @if (showSchedule()) {
+            <div class="body sched-wrap">
+              <table class="sched">
+                <thead>
+                  <tr><th>#</th><th>Date</th><th>Beginning</th><th>Payment</th><th>Extra</th><th>Interest</th><th>Principal</th><th>Ending</th><th>Cum. interest</th></tr>
+                </thead>
+                <tbody>
+                  @for (row of r.result.schedule; track row.n) {
+                    <tr>
+                      <td>{{ row.n }}</td><td>{{ short(row.date) }}</td><td>{{ money(row.beginning) }}</td><td>{{ money(row.payment) }}</td>
+                      <td>{{ money(row.extra) }}</td><td>{{ money(row.interest) }}</td><td>{{ money(row.principal) }}</td>
+                      <td>{{ money(row.ending) }}</td><td>{{ money(row.cumulativeInterest) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </details>
+      }
+
+      <div class="card save">
+        <h3>Save this mortgage scenario</h3>
+        @if (sb.user()) {
+          <div class="save-row">
+            <label class="field">Scenario name
+              <input type="text" [value]="i().scenarioName" (input)="store.set('scenarioName', $any($event.target).value)" />
+            </label>
+            <button class="btn primary" (click)="store.save()" [disabled]="store.saveStatus().kind === 'saving'">
+              {{ store.saveStatus().kind === 'saving' ? 'Saving…' : 'Save to my account' }}
+            </button>
+          </div>
+          @if (store.saveStatus().message; as msg) {
+            <p class="small msg" [class.error]="store.saveStatus().kind === 'error'" role="status">{{ msg }}</p>
+          }
+        } @else {
+          <p class="small muted">Create an account or log in from the sidebar to save this scenario.</p>
+        }
+      </div>
+    </section>
+  </div>
+</div>

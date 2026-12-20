@@ -1,0 +1,48 @@
+import { Injectable, computed, signal } from '@angular/core';
+import { createClient, Session, SupabaseClient } from '@supabase/supabase-js';
+import { environment } from '../../environments/environment';
+
+@Injectable({ providedIn: 'root' })
+export class SupabaseService {
+  readonly client: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseAnonKey);
+
+  readonly session = signal<Session | null>(null);
+  readonly ready = signal(false);
+  readonly user = computed(() => this.session()?.user ?? null);
+
+  constructor() {
+    this.client.auth.getSession().then(({ data }) => {
+      this.session.set(data.session);
+      this.ready.set(true);
+    });
+    this.client.auth.onAuthStateChange((_event, session) => this.session.set(session));
+  }
+
+  async signIn(email: string, password: string): Promise<void> {
+    const { error } = await this.client.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+  }
+
+  /** Returns true when the account still needs its email confirmed. */
+  async signUp(email: string, password: string): Promise<boolean> {
+    const { data, error } = await this.client.auth.signUp({ email, password });
+    if (error) throw error;
+    return !data.session;
+  }
+
+  async signOut(): Promise<void> {
+    await this.client.auth.signOut();
+  }
+
+  /** Reads the one JSON row a user has in pf_state or mtg_state. */
+  async loadState<T>(table: 'pf_state' | 'mtg_state', userId: string): Promise<T | null> {
+    const { data, error } = await this.client.from(table).select('data').eq('user_id', userId).limit(1);
+    if (error) throw error;
+    return (data?.[0]?.data as T) ?? null;
+  }
+
+  async saveState(table: 'pf_state' | 'mtg_state', userId: string, data: unknown): Promise<void> {
+    const { error } = await this.client.from(table).upsert({ user_id: userId, data }, { onConflict: 'user_id' });
+    if (error) throw error;
+  }
+}

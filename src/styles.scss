@@ -11,7 +11,7 @@
   --line-2: rgba(70, 30, 110, .08);
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
-  --shadow: 0 1px 2px rgba(30, 10, 80, .12), 0 18px 40px -18px rgba(30, 8, 90, .55);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(30, 10, 80, .14), 0 6px 14px -6px rgba(30, 10, 80, .22), 0 28px 56px -24px rgba(16, 4, 60, .7);
 
   --ink: #2a1740;   /* deep plum */
   --ink-2: #554469;
@@ -82,20 +82,22 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg, #6a3df0 0%, #5b2ee0 40%, #5128d4 100%);
+  background: linear-gradient(135deg, #8150fa 0%, #5b2ee0 42%, #3c1aa6 100%);
 }
-/* Scattered coins and sparkles, faint, on its own fixed layer above the violet. */
+/* Scattered coins and sparkles in the brand gradient, on a fixed layer above the violet. */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: .09;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%3E%20%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%229%22%20stroke-width%3D%221.2%22/%3E%20%3Ccircle%20cx%3D%22168%22%20cy%3D%2296%22%20r%3D%2210%22/%3E%20%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2210.5%22%20stroke-width%3D%221.2%22/%3E%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22196%22%20r%3D%227%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M37.5%2034.2a4.6%204.6%200%201%200%200%207.6M34%2031.5v13%22/%3E%20%3Cpath%20d%3D%22M92%20173.6a5.3%205.3%200%201%200%200%208.8M88%20170.5v15%22/%3E%20%3Cpath%20d%3D%22M120%2040v10M115%2045h10%22/%3E%20%3Cpath%20d%3D%22M30%20122v8M26%20126h8%22/%3E%20%3Cpath%20d%3D%22M190%2020v8M186%2024h8%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22150%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2294%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22200%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%22132%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2216%22%20r%3D%221.8%22/%3E%3C/g%3E%20%3C/svg%3E");
-  background-size: 220px 220px;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .55) 100%);
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .55) 100%);
+  /* The gradient shows only through the coin and sparkle shapes. */
+  background: linear-gradient(125deg, #ffb36b 0%, #ff5f9e 45%, #c9a8ff 100%);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%3E%20%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%229%22%20stroke-width%3D%221.2%22/%3E%20%3Ccircle%20cx%3D%22168%22%20cy%3D%2296%22%20r%3D%2210%22/%3E%20%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2210.5%22%20stroke-width%3D%221.2%22/%3E%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22196%22%20r%3D%227%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M37.5%2034.2a4.6%204.6%200%201%200%200%207.6M34%2031.5v13%22/%3E%20%3Cpath%20d%3D%22M92%20173.6a5.3%205.3%200%201%200%200%208.8M88%20170.5v15%22/%3E%20%3Cpath%20d%3D%22M120%2040v10M115%2045h10%22/%3E%20%3Cpath%20d%3D%22M30%20122v8M26%20126h8%22/%3E%20%3Cpath%20d%3D%22M190%2020v8M186%2024h8%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22150%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2294%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22200%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%22132%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2216%22%20r%3D%221.8%22/%3E%3C/g%3E%20%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%3E%20%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2238%22%20r%3D%229%22%20stroke-width%3D%221.2%22/%3E%20%3Ccircle%20cx%3D%22168%22%20cy%3D%2296%22%20r%3D%2210%22/%3E%20%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22178%22%20r%3D%2210.5%22%20stroke-width%3D%221.2%22/%3E%20%3Ccircle%20cx%3D%22196%22%20cy%3D%22196%22%20r%3D%227%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M37.5%2034.2a4.6%204.6%200%201%200%200%207.6M34%2031.5v13%22/%3E%20%3Cpath%20d%3D%22M92%20173.6a5.3%205.3%200%201%200%200%208.8M88%20170.5v15%22/%3E%20%3Cpath%20d%3D%22M120%2040v10M115%2045h10%22/%3E%20%3Cpath%20d%3D%22M30%20122v8M26%20126h8%22/%3E%20%3Cpath%20d%3D%22M190%2020v8M186%2024h8%22/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22150%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2294%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22200%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%22132%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2216%22%20r%3D%221.8%22/%3E%3C/g%3E%20%3C/svg%3E");
+  -webkit-mask-size: 220px 220px;
+  mask-size: 220px 220px;
+  opacity: .42;
 }
 app-root { flex: 1; display: flex; flex-direction: column; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.015em; }

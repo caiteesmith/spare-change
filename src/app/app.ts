@@ -74,6 +74,7 @@ import { SupabaseService } from './core/supabase.service';
       padding: 12px clamp(16px, 3.5vw, 44px);
       background: rgba(66, 26, 180, .6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 255, 255, .14);
+      box-shadow: 0 8px 30px -12px rgba(16, 4, 60, .5);
     }
     .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--on-bg); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
     .coin {

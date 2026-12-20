@@ -27,7 +27,7 @@ When you're logged in, one **Save** button in the header saves everything and sh
 - **Frontend:** Angular 22 (standalone components, signals, zoneless)
 - **Backend:** Supabase Auth + Postgres via `@supabase/supabase-js`; no server of its own
 - **Charts:** hand-built SVG, including the animated change jar; no charting library
-- **Look:** bold violet background with a faint coin-and-sparkle pattern, crisp white cards, and the orange-to-purple gradient (matching the favicon) on buttons, toggles and the spare change figure; Geist, self-hosted via Fontsource
+- **Look:** diagonal violet background with a coin-and-sparkle pattern in the orange-to-pink-to-lavender brand gradient, crisp white cards with layered shadows, and the gradient (matching the favicon) on buttons, toggles, the jar card border and the spare change figure; Geist, self-hosted via Fontsource
 - **Motion:** numbers count to new values and pulse, the active tab and toggles slide, bars, donut slices and the gauge needle animate, table rows ease in and out, Save confirms with a checkmark, and pages crossfade. All of it switches off with the system reduce-motion setting.
 - **Tests:** Vitest via the Angular CLI test builder
 

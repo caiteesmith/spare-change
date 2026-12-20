@@ -185,7 +185,7 @@ export class PairBars {
   template: `
     <svg viewBox="0 0 200 136" role="img" [attr.aria-label]="value().toFixed(1) + ' percent'">
       @for (b of bands; track b.from) {
-        <path [attr.d]="arc(b.from, b.to)" [attr.stroke]="b.color" stroke-width="16" fill="none" />
+        <path [attr.d]="arc(b.from, b.to)" [attr.stroke]="b.color" stroke-width="14" fill="none" opacity=".35" />
       }
       <line x1="100" y1="100" [attr.x2]="needle().x" [attr.y2]="needle().y" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
       <circle cx="100" cy="100" r="5" fill="var(--ink)" />
@@ -204,9 +204,9 @@ export class Gauge {
   readonly value = input(0);
   readonly max = 60;
   readonly bands = [
-    { from: 0, to: 15, color: 'var(--good-wash)' },
-    { from: 15, to: 30, color: 'var(--warn-wash)' },
-    { from: 30, to: 60, color: 'var(--bad-wash)' },
+    { from: 0, to: 15, color: 'var(--good)' },
+    { from: 15, to: 30, color: 'var(--warn)' },
+    { from: 30, to: 60, color: 'var(--bad)' },
   ];
   private pt(v: number, r: number) {
     const a = Math.PI * (1 - Math.min(Math.max(v, 0), this.max) / this.max);

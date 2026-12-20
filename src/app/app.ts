@@ -59,32 +59,30 @@ import { SupabaseService } from './core/supabase.service';
   styles: `
     .bar {
       position: sticky; top: 0; z-index: 20;
-      display: flex; align-items: center; gap: 18px 28px; flex-wrap: wrap;
+      display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap;
       padding: 12px clamp(16px, 3.5vw, 44px);
-      background: linear-gradient(180deg, #05140f, #0a2219);
-      border-bottom: 1px solid var(--brass-lo);
-      box-shadow: 0 1px 0 rgba(236, 208, 126, .12), 0 10px 30px -12px #000;
+      background: rgba(7, 19, 15, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--brass-hi); font-family: var(--font-display); font-size: 24px; line-height: 1; }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
     .coin {
-      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-      font: 600 20px var(--font-num); color: var(--brass-ink);
-      background: radial-gradient(circle at 35% 30%, var(--brass-hi), var(--brass) 55%, var(--brass-lo));
-      box-shadow: inset 0 0 0 2px rgba(29, 21, 5, .35), inset 0 0 0 4px rgba(236, 208, 126, .5);
+      width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      font: 700 16px var(--font-num); color: var(--gold-ink); background: var(--gold);
     }
     nav { display: flex; gap: 2px; flex-wrap: wrap; }
-    nav a { white-space: nowrap; color: var(--ink-2); text-decoration: none; padding: 7px 12px; font-size: 16px; border-bottom: 2px solid transparent; }
-    nav a:hover { color: var(--ink); }
-    nav a.on { color: var(--brass-hi); border-bottom-color: var(--brass); }
+    nav { gap: 4px; }
+    nav a { white-space: nowrap; color: var(--ink-2); text-decoration: none; padding: 6px 12px; font-size: 14px; font-weight: 500; border-radius: 8px; }
+    nav a:hover { color: var(--ink); background: var(--line-2); }
+    nav a.on { color: var(--ink); background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); }
     .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
     .status { color: var(--ink-3); }
     .acct { position: relative; }
     .pop {
       position: absolute; right: 0; top: calc(100% + 8px); width: 300px; padding: 16px;
-      background: var(--panel); border: 1px solid var(--brass-lo); border-radius: 3px; box-shadow: 0 20px 50px -10px #000;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px -12px rgba(0,0,0,.7);
     }
-    main { padding: 34px clamp(16px, 3.5vw, 44px) 40px; min-height: calc(100vh - 140px); }
-    footer { padding: 18px clamp(16px, 3.5vw, 44px) 28px; color: var(--ink-3); font-size: 14px; border-top: 1px solid var(--rule-2); }
+    main { padding: 32px clamp(16px, 3.5vw, 44px) 40px; min-height: calc(100vh - 140px); }
+    footer { padding: 18px clamp(16px, 3.5vw, 44px) 28px; color: var(--ink-3); font-size: 13px; }
     footer p { max-width: 1240px; margin: 0 auto; }
     footer a { margin-left: 6px; }
 

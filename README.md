@@ -27,7 +27,7 @@ When you're logged in, one **Save** button in the header saves everything and sh
 - **Frontend:** Angular 22 (standalone components, signals, zoneless)
 - **Backend:** Supabase Auth + Postgres via `@supabase/supabase-js`; no server of its own
 - **Charts:** hand-built SVG, including the animated change jar; no charting library
-- **Look:** green glazed tile, black lacquer and brass, in an art deco style; Limelight and Jost, self-hosted via Fontsource
+- **Look:** dark, flat and modern in a Ministry of Magic palette (bottle green, black, gold); Geist, self-hosted via Fontsource
 - **Tests:** Vitest via the Angular CLI test builder
 
 ## Project layout
@@ -70,4 +70,4 @@ If you add the Netlify site to Supabase, also add its URL under Authentication >
 - Tables update live. Saving to your account is one **Save** button in the header, which covers the budget and the mortgage.
 - With the paycheck breakdown off, its deductions are ignored everywhere (the old app zeroed them when you saved with the toggle off).
 - Logging out clears the numbers on screen.
-- New name, the change jar, a one-screen overview with editing split into its own pages, a new look, and a layout that works on a phone.
+- New name, the change jar, a one-screen overview with editing split into its own pages, a modern dark look, and a layout that works on a phone.

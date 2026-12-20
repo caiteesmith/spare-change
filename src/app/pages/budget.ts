@@ -14,7 +14,6 @@ import { PfStore } from '../core/pf-store.service';
       <header class="page-head">
         <div>
           <h1>Budget</h1>
-          <div class="deco-rule"></div>
           <p>Monthly amounts. Totals update as you type; convert yearly bills by dividing by 12.</p>
         </div>
       </header>
@@ -117,24 +116,24 @@ import { PfStore } from '../core/pf-store.service';
     .main { display: grid; gap: 18px; }
     .main .card + .card { margin-top: 0; }
     h2 { margin-bottom: 6px; }
-    .tbl-h { font-size: 16px; margin: 20px 0 8px; }
-    .tbl-h small { font-size: 14px; color: var(--ink-3); font-weight: 400; margin-left: 6px; }
+    .tbl-h { font-size: 14px; margin: 20px 0 8px; }
+    .tbl-h small { font-size: 13px; color: var(--ink-3); font-weight: 400; margin-left: 6px; }
     .breakdown { margin-top: 18px; }
     .ded { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
     .net { margin: 12px 0 0; }
     .tips { margin: 10px 0 0; }
     .reset .btn { margin-right: 8px; }
     .totals { position: sticky; top: 84px; }
-    .totals ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+    .totals ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
     .totals li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule-2); }
     .totals li span { color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
     .totals li a { font-size: 13px; }
     .totals li b { font-weight: 500; }
     .totals li.out b::before { content: '−'; color: var(--ink-3); margin-right: 3px; }
-    .totals i { width: 9px; height: 9px; border-radius: 2px; }
-    .spare { margin: 14px 0 16px; padding: 12px 14px; border: 1px solid var(--brass); border-radius: 3px; background: var(--accent-wash); display: grid; }
-    .spare span { color: var(--brass); font-size: 15px; }
-    .spare b { font-size: 28px; font-weight: 500; color: var(--brass-hi); }
+    .totals i { width: 8px; height: 8px; border-radius: 50%; }
+    .spare { margin: 14px 0 16px; padding: 14px; border: 1px solid rgba(214, 177, 94, .3); border-radius: 12px; background: var(--accent-wash); display: grid; }
+    .spare span { color: var(--ink-2); font-size: 13px; }
+    .spare b { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--gold-hi); }
     .spare small { color: var(--ink-2); font-size: 13px; }
     .spare.neg { border-color: var(--bad); background: var(--bad-wash); }
     .spare.neg span, .spare.neg b { color: var(--bad); }

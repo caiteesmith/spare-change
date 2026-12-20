@@ -14,7 +14,6 @@ import { PfStore } from '../core/pf-store.service';
       <header class="page-head">
         <div>
           <h1>Debt</h1>
-          <div class="deco-rule"></div>
           <p>Cards, car loans, student loans and the like. Minimum payments here count toward your monthly budget. Put your mortgage in the Mortgage tab instead.</p>
         </div>
       </header>

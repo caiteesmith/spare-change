@@ -30,8 +30,7 @@
               }
             ],
             "styles": [
-              "@fontsource/limelight/400.css",
-              "@fontsource-variable/jost/index.css",
+                            "@fontsource-variable/geist/index.css",
               "src/styles.scss"
             ]
           },

@@ -79,10 +79,10 @@ const INNER = BOTTOM - TOP;
           <p class="eyebrow over-t">Over budget</p>
           <p class="big neg">{{ money(-remaining()) }}</p>
           <p class="small muted">more going out than coming in this month</p>
-        } @else {
+        } @else if (!empty()) {
           <p class="eyebrow">Spare change</p>
           <p class="big">{{ money(remaining()) }}</p>
-          <p class="small muted">about <b>{{ money0f(remaining() / 30.4) }}</b>/day · <b>{{ money0f(remaining() / 4.33) }}</b>/week</p>
+          <p class="small muted">about <b>{{ money0f(remaining() / 30.4) }}</b> a day, <b>{{ money0f(remaining() / 4.33) }}</b> a week</p>
         }
         @if (!empty()) {
         <ul>
@@ -101,14 +101,14 @@ const INNER = BOTTOM - TOP;
   styles: `
     .jar-wrap { display: grid; grid-template-columns: minmax(130px, 190px) 1fr; gap: 18px; align-items: center; }
     svg { width: 100%; display: block; overflow: visible; }
-    .glass { fill: rgba(8, 28, 22, .75); stroke: rgba(239, 230, 204, .55); stroke-width: 3; }
+    .glass { fill: rgba(255, 255, 255, .03); stroke: rgba(238, 240, 234, .35); stroke-width: 2.5; }
     .glass.over { stroke: var(--bad); }
-    .neck { fill: rgba(8, 28, 22, .75); }
+    .neck { fill: rgba(255, 255, 255, .03); }
     .coin { fill: var(--accent-2); stroke: #c98a00; stroke-width: 1.2; }
     .coin-face { fill: var(--accent-2); stroke: #c98a00; stroke-width: 2; }
     .cent { font: 700 12px var(--font-num); fill: #8a5a00; }
-    .lid rect:first-child { fill: var(--brass); stroke: var(--brass-lo); stroke-width: 1.5; }
-    .lid-band { fill: var(--brass-hi); }
+    .lid rect:first-child { fill: var(--gold); }
+    .lid-band { fill: rgba(255,255,255,.25); }
     .lid { transform-box: fill-box; transform-origin: 100% 100%; transform: rotate(-14deg); }
     .lid.hop { animation: hop .5s ease-out; }
     .shine { fill: #fff; opacity: .18; }
@@ -130,14 +130,14 @@ const INNER = BOTTOM - TOP;
     .side { min-width: 0; }
     .side .eyebrow { margin-bottom: 2px; }
     .over-t { color: var(--bad); }
-    .big { font-family: var(--font-display); color: var(--brass-hi); font-size: 38px; font-weight: 400; margin: 0; line-height: 1.15; }
+    .big { color: var(--gold-hi); font-size: 40px; font-weight: 600; letter-spacing: -0.04em; margin: 0; line-height: 1.15; }
     .big.neg { color: var(--bad); }
     ul { list-style: none; margin: 12px 0 0; padding: 0; font-size: 13px; }
     li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
     li span { flex: 1; color: var(--ink-2); }
     li.dim { opacity: .45; }
-    li i { width: 11px; height: 11px; border-radius: 3px; flex: none; }
-    li i.coins { border-radius: 50%; box-shadow: inset 0 0 0 2px #c98a00; }
+    li i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    li i.coins { border-radius: 50%; }
     .of { margin: 8px 0 0; }
     @media (max-width: 420px) { .jar-wrap { grid-template-columns: 1fr; } svg { max-width: 190px; margin: 0 auto; } }
   `,

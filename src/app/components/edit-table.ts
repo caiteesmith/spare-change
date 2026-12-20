@@ -38,9 +38,9 @@ import { ColumnDef, Row } from '../core/models';
     </div>
   `,
   styles: `
-    .tbl { border: 1px solid var(--rule); border-radius: 12px; background: var(--sheet); overflow: hidden; }
+    .tbl { border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); overflow: hidden; }
     .head, .row { display: grid; align-items: center; }
-    .head { font-size: 14px; color: var(--brass); font-weight: 500; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
+    .head { font-size: 12px; color: var(--ink-3); font-weight: 500; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
     .head span { padding: 7px 10px; }
     .row { border-bottom: 1px solid var(--rule-2); }
     .num { text-align: right; }

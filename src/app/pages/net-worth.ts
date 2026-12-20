@@ -12,7 +12,6 @@ import { PfStore } from '../core/pf-store.service';
       <header class="page-head">
         <div>
           <h1>Net worth</h1>
-          <div class="deco-rule"></div>
           <p>Everything you own minus everything you owe. It's about clarity, not pressure.</p>
         </div>
       </header>

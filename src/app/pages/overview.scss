@@ -1,10 +1,14 @@
 .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
-.jar-card { padding: 24px; background: radial-gradient(500px 300px at 20% 0%, rgba(214, 177, 94, .08), transparent 70%), var(--panel); }
+.jar-card { padding: 24px; background: radial-gradient(500px 300px at 20% 0%, rgba(214, 177, 94, .07), transparent 70%), var(--panel); }
+.verdict { transition: background .3s, border-color .3s; }
 .verdict { margin: 18px 0 0; }
 
 .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.fig { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--ink); transition: background .15s, border-color .15s; }
-.fig:hover { background: var(--panel-2); border-color: rgba(220, 235, 225, .14); }
+.fig { position: relative; background: var(--panel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s var(--ease-out), background .2s; }
+.fig::after { content: ''; position: absolute; top: 18px; right: 18px; width: 7px; height: 7px; border-top: 1.5px solid var(--ink-3); border-right: 1.5px solid var(--ink-3); transform: rotate(45deg) translate(-4px, 4px); opacity: 0; transition: opacity .2s, transform .25s var(--ease-out); }
+.fig:hover { border-color: rgba(214, 177, 94, .35); background: var(--panel-2); transform: translateY(-2px); }
+.fig:hover::after { opacity: 1; transform: rotate(45deg) translate(0, 0); border-color: var(--gold); }
+.fig:active { transform: translateY(0) scale(.99); }
 .fig:focus-visible { outline-offset: -3px; }
 .lbl { font-size: 13px; color: var(--ink-2); }
 .val { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; white-space: nowrap; }
@@ -29,7 +33,7 @@
 .split-top small { font-size: 13px; }
 .split-top b { font-weight: 500; }
 .track { display: block; position: relative; height: 8px; background: var(--line); border-radius: 99px; }
-.fill { display: block; height: 100%; border-radius: 99px; }
+.fill { display: block; height: 100%; border-radius: 99px; transition: width .7s var(--ease-out); }
 .target { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 2px; background: var(--ink); opacity: .55; }
 .rule { margin: 6px 0 0; }
 

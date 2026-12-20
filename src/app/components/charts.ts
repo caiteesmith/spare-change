@@ -25,7 +25,7 @@ export interface Segment { label: string; value: number; color: string }
     .legend b { color: var(--ink); font-weight: 600; }
     i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
     .strip { display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: var(--rule-2); }
-    .strip span { flex-basis: 0; min-width: 2px; }
+    .strip span { flex-basis: 0; min-width: 2px; transition: flex-grow .6s var(--ease-out); }
     .axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); margin-top: 4px; }
   `,
 })
@@ -47,8 +47,10 @@ export class StackBar {
           <circle cx="60" cy="60" r="44" fill="none" stroke="var(--rule-2)" stroke-width="18" />
         }
         @for (a of arcs(); track a.label) {
-          <circle cx="60" cy="60" r="44" fill="none" [attr.stroke]="a.color" stroke-width="18"
-            [attr.stroke-dasharray]="a.dash" [attr.stroke-dashoffset]="a.offset" transform="rotate(-90 60 60)">
+          <circle cx="60" cy="60" r="44" fill="none" [attr.stroke]="a.color" stroke-width="18" class="arc"
+            [class.dim]="hover() && hover() !== a.label" [class.lift]="hover() === a.label"
+            [style.stroke-dasharray]="a.dash" [style.stroke-dashoffset]="a.offset" transform="rotate(-90 60 60)"
+            (mouseenter)="hover.set(a.label)" (mouseleave)="hover.set(null)">
             <title>{{ a.label }}: {{ fmt(a.value) }} ({{ a.pct }}%)</title>
           </circle>
         }
@@ -57,7 +59,9 @@ export class StackBar {
       </svg>
       <ul>
         @for (a of arcs(); track a.label) {
-          <li><i [style.background]="a.color"></i><span>{{ a.label }}</span><b>{{ a.pct }}%</b></li>
+          <li [class.dim]="hover() && hover() !== a.label" (mouseenter)="hover.set(a.label)" (mouseleave)="hover.set(null)">
+            <i [style.background]="a.color"></i><span>{{ a.label }}</span><b>{{ hover() === a.label ? fmt(a.value) : a.pct + '%' }}</b>
+          </li>
         } @empty {
           <li class="muted">Nothing to show yet</li>
         }
@@ -73,9 +77,14 @@ export class StackBar {
     li { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
     li span { flex: 1; color: var(--ink-2); }
     i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+    .arc { transition: stroke-dasharray .6s var(--ease-out), stroke-dashoffset .6s var(--ease-out), opacity .2s, stroke-width .2s; cursor: pointer; }
+    .arc.dim, li.dim { opacity: .3; }
+    .arc.lift { stroke-width: 22; }
+    li { transition: opacity .2s; cursor: default; }
   `,
 })
 export class Donut {
+  readonly hover = signal<string | null>(null);
   readonly segments = input.required<Segment[]>();
   readonly title = input('Breakdown');
   readonly total = computed(() => this.segments().reduce((t, s) => t + Math.max(0, s.value), 0));
@@ -116,7 +125,7 @@ export interface HBarItem { label: string; value: number; note?: string }
     .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
     em { font-style: normal; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--rule-2); color: var(--ink); font-size: 11px; margin-right: 6px; }
     .track { height: 12px; background: var(--rule-2); border-radius: 4px; overflow: hidden; }
-    .bar { display: block; height: 100%; border-radius: 4px; }
+    .bar { display: block; height: 100%; border-radius: 4px; transition: width .6s var(--ease-out); }
     .val { font-weight: 600; text-align: right; white-space: nowrap; }
     small { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
   `,
@@ -162,7 +171,7 @@ export interface PairItem { label: string; a: number; b: number }
     .lbl { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bars { display: grid; gap: 3px; }
     .line { display: flex; align-items: center; gap: 8px; }
-    .line > span { display: block; height: 9px; border-radius: 3px; min-width: 2px; }
+    .line > span { display: block; height: 9px; border-radius: 3px; min-width: 2px; transition: width .6s var(--ease-out); }
     b { font-weight: 600; font-size: 12px; white-space: nowrap; }
   `,
 })
@@ -187,7 +196,7 @@ export class PairBars {
       @for (b of bands; track b.from) {
         <path [attr.d]="arc(b.from, b.to)" [attr.stroke]="b.color" stroke-width="14" fill="none" opacity=".35" />
       }
-      <line x1="100" y1="100" [attr.x2]="needle().x" [attr.y2]="needle().y" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
+      <g class="needle" [style.transform]="'rotate(' + angle() + 'deg)'"><line x1="100" y1="100" x2="34" y2="100" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" /></g>
       <circle cx="100" cy="100" r="5" fill="var(--ink)" />
       <text x="100" y="132" text-anchor="middle" class="v">{{ value().toFixed(1) }}%</text>
       <text x="18" y="114" text-anchor="middle" class="t">0</text>
@@ -196,6 +205,7 @@ export class PairBars {
   `,
   styles: `
     svg { width: 100%; max-width: 260px; display: block; margin: 0 auto; }
+    .needle { transform-origin: 100px 100px; transition: transform .9s var(--ease-spring); }
     .v { font: 600 22px var(--font-num); fill: var(--ink); }
     .t { font-size: 10px; fill: var(--ink-3); }
   `,
@@ -217,7 +227,8 @@ export class Gauge {
     const e = this.pt(to, 82);
     return `M ${s.x} ${s.y} A 82 82 0 0 1 ${e.x} ${e.y}`;
   }
-  readonly needle = computed(() => this.pt(this.value(), 66));
+  /** Needle drawn pointing at 0 (left); rotate clockwise up to 180deg at the max. */
+  readonly angle = computed(() => (Math.min(Math.max(this.value(), 0), this.max) / this.max) * 180);
 }
 
 export interface LineSeries { name: string; color: string; dashed?: boolean; points: { date: Date; value: number }[] }

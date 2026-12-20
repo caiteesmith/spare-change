@@ -2,13 +2,14 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ChangeJar, JarLayer } from '../components/change-jar';
+import { Num } from '../components/num';
 import { Donut, HBarItem, HBars, Segment } from '../components/charts';
 import { money, money0f, num, pct } from '../core/format';
 import { PfStore } from '../core/pf-store.service';
 
 @Component({
   selector: 'app-overview',
-  imports: [RouterLink, ChangeJar, Donut, HBars],
+  imports: [RouterLink, ChangeJar, Donut, HBars, Num],
   templateUrl: './overview.html',
   styleUrl: './overview.scss',
 })

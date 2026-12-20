@@ -2,6 +2,7 @@
 // Whatever is left floats on top as gold coins: your spare change.
 import { Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { money, money0f } from '../core/format';
+import { Num } from './num';
 
 export interface JarLayer { label: string; value: number; color: string }
 
@@ -14,6 +15,7 @@ const INNER = BOTTOM - TOP;
 
 @Component({
   selector: 'app-change-jar',
+  imports: [Num],
   template: `
     <div class="jar-wrap">
       <svg viewBox="0 0 220 260" role="img" [attr.aria-label]="aria()">
@@ -77,11 +79,11 @@ const INNER = BOTTOM - TOP;
       <div class="side">
         @if (over()) {
           <p class="eyebrow over-t">Over budget</p>
-          <p class="big neg">{{ money(-remaining()) }}</p>
+          <p class="big neg"><app-num [value]="remaining()" format="money" [abs]="true" /></p>
           <p class="small muted">more going out than coming in this month</p>
         } @else if (!empty()) {
           <p class="eyebrow">Spare change</p>
-          <p class="big">{{ money(remaining()) }}</p>
+          <p class="big"><app-num [value]="remaining()" format="money" /></p>
           <p class="small muted">about <b>{{ money0f(remaining() / 30.4) }}</b> a day, <b>{{ money0f(remaining() / 4.33) }}</b> a week</p>
         }
         @if (!empty()) {

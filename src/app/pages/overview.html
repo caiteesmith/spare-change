@@ -30,10 +30,10 @@
     } @else {
       <div class="figures">
         <a class="fig" routerLink="/budget">
-          <span class="lbl">Coming in</span><span class="val">{{ money0f(m().netIncome) }}</span><span class="sub">take-home per month</span>
+          <span class="lbl">Coming in</span><span class="val"><app-num [value]="m().netIncome" /></span><span class="sub">take-home per month</span>
         </a>
         <a class="fig" routerLink="/budget">
-          <span class="lbl">Going out</span><span class="val">{{ money0f(m().totalOutflow) }}</span><span class="sub">bills, spending, saving, debt</span>
+          <span class="lbl">Going out</span><span class="val"><app-num [value]="m().totalOutflow" /></span><span class="sub">bills, spending, saving, debt</span>
         </a>
         <a class="fig" routerLink="/budget">
           <span class="lbl">Safe to spend</span>
@@ -41,18 +41,18 @@
             <span class="val">$0<small>/week</small></span>
             <span class="sub neg">{{ money(-m().remaining) }} short this month</span>
           } @else {
-            <span class="val">{{ money0f(m().remaining / 4.33) }}<small>/week</small></span>
+            <span class="val"><app-num [value]="m().remaining / 4.33" /><small>/week</small></span>
             <span class="sub">{{ money0f(m().remaining / 30.4) }} a day</span>
           }
         </a>
         <a class="fig" routerLink="/budget">
-          <span class="lbl">Emergency minimum</span><span class="val">{{ money0f(m().emergencyMinimumMonthly) }}</span><span class="sub">a month if income stopped</span>
+          <span class="lbl">Emergency minimum</span><span class="val"><app-num [value]="m().emergencyMinimumMonthly" /></span><span class="sub">a month if income stopped</span>
         </a>
         <a class="fig" routerLink="/net-worth">
-          <span class="lbl">Net worth</span><span class="val" [class.neg]="m().netWorth < 0">{{ money0f(m().netWorth) }}</span><span class="sub">assets minus what you owe</span>
+          <span class="lbl">Net worth</span><span class="val" [class.neg]="m().netWorth < 0"><app-num [value]="m().netWorth" /></span><span class="sub">assets minus what you owe</span>
         </a>
         <a class="fig" routerLink="/debt">
-          <span class="lbl">Debt payments</span><span class="val">{{ money0f(m().totalMonthlyDebtPayments) }}</span>
+          <span class="lbl">Debt payments</span><span class="val"><app-num [value]="m().totalMonthlyDebtPayments" /></span>
           <span class="sub">{{ m().debtBurdenPct != null ? pct(m().debtBurdenPct) + ' of take-home' : 'a month' }}</span>
         </a>
       </div>
@@ -96,7 +96,7 @@
         <p class="small muted">To cover fixed bills, essentials and minimum debt payments with no income:</p>
         <dl class="ladder">
           @for (n of [3, 6, 12]; track n) {
-            <div><dt>{{ n }} months</dt><dd>{{ money0f(m().emergencyMinimumMonthly * n) }}</dd></div>
+            <div><dt>{{ n }} months</dt><dd><app-num [value]="m().emergencyMinimumMonthly * n" /></dd></div>
           }
         </dl>
       </div>
@@ -124,7 +124,7 @@
 
       <div class="card">
         <div class="head"><h3>Net worth</h3><a routerLink="/net-worth">Edit</a></div>
-        <p class="big" [class.neg]="m().netWorth < 0">{{ money0f(m().netWorth) }}</p>
+        <p class="big" [class.neg]="m().netWorth < 0"><app-num [value]="m().netWorth" /></p>
         <div class="worth">
           <div><span>Assets</span><span class="track"><span class="fill a" [style.width.%]="worth().a"></span></span><b>{{ money0f(m().totalAssets) }}</b></div>
           <div><span>Owed</span><span class="track"><span class="fill l" [style.width.%]="worth().l"></span></span><b>{{ money0f(m().totalLiabilities) }}</b></div>

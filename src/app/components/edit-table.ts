@@ -1,10 +1,12 @@
 // Replaces st.data_editor: edits apply as you type, rows can be added and removed.
 import { Component, computed, input, output } from '@angular/core';
 import { money } from '../core/format';
+import { Num } from './num';
 import { ColumnDef, Row } from '../core/models';
 
 @Component({
   selector: 'app-edit-table',
+  imports: [Num],
   template: `
     <div class="tbl" role="table" [attr.aria-label]="caption()">
       <div class="head" role="row" [style.grid-template-columns]="grid()">
@@ -14,7 +16,7 @@ import { ColumnDef, Row } from '../core/models';
         <span></span>
       </div>
       @for (r of rows(); track $index; let i = $index) {
-        <div class="row" role="row" [style.grid-template-columns]="grid()">
+        <div class="row" role="row" [style.grid-template-columns]="grid()" animate.enter="row-in" animate.leave="row-out">
           @for (c of columns(); track c.key) {
             @if (c.type === 'number') {
               <input role="cell" class="num" type="number" inputmode="decimal" min="0" [attr.max]="c.max ?? null"
@@ -32,7 +34,7 @@ import { ColumnDef, Row } from '../core/models';
       <div class="foot" [style.grid-template-columns]="grid()">
         <button type="button" class="add" (click)="add()">+ Add row</button>
         @if (totalKey(); as k) {
-          <span class="total">Total <b>{{ fmt(total()) }}</b></span>
+          <span class="total">Total <b><app-num [value]="total()" format="money" /></b></span>
         }
       </div>
     </div>
@@ -43,6 +45,12 @@ import { ColumnDef, Row } from '../core/models';
     .head { font-size: 12px; color: var(--ink-3); font-weight: 500; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
     .head span { padding: 7px 10px; }
     .row { border-bottom: 1px solid var(--rule-2); }
+    .row-in { animation: row-in .28s var(--ease-out); }
+    .row-out { animation: row-out .2s ease-in forwards; }
+    @keyframes row-in { from { opacity: 0; transform: translateY(-6px); } }
+    @keyframes row-out { to { opacity: 0; transform: translateX(12px); } }
+    .x { transition: color .15s, background .15s, transform .15s var(--ease-spring); }
+    .x:hover { transform: rotate(90deg); }
     .num { text-align: right; }
     input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; padding: 8px 10px; border-radius: 0; }
     input:focus { outline: none; background: var(--accent-wash); box-shadow: inset 0 -2px 0 var(--accent); }

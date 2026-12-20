@@ -2,13 +2,14 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EditTable } from '../components/edit-table';
+import { Num } from '../components/num';
 import { money, money0f, num } from '../core/format';
 import { Deductions, Row, TABLE_COLUMNS, TableKey } from '../core/models';
 import { PfStore } from '../core/pf-store.service';
 
 @Component({
   selector: 'app-budget',
-  imports: [EditTable, RouterLink],
+  imports: [EditTable, RouterLink, Num],
   template: `
     <div class="page">
       <header class="page-head">
@@ -93,17 +94,17 @@ import { PfStore } from '../core/pf-store.service';
         <aside class="card totals" aria-label="Running totals">
           <h3>This month</h3>
           <ul>
-            <li><span>Coming in</span><b>{{ money0f(m().netIncome) }}</b></li>
-            <li class="out"><span><i style="background: var(--c-living)"></i>Fixed bills</span><b>{{ money0f(m().fixedTotal) }}</b></li>
-            <li class="out"><span><i style="background: var(--c-living)"></i>Essentials</span><b>{{ money0f(m().essentialTotal) }}</b></li>
-            <li class="out"><span><i style="background: var(--c-living)"></i>Non-essentials</span><b>{{ money0f(m().nonessentialTotal) }}</b></li>
-            <li class="out"><span><i style="background: var(--c-debt)"></i>Debt payments <a routerLink="/debt">edit</a></span><b>{{ money0f(m().totalMonthlyDebtPayments) }}</b></li>
-            <li class="out"><span><i style="background: var(--c-saving)"></i>Saving</span><b>{{ money0f(m().savingTotal) }}</b></li>
-            <li class="out"><span><i style="background: var(--c-investing)"></i>Investing</span><b>{{ money0f(m().investingCashflow) }}</b></li>
+            <li><span>Coming in</span><b><app-num [value]="m().netIncome" /></b></li>
+            <li class="out"><span><i style="background: var(--c-living)"></i>Fixed bills</span><b><app-num [value]="m().fixedTotal" /></b></li>
+            <li class="out"><span><i style="background: var(--c-living)"></i>Essentials</span><b><app-num [value]="m().essentialTotal" /></b></li>
+            <li class="out"><span><i style="background: var(--c-living)"></i>Non-essentials</span><b><app-num [value]="m().nonessentialTotal" /></b></li>
+            <li class="out"><span><i style="background: var(--c-debt)"></i>Debt payments <a routerLink="/debt">edit</a></span><b><app-num [value]="m().totalMonthlyDebtPayments" /></b></li>
+            <li class="out"><span><i style="background: var(--c-saving)"></i>Saving</span><b><app-num [value]="m().savingTotal" /></b></li>
+            <li class="out"><span><i style="background: var(--c-investing)"></i>Investing</span><b><app-num [value]="m().investingCashflow" /></b></li>
           </ul>
           <div class="spare" [class.neg]="m().remaining < 0">
             <span>{{ m().remaining < 0 ? 'Short by' : 'Spare change' }}</span>
-            <b>{{ money(m().remaining < 0 ? -m().remaining : m().remaining) }}</b>
+            <b><app-num [value]="m().remaining" format="money" [abs]="true" /></b>
             @if (m().remaining > 0) { <small>{{ money0f(m().remaining / 4.33) }} a week, {{ money0f(m().remaining / 30.4) }} a day</small> }
           </div>
           <a class="btn full" routerLink="/overview">See the overview</a>
@@ -131,7 +132,7 @@ import { PfStore } from '../core/pf-store.service';
     .totals li b { font-weight: 500; }
     .totals li.out b::before { content: '−'; color: var(--ink-3); margin-right: 3px; }
     .totals i { width: 8px; height: 8px; border-radius: 50%; }
-    .spare { margin: 14px 0 16px; padding: 14px; border: 1px solid rgba(214, 177, 94, .3); border-radius: 12px; background: var(--accent-wash); display: grid; }
+    .spare { transition: background .3s, border-color .3s; margin: 14px 0 16px; padding: 14px; border: 1px solid rgba(214, 177, 94, .3); border-radius: 12px; background: var(--accent-wash); display: grid; }
     .spare span { color: var(--ink-2); font-size: 13px; }
     .spare b { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--gold-hi); }
     .spare small { color: var(--ink-2); font-size: 13px; }

@@ -11,7 +11,7 @@ import { SupabaseService } from './core/supabase.service';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, AccountPanel, ToastHost],
-  host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'acctOpen.set(false)', '(window:resize)': 'movePill()', '(window:scroll)': 'onScroll()' },
+  host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'acctOpen.set(false)', '(window:resize)': 'movePill()' },
   template: `
     <div class="glint" aria-hidden="true"></div>
     <header class="bar">
@@ -176,20 +176,32 @@ export class App {
 
   constructor() {
     const router = inject(Router);
-    afterNextRender(() => this.movePill());
+    afterNextRender(() => {
+      this.movePill();
+      this.startShimmer();
+    });
     router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => requestAnimationFrame(() => this.movePill()));
   }
 
-  private scrollRaf = 0;
-
-  /** Moves the glint across the coin pattern as the page scrolls: one full sweep every 1,100px. */
-  onScroll() {
-    if (this.scrollRaf) return;
-    this.scrollRaf = requestAnimationFrame(() => {
-      this.scrollRaf = 0;
-      const t = (window.scrollY % 1100) / 1100;
-      document.documentElement.style.setProperty('--glint', t.toFixed(4));
-    });
+  /**
+   * Drives the shimmer: the light drifts slowly on its own, and scrolling pushes it along.
+   * The position eases toward its target each frame, so fast scrolls glide instead of jumping.
+   */
+  private startShimmer() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.documentElement;
+    let x = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(64, now - last);
+      last = now;
+      const drift = (now / 1000) * 14; // px per second
+      const target = drift + window.scrollY * 0.9;
+      x += (target - x) * (1 - Math.exp(-dt / 220));
+      root.style.setProperty('--glint-x', x.toFixed(1));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
 
   /** Slides the highlight under whichever tab is active. */

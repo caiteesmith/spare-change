@@ -56,13 +56,24 @@ import { RouterLink } from '@angular/router';
         <p>It's not a bank-connected app, not a strict budget, and not about perfection. It's about clarity, confidence, and knowing the real numbers behind your choices.</p>
       </div>
 
+      <div class="card" id="your-data">
+        <h2>Your data</h2>
+        <ul class="plain">
+          <li>Your numbers stay in this browser until you log in and press <b>Save</b>.</li>
+          <li>Saved numbers are tied to your login and aren't shared with anyone.</li>
+          <li>SpareChange never connects to a bank and never pulls transactions. Everything is entered by you.</li>
+          <li><b>Clear all numbers</b> on the Budget page resets this browser; anything saved to your account stays until you save again.</li>
+        </ul>
+      </div>
+
       <p class="sig">Built by someone who has lived through these same money stresses and wants to make the path feel a little easier for anyone navigating them now.</p>
       <p class="cta"><a class="btn primary" routerLink="/dashboard">Open the dashboard</a></p>
     </div>
   `,
   styles: `
     .about { max-width: 760px; }
-    .card { margin-bottom: 16px; }
+    .card { margin-bottom: 16px; scroll-margin-top: 90px; }
+    #your-data li { margin: 6px 0; }
     h2 { margin-bottom: 10px; }
     dl { margin: 0 0 12px; }
     dt { font-weight: 600; margin-top: 10px; }
@@ -70,7 +81,7 @@ import { RouterLink } from '@angular/router';
     ul.plain { margin-bottom: 12px; }
     .quotes { list-style: none; padding: 0; margin: 0 0 12px; }
     .quotes li { font-family: var(--font-display); font-style: italic; font-size: 16px; padding: 6px 0 6px 14px; border-left: 3px solid var(--accent); margin: 6px 0; }
-    .sig { text-align: center; color: var(--ink-2); font-size: 14px; margin: 24px 0 14px; }
+    .sig { text-align: center; color: var(--on-bg-2); font-size: 14px; margin: 24px 0 14px; }
     .cta { text-align: center; }
     .cta .btn { text-decoration: none; display: inline-block; }
   `,

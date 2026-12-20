@@ -2,13 +2,15 @@ import { Component, ElementRef, afterNextRender, computed, inject, signal, viewC
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { AccountPanel } from './components/account-panel';
+import { ToastHost } from './components/toast-host';
+import { CoachService } from './core/coach.service';
 import { MortgageStore } from './core/mortgage-store.service';
 import { PfStore } from './core/pf-store.service';
 import { SupabaseService } from './core/supabase.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, AccountPanel],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, AccountPanel, ToastHost],
   host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'acctOpen.set(false)', '(window:resize)': 'movePill()' },
   template: `
     <header class="bar">
@@ -59,12 +61,35 @@ import { SupabaseService } from './core/supabase.service';
     </header>
 
     <main><router-outlet /></main>
+    <app-toast-host />
 
     <footer>
-      <p>
-        Your numbers stay in this browser until you log in and press Save. Nothing here connects to a bank.
-        <a routerLink="/about">About SpareChange</a>
-      </p>
+      <div class="foot">
+        <div class="foot-brand">
+          <a class="brand" routerLink="/"><span class="coin" aria-hidden="true">¢</span><span>SpareChange</span></a>
+          <p>A friendly budget for everyday life, so you always know what you have left.</p>
+        </div>
+        <nav class="foot-links" aria-label="Footer">
+          <div>
+            <h4>Tools</h4>
+            <a routerLink="/overview">Overview</a>
+            <a routerLink="/budget">Budget</a>
+            <a routerLink="/net-worth">Net worth</a>
+            <a routerLink="/debt">Debt</a>
+            <a routerLink="/mortgage">Mortgage payoff</a>
+          </div>
+          <div>
+            <h4>SpareChange</h4>
+            <a routerLink="/about">About</a>
+            <a routerLink="/about" fragment="your-data">Your data</a>
+            <a href="https://github.com/caiteesmith" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </nav>
+      </div>
+      <div class="legal">
+        <span>© {{ year }} SpareChange. Made by Caitee Smith.</span>
+        <span>For planning only; not financial, tax or legal advice.</span>
+      </div>
     </footer>
   `,
   styles: `
@@ -81,11 +106,11 @@ import { SupabaseService } from './core/supabase.service';
       width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
       font: 700 16px var(--font-num); color: #fff; background: linear-gradient(135deg, #ff8a3d, #ff4f8b 55%, #8b5cf6);
     }
-    nav { display: flex; gap: 2px; flex-wrap: wrap; }
-    nav { gap: 4px; position: relative; }
-    nav a { position: relative; z-index: 1; white-space: nowrap; color: var(--on-bg-2); text-decoration: none; padding: 6px 12px; font-size: 14px; font-weight: 500; border-radius: 8px; transition: color .2s; }
-    nav a:hover { color: var(--on-bg); }
-    nav a.on { color: var(--ink); }
+    .bar nav { display: flex; gap: 2px; flex-wrap: wrap; }
+    .bar nav { gap: 4px; position: relative; }
+    .bar nav a { position: relative; z-index: 1; white-space: nowrap; color: var(--on-bg-2); text-decoration: none; padding: 6px 12px; font-size: 14px; font-weight: 500; border-radius: 8px; transition: color .2s; }
+    .bar nav a:hover { color: var(--on-bg); }
+    .bar nav a.on { color: var(--ink); }
     .pill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(70, 30, 110, .14), inset 0 0 0 1px var(--line); opacity: 0; }
     .pill.ready { opacity: 1; transition: transform .45s var(--ease-spring), width .45s var(--ease-spring), opacity .2s; }
     .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
@@ -109,13 +134,21 @@ import { SupabaseService } from './core/supabase.service';
       background: rgba(255, 255, 255, .95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px -16px rgba(80, 30, 120, .35);
     }
     main { flex: 1; padding: 32px clamp(16px, 3.5vw, 44px) 40px; }
-    footer { padding: 16px clamp(16px, 3.5vw, 44px) 22px; color: var(--on-bg-2); font-size: 13px; border-top: 1px solid rgba(255, 255, 255, .12); }
-    footer p { max-width: 1240px; margin: 0 auto; }
-    footer a { margin-left: 6px; color: var(--on-bg); }
+    footer { margin-top: 24px; padding: 40px clamp(16px, 3.5vw, 44px) 24px; color: var(--on-bg-2); font-size: 14px; background: rgba(30, 8, 100, .35); border-top: 1px solid rgba(255, 255, 255, .12); }
+    .foot, .legal { max-width: 1240px; margin: 0 auto; }
+    .foot { display: flex; justify-content: space-between; gap: 32px 48px; flex-wrap: wrap; }
+    .foot-brand { max-width: 320px; }
+    .foot-brand p { margin: 10px 0 0; }
+    .foot-links { display: flex; gap: 56px; }
+    .foot-links div { display: flex; flex-direction: column; gap: 8px; }
+    .foot-links h4 { color: var(--on-bg); font-size: 14px; font-weight: 600; letter-spacing: 0; margin-bottom: 4px; }
+    .foot-links a { color: var(--on-bg-2); text-decoration: none; width: fit-content; transition: color .15s; }
+    .foot-links a:hover { color: var(--on-bg); }
+    .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 13px; color: rgba(255, 255, 255, .6); }
 
     @media (max-width: 860px) {
       .bar { gap: 10px 16px; }
-      nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; margin: 0 -12px; }
+      .bar nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; margin: 0 -12px; }
       .status { display: none; }
     }
   `,
@@ -124,8 +157,10 @@ export class App {
   readonly sb = inject(SupabaseService);
   private readonly pf = inject(PfStore);
   private readonly mtg = inject(MortgageStore);
+  private readonly coach = inject(CoachService); // starts cheering as soon as the app loads
   private readonly host = inject(ElementRef);
   readonly acctOpen = signal(false);
+  readonly year = new Date().getFullYear();
   readonly justSaved = signal(false);
   readonly pill = signal({ x: 0, w: 0 });
   private readonly nav = viewChild<ElementRef<HTMLElement>>('nav');

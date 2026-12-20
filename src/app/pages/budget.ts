@@ -3,13 +3,16 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EditTable } from '../components/edit-table';
 import { Num } from '../components/num';
+import { BudgetProgress } from '../components/budget-progress';
+import { CoinBurst } from '../components/coin-burst';
+import { CoachService } from '../core/coach.service';
 import { money, money0f, num } from '../core/format';
 import { Deductions, Row, TABLE_COLUMNS, TableKey } from '../core/models';
 import { PfStore } from '../core/pf-store.service';
 
 @Component({
   selector: 'app-budget',
-  imports: [EditTable, RouterLink, Num],
+  imports: [EditTable, RouterLink, Num, BudgetProgress, CoinBurst],
   template: `
     <div class="page">
       <header class="page-head">
@@ -21,6 +24,7 @@ import { PfStore } from '../core/pf-store.service';
 
       <div class="layout">
         <div class="main">
+          <app-budget-progress />
           <section class="card" id="income">
             <h2>Income</h2>
             <p class="small muted">Every source of money coming in, including side income.</p>
@@ -103,6 +107,7 @@ import { PfStore } from '../core/pf-store.service';
             <li class="out"><span><i style="background: var(--c-investing)"></i>Investing</span><b><app-num [value]="m().investingCashflow" /></b></li>
           </ul>
           <div class="spare" [class.neg]="m().remaining < 0">
+            <app-coin-burst [trigger]="coach.spareBurst()" />
             <span>{{ m().remaining < 0 ? 'Short by' : 'Spare change' }}</span>
             <b><app-num [value]="m().remaining" format="money" [abs]="true" /></b>
             @if (m().remaining > 0) { <small>{{ money0f(m().remaining / 4.33) }} a week, {{ money0f(m().remaining / 30.4) }} a day</small> }
@@ -116,6 +121,7 @@ import { PfStore } from '../core/pf-store.service';
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
     .main { display: grid; gap: 18px; }
     .main .card + .card { margin-top: 0; }
+    .main section.card { scroll-margin-top: 80px; }
     h2 { margin-bottom: 6px; }
     .tbl-h { font-size: 14px; margin: 20px 0 8px; }
     .tbl-h small { font-size: 13px; color: var(--ink-3); font-weight: 400; margin-left: 6px; }
@@ -132,7 +138,7 @@ import { PfStore } from '../core/pf-store.service';
     .totals li b { font-weight: 500; }
     .totals li.out b::before { content: '−'; color: var(--ink-3); margin-right: 3px; }
     .totals i { width: 8px; height: 8px; border-radius: 50%; }
-    .spare { transition: background .3s, border-color .3s; margin: 14px 0 16px; padding: 14px; border: 1px solid rgba(255, 154, 46, .4); border-radius: 12px; background: var(--accent-wash); display: grid; }
+    .spare { position: relative; transition: background .3s, border-color .3s; margin: 14px 0 16px; padding: 14px; border: 1px solid rgba(255, 154, 46, .4); border-radius: 12px; background: var(--accent-wash); display: grid; }
     .spare span { color: var(--ink-2); font-size: 13px; }
     .spare b { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--gold-hi); }
     .spare small { color: var(--ink-2); font-size: 13px; }
@@ -144,6 +150,7 @@ import { PfStore } from '../core/pf-store.service';
 })
 export class BudgetPage {
   readonly store = inject(PfStore);
+  readonly coach = inject(CoachService);
   readonly m = this.store.metrics;
   readonly s = this.store.state;
   readonly cols = TABLE_COLUMNS;

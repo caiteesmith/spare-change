@@ -30,8 +30,8 @@
               }
             ],
             "styles": [
-              "@fontsource-variable/fraunces/index.css",
-              "@fontsource-variable/public-sans/index.css",
+              "@fontsource/limelight/400.css",
+              "@fontsource-variable/jost/index.css",
               "src/styles.scss"
             ]
           },

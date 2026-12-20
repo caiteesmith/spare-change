@@ -1,9 +1,10 @@
 <div class="page">
-  <header class="page-head">
-    <h1>Mortgage Payoff Calculator</h1>
+  <header class="page-head"><div>
+    <h1>Mortgage</h1>
+    <div class="deco-rule"></div>
     <p>Estimate your payoff date, total interest, and how much faster you can pay down your mortgage with extra payments.
       It doesn't tell you what you <i>should</i> do; it just shows the tradeoffs clearly.</p>
-  </header>
+  </div></header>
 
   <div class="grid">
     <!-- Inputs -->
@@ -143,24 +144,9 @@
         </details>
       }
 
-      <div class="card save">
-        <h3>Save this mortgage scenario</h3>
-        @if (sb.user()) {
-          <div class="save-row">
-            <label class="field">Scenario name
-              <input type="text" [value]="i().scenarioName" (input)="store.set('scenarioName', $any($event.target).value)" />
-            </label>
-            <button class="btn primary" (click)="store.save()" [disabled]="store.saveStatus().kind === 'saving'">
-              {{ store.saveStatus().kind === 'saving' ? 'Saving…' : 'Save to my account' }}
-            </button>
-          </div>
-          @if (store.saveStatus().message; as msg) {
-            <p class="small msg" [class.error]="store.saveStatus().kind === 'error'" role="status">{{ msg }}</p>
-          }
-        } @else {
-          <p class="small muted">Create an account or log in from the sidebar to save this scenario.</p>
-        }
-      </div>
+      @if (!sb.user()) {
+        <p class="small muted login-hint">Log in to save this mortgage with the rest of your numbers.</p>
+      }
     </section>
   </div>
 </div>

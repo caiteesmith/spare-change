@@ -16,6 +16,9 @@ export class PfStore {
   readonly isEmpty = computed(() => isEmptyState(this.metrics()));
   readonly loading = signal(false);
   readonly saveStatus = signal<SaveStatus>({ kind: 'idle' });
+  /** Snapshot of what's in the account (or the starting rows, for guests), to show unsaved changes. */
+  private readonly savedSnap = signal(JSON.stringify(defaultPfState()));
+  readonly dirty = computed(() => JSON.stringify(this.state()) !== this.savedSnap());
 
   private loadedFor: string | null = null;
 
@@ -39,6 +42,7 @@ export class PfStore {
     try {
       const saved = await this.sb.loadState<PfPayload>('pf_state', userId);
       if (saved) this.state.set(payloadToState(saved));
+      this.savedSnap.set(JSON.stringify(this.state()));
     } catch (e) {
       console.error('Could not load saved dashboard', e);
     } finally {
@@ -52,6 +56,7 @@ export class PfStore {
     this.saveStatus.set({ kind: 'saving' });
     try {
       await this.sb.saveState('pf_state', id, stateToPayload(this.state(), this.metrics()));
+      this.savedSnap.set(JSON.stringify(this.state()));
       this.saveStatus.set({ kind: 'saved', message: 'Saved to your account.' });
     } catch (e) {
       this.saveStatus.set({ kind: 'error', message: `Save failed: ${(e as Error).message}` });
@@ -73,5 +78,6 @@ export class PfStore {
   reset() {
     this.state.set(defaultPfState());
     this.saveStatus.set({ kind: 'idle' });
+    if (!this.sb.user()) this.savedSnap.set(JSON.stringify(this.state()));
   }
 }

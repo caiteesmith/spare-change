@@ -77,6 +77,8 @@ export class MortgageStore {
 
   readonly inputs = signal<MortgageInputs>(defaultMortgageInputs());
   readonly saveStatus = signal<SaveStatus>({ kind: 'idle' });
+  private readonly savedSnap = signal(JSON.stringify(defaultMortgageInputs()));
+  readonly dirty = computed(() => JSON.stringify(this.inputs()) !== this.savedSnap());
   private loadedFor: string | null = null;
 
   readonly payment = computed(() => {
@@ -130,6 +132,7 @@ export class MortgageStore {
       } else if (!id && this.loadedFor) {
         this.loadedFor = null;
         this.inputs.set(defaultMortgageInputs());
+        this.savedSnap.set(JSON.stringify(this.inputs()));
         this.saveStatus.set({ kind: 'idle' });
       }
     });
@@ -162,6 +165,7 @@ export class MortgageStore {
         hoa: num(s['hoa']),
         scenarioName: saved.scenario_name || d.scenarioName,
       });
+      this.savedSnap.set(JSON.stringify(this.inputs()));
     } catch (e) {
       console.error('Could not load saved mortgage', e);
     }
@@ -207,7 +211,8 @@ export class MortgageStore {
           housing_without_pmi: ok.housingWithoutPmi,
         },
       });
-      this.saveStatus.set({ kind: 'saved', message: 'Mortgage scenario saved to your account.' });
+      this.savedSnap.set(JSON.stringify(this.inputs()));
+      this.saveStatus.set({ kind: 'saved', message: 'Mortgage saved to your account.' });
     } catch (e) {
       this.saveStatus.set({ kind: 'error', message: `Save failed: ${(e as Error).message}` });
     }

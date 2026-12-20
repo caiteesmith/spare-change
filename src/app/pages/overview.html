@@ -1,0 +1,131 @@
+<div class="page">
+  <header class="page-head">
+    <div>
+      <h1>{{ month() }}</h1>
+      <div class="deco-rule"></div>
+    </div>
+    @if (store.loading()) { <p class="small muted">Loading your saved numbers…</p> }
+  </header>
+
+  <!-- Hero: the jar and the headline figures -->
+  <section class="hero">
+    <div class="card jar-card">
+      <app-change-jar [income]="m().netIncome" [layers]="jarLayers()" />
+      @if (!store.isEmpty()) {
+        <p class="note verdict" [class]="verdict().cls">{{ verdict().text }}</p>
+      }
+    </div>
+
+    @if (store.isEmpty()) {
+      <div class="card start">
+        <h2>Fill your jar</h2>
+        <p class="muted">Spare Change works out what's left after your bills, so you know what you can actually spend. It takes about five minutes.</p>
+        <ol>
+          <li><b>Income.</b> Your real monthly take-home pay.</li>
+          <li><b>Bills and spending.</b> Fixed bills, essentials, and the fun stuff. Last month's statements make this quick.</li>
+          <li><b>Saving and investing.</b> What you actually put away each month.</li>
+          <li><b>Debt and net worth.</b> Optional, but it shows the bigger picture.</li>
+        </ol>
+        <a class="btn primary" routerLink="/budget">Start with your income</a>
+      </div>
+    } @else {
+      <div class="figures">
+        <a class="fig" routerLink="/budget">
+          <span class="lbl">Coming in</span><span class="val">{{ money0f(m().netIncome) }}</span><span class="sub">take-home per month</span>
+        </a>
+        <a class="fig" routerLink="/budget">
+          <span class="lbl">Going out</span><span class="val">{{ money0f(m().totalOutflow) }}</span><span class="sub">bills, spending, saving, debt</span>
+        </a>
+        <a class="fig" routerLink="/budget">
+          <span class="lbl">Safe to spend</span>
+          <span class="val" [class.neg]="m().remaining < 0">{{ money0f(m().remaining / 4.33) }}<small>/week</small></span>
+          <span class="sub">{{ money0f(m().remaining / 30.4) }} a day</span>
+        </a>
+        <a class="fig" routerLink="/budget">
+          <span class="lbl">Emergency minimum</span><span class="val">{{ money0f(m().emergencyMinimumMonthly) }}</span><span class="sub">a month if income stopped</span>
+        </a>
+        <a class="fig" routerLink="/net-worth">
+          <span class="lbl">Net worth</span><span class="val" [class.neg]="m().netWorth < 0">{{ money0f(m().netWorth) }}</span><span class="sub">assets minus what you owe</span>
+        </a>
+        <a class="fig" routerLink="/debt">
+          <span class="lbl">Debt payments</span><span class="val">{{ money0f(m().totalMonthlyDebtPayments) }}</span>
+          <span class="sub">{{ m().debtBurdenPct != null ? pct(m().debtBurdenPct) + ' of take-home' : 'a month' }}</span>
+        </a>
+      </div>
+    }
+  </section>
+
+  @if (!store.isEmpty()) {
+    <!-- Where it goes -->
+    <section class="row three">
+      <div class="card">
+        <div class="head"><h3>Where it goes</h3><a routerLink="/budget">Edit</a></div>
+        <app-donut [segments]="mix()" title="Where your money goes each month" />
+      </div>
+      <div class="card">
+        <div class="head"><h3>Biggest expenses</h3><a routerLink="/budget">Edit</a></div>
+        <app-hbars [items]="topExpenses()" color="var(--c-living)" empty="Add expenses on the Budget page to see your biggest ones." />
+      </div>
+      <div class="card">
+        <div class="head"><h3>Needs, wants, saving</h3></div>
+        @if (m().netIncome > 0) {
+          @for (s of split(); track s.label) {
+            <div class="split-row">
+              <div class="split-top"><span>{{ s.label }} <small class="muted">{{ s.hint }}</small></span><b>{{ pct(s.value) }}</b></div>
+              <div class="track">
+                <span class="fill" [style.width.%]="(s.value ?? 0) > 100 ? 100 : (s.value ?? 0)" [style.background]="s.color"></span>
+                <span class="target" [style.left.%]="s.target" [title]="'Rule of thumb: ' + s.target + '%'"></span>
+              </div>
+            </div>
+          }
+          <p class="small muted rule">The marks show the 50 / 30 / 20 rule of thumb. Unassigned money ({{ pct(m().unallocatedPct) }}) is fine; it's your cushion.</p>
+        } @else {
+          <p class="small muted">Add income to see how your money splits.</p>
+        }
+      </div>
+    </section>
+
+    <!-- Safety net, debt, net worth -->
+    <section class="row three">
+      <div class="card">
+        <div class="head"><h3>Safety net</h3><a routerLink="/budget">Edit</a></div>
+        <p class="small muted">To cover fixed bills, essentials and minimum debt payments with no income:</p>
+        <dl class="ladder">
+          @for (n of [3, 6, 12]; track n) {
+            <div><dt>{{ n }} months</dt><dd>{{ money0f(m().emergencyMinimumMonthly * n) }}</dd></div>
+          }
+        </dl>
+      </div>
+
+      <div class="card">
+        <div class="head"><h3>Debt</h3><a routerLink="/debt">Details</a></div>
+        @if (m().totalDebtBalance <= 0) {
+          <p><b>No consumer debt.</b> <span class="muted">Every dollar that would go to interest can go to you.</span></p>
+        } @else {
+          @if (m().debtHasNonAmortizing) {
+            <p class="note bad small">At least one payment doesn't cover its interest, so that balance will never shrink.</p>
+          } @else if (m().debtOverallPayoffDate) {
+            <p class="big">Debt-free around <b>{{ m().debtOverallPayoffDate }}</b></p>
+          }
+          <ul class="facts">
+            <li><span>Owed</span><b>{{ money0f(m().totalDebtBalance) }}</b></li>
+            @if (m().debtBurdenPct != null) {
+              <li><span>Share of take-home</span><b [class]="burdenCls()">{{ pct(m().debtBurdenPct) }}</b></li>
+            }
+            @if (nextDebt(); as d) { <li><span>First one gone</span><b>{{ d.debt }}, {{ d.payoffDate }}</b></li> }
+            @if (highestApr(); as d) { <li><span>Highest rate</span><b>{{ d.debt }}, {{ d.aprPct.toFixed(1) }}%</b></li> }
+          </ul>
+        }
+      </div>
+
+      <div class="card">
+        <div class="head"><h3>Net worth</h3><a routerLink="/net-worth">Edit</a></div>
+        <p class="big" [class.neg]="m().netWorth < 0">{{ money0f(m().netWorth) }}</p>
+        <div class="worth">
+          <div><span>Assets</span><span class="track"><span class="fill a" [style.width.%]="worth().a"></span></span><b>{{ money0f(m().totalAssets) }}</b></div>
+          <div><span>Owed</span><span class="track"><span class="fill l" [style.width.%]="worth().l"></span></span><b>{{ money0f(m().totalLiabilities) }}</b></div>
+        </div>
+      </div>
+    </section>
+  }
+</div>

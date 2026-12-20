@@ -15,7 +15,6 @@ section > .card:first-of-type { margin-top: 0; }
 .sched th { position: sticky; top: 0; background: var(--paper-2); text-align: right; font-weight: 600; color: var(--ink-2); padding: 7px 10px; white-space: nowrap; }
 .sched td { text-align: right; padding: 5px 10px; border-top: 1px solid var(--rule-2); white-space: nowrap; }
 .sched th:nth-child(-n+2), .sched td:nth-child(-n+2) { text-align: left; }
-.save-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
-.msg { margin: 10px 0 0; }
+.login-hint { margin-top: 12px; }
 @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .two, .save-row { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .two { grid-template-columns: 1fr; } }

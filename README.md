@@ -6,28 +6,28 @@ A friendly, spreadsheet-style budget for everyday life, rebuilt in Angular from 
 
 ## What's inside
 
-**Budget Dashboard**
-- The change jar: an animated jar of your monthly income that fills with living expenses, debt, saving and investing, with what's left on top as gold coins. Coins drop in when your spare change grows, and the jar overflows in red when you're over budget.
-- Monthly cash flow: income, fixed, essential and non-essential expenses, saving and investing, in editable tables that recalculate as you type
-- Optional paycheck breakdown (gross to net) with taxes, employee retirement, benefits, other/SSI, and company match
-- Summary: what's left monthly, biweekly, weekly and daily, a needs/wants/save split, and a plain-language check-in
-- Emergency minimum: fixed bills + essentials + minimum debt payments, at 1, 3, 6 and 12 months
-- Net worth: assets and liabilities
-- Consumer debt: per-debt and overall payoff estimates, alerts when a payment doesn't cover interest, a debt-burden gauge, and avalanche vs. snowball payoff order
+**Overview** is the whole month on one screen:
+- The change jar: an animated jar of your monthly income that fills with living expenses, debt, saving and investing, with what's left on top as gold coins. Coins drop in when your spare change grows; the jar overflows in red when you're over budget.
+- Coming in, going out, safe to spend per week and day, emergency minimum, net worth and debt payments
+- Where the money goes, biggest expenses, and a needs/wants/saving split against the 50/30/20 rule of thumb
+- Safety net (3, 6 and 12 months), debt-free date and payoff highlights, and assets vs. what you owe
 
-**Mortgage Payoff Calculator**
-- Payment from term, or enter a known payment
-- Full amortization schedule, total interest, payoff date
-- Extra monthly and one-time payments, with interest and months saved
-- Taxes, insurance, HOA, PMI, and the estimated PMI drop-off at 80% LTV
+**Budget**: income (with an optional gross-to-net paycheck breakdown), fixed bills, essentials, non-essentials, saving and investing, with running totals alongside.
+
+**Net worth**: what you own and what you owe.
+
+**Debt**: balances, rates and payments; payoff dates per debt, alerts when a payment doesn't cover interest, a debt-burden gauge, and highest-rate vs. smallest-balance payoff order.
+
+**Mortgage**: payment from term or a known payment, full amortization schedule, extra monthly and one-time payments with interest and months saved, taxes, insurance, HOA, PMI and the estimated PMI drop-off at 80% LTV.
+
+When you're logged in, one **Save** button in the header saves everything and shows whether you have unsaved changes.
 
 ## Tech stack
 
 - **Frontend:** Angular 22 (standalone components, signals, zoneless)
 - **Backend:** Supabase Auth + Postgres via `@supabase/supabase-js`; no server of its own
 - **Charts:** hand-built SVG, including the animated change jar; no charting library
-- **Look:** "Treasure chest" palette (gold, ruby, emerald, sapphire, amethyst) with light and dark themes
-- **Fonts:** Fraunces and Public Sans, self-hosted via Fontsource
+- **Look:** green glazed tile, black lacquer and brass, in an art deco style; Limelight and Jost, self-hosted via Fontsource
 - **Tests:** Vitest via the Angular CLI test builder
 
 ## Project layout
@@ -40,11 +40,11 @@ src/app/
     pf-calcs.ts                Dashboard math (port of tools/pf_calcs.py)
     pf-payload.ts              State <-> pf_state JSON (port of tools/pf_state.py)
     mortgage.ts                Amortization math (port of tools/mortgage_payoff.py)
-    pf-store.service.ts        Dashboard state, load/save
+    pf-store.service.ts        Budget state, load/save, unsaved-change tracking
     mortgage-store.service.ts  Mortgage inputs, results, load/save
     supabase.service.ts        Client, auth session, state table reads/writes
-  components/                  Change jar, editable table, metric, charts, summary panel, account panel
-  pages/                       Dashboard, Mortgage, About
+  components/                  Change jar, editable table, metric, charts, account panel
+  pages/                       Overview, Budget, Net worth, Debt, Mortgage, About
 ```
 
 ## Setup
@@ -67,7 +67,7 @@ If you add the Netlify site to Supabase, also add its URL under Authentication >
 
 ## Differences from the Streamlit version
 
-- Tables update live; there are no per-tab Save buttons. Saving to your account is still one explicit **Save my data** click.
+- Tables update live. Saving to your account is one **Save** button in the header, which covers the budget and the mortgage.
 - With the paycheck breakdown off, its deductions are ignored everywhere (the old app zeroed them when you saved with the toggle off).
 - Logging out clears the numbers on screen.
-- New name, a brighter palette, the change jar, light and dark themes, and a layout that works on a phone.
+- New name, the change jar, a one-screen overview with editing split into its own pages, a new look, and a layout that works on a phone.

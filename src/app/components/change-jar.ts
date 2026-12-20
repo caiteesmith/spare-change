@@ -84,6 +84,7 @@ const INNER = BOTTOM - TOP;
           <p class="big">{{ money(remaining()) }}</p>
           <p class="small muted">about <b>{{ money0f(remaining() / 30.4) }}</b>/day · <b>{{ money0f(remaining() / 4.33) }}</b>/week</p>
         }
+        @if (!empty()) {
         <ul>
           @for (l of legend(); track l.label) {
             <li [class.dim]="l.value <= 0">
@@ -92,6 +93,7 @@ const INNER = BOTTOM - TOP;
             </li>
           }
         </ul>
+        }
         @if (income() > 0) { <p class="small muted of">of {{ money0f(income()) }} coming in</p> }
       </div>
     </div>
@@ -99,17 +101,17 @@ const INNER = BOTTOM - TOP;
   styles: `
     .jar-wrap { display: grid; grid-template-columns: minmax(130px, 190px) 1fr; gap: 18px; align-items: center; }
     svg { width: 100%; display: block; overflow: visible; }
-    .glass { fill: var(--paper-2); stroke: var(--ink-3); stroke-width: 3; }
+    .glass { fill: rgba(8, 28, 22, .75); stroke: rgba(239, 230, 204, .55); stroke-width: 3; }
     .glass.over { stroke: var(--bad); }
-    .neck { fill: var(--paper-2); }
+    .neck { fill: rgba(8, 28, 22, .75); }
     .coin { fill: var(--accent-2); stroke: #c98a00; stroke-width: 1.2; }
     .coin-face { fill: var(--accent-2); stroke: #c98a00; stroke-width: 2; }
     .cent { font: 700 12px var(--font-num); fill: #8a5a00; }
-    .lid rect:first-child { fill: var(--c-balance); }
-    .lid-band { fill: rgba(255,255,255,.35); }
+    .lid rect:first-child { fill: var(--brass); stroke: var(--brass-lo); stroke-width: 1.5; }
+    .lid-band { fill: var(--brass-hi); }
     .lid { transform-box: fill-box; transform-origin: 100% 100%; transform: rotate(-14deg); }
     .lid.hop { animation: hop .5s ease-out; }
-    .shine { fill: #fff; opacity: .35; }
+    .shine { fill: #fff; opacity: .18; }
     .wave { animation: slosh 2.6s linear infinite; }
     .drop { opacity: 0; animation: fall .9s cubic-bezier(.5, 0, .75, 0) forwards; }
     .spill { fill: var(--bad); opacity: .85; }
@@ -128,7 +130,7 @@ const INNER = BOTTOM - TOP;
     .side { min-width: 0; }
     .side .eyebrow { margin-bottom: 2px; }
     .over-t { color: var(--bad); }
-    .big { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.15; }
+    .big { font-family: var(--font-display); color: var(--brass-hi); font-size: 38px; font-weight: 400; margin: 0; line-height: 1.15; }
     .big.neg { color: var(--bad); }
     ul { list-style: none; margin: 12px 0 0; padding: 0; font-size: 13px; }
     li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }

@@ -1,93 +1,124 @@
-import { Component, effect, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AccountPanel } from './components/account-panel';
-
-type Theme = 'light' | 'dark';
-
-function initialTheme(): Theme {
-  try {
-    const saved = localStorage.getItem('tfb-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {}
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
+import { MortgageStore } from './core/mortgage-store.service';
+import { PfStore } from './core/pf-store.service';
+import { SupabaseService } from './core/supabase.service';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, AccountPanel],
+  host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'acctOpen.set(false)' },
   template: `
-    <div class="shell">
-      <aside class="side" [class.open]="menuOpen()">
-        <div class="brand">
-          <span class="mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M19.6 11.6a5.6 5.6 0 1 0 0 8.8M16 8.5v15" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <header class="bar">
+      <a class="brand" routerLink="/">
+        <span class="coin" aria-hidden="true">¢</span>
+        <span>Spare Change</span>
+      </a>
+
+      <nav aria-label="Pages">
+        <a routerLink="/overview" routerLinkActive="on">Overview</a>
+        <a routerLink="/budget" routerLinkActive="on">Budget</a>
+        <a routerLink="/net-worth" routerLinkActive="on">Net worth</a>
+        <a routerLink="/debt" routerLinkActive="on">Debt</a>
+        <a routerLink="/mortgage" routerLinkActive="on">Mortgage</a>
+      </nav>
+
+      <div class="right">
+        @if (sb.user()) {
+          <span class="status small" role="status">
+            @switch (status()) {
+              @case ('saving') { Saving… }
+              @case ('error') { <span class="error">Save failed</span> }
+              @case ('dirty') { Unsaved changes }
+              @default { All changes saved }
+            }
           </span>
-          <span class="name">Spare<br />Change</span>
+          <button class="btn primary" (click)="saveAll()" [disabled]="status() === 'saving' || status() === 'saved'">Save</button>
+        }
+        <div class="acct">
+          <button class="btn" (click)="acctOpen.set(!acctOpen())" [attr.aria-expanded]="acctOpen()">
+            {{ sb.user() ? 'Account' : 'Log in' }}
+          </button>
+          @if (acctOpen()) {
+            <div class="pop" role="dialog" aria-label="Account"><app-account-panel /></div>
+          }
         </div>
+      </div>
+    </header>
 
-        <nav aria-label="Pages" (click)="menuOpen.set(false)">
-          <a routerLink="/dashboard" routerLinkActive="on">Budget Dashboard</a>
-          <a routerLink="/mortgage" routerLinkActive="on">Mortgage Payoff Calculator</a>
-          <a routerLink="/about" routerLinkActive="on">About</a>
-        </nav>
+    <main><router-outlet /></main>
 
-        <div class="acct"><app-account-panel /></div>
-
-        <button class="theme" (click)="toggleTheme()" [attr.aria-label]="'Switch to ' + (theme() === 'dark' ? 'light' : 'dark') + ' theme'">
-          {{ theme() === 'dark' ? 'Light theme' : 'Dark theme' }}
-        </button>
-      </aside>
-
-      <header class="topbar">
-        <button class="menu" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Menu">☰</button>
-        <span class="brand-sm">Spare Change</span>
-      </header>
-
-      <main><router-outlet /></main>
-    </div>
+    <footer>
+      <p>
+        Your numbers stay in this browser until you log in and press Save. Nothing here connects to a bank.
+        <a routerLink="/about">About Spare Change</a>
+      </p>
+    </footer>
   `,
   styles: `
-    .shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
-    .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 22px 18px; border-right: 1px solid var(--rule); background: var(--paper-2); display: flex; flex-direction: column; gap: 22px; }
-    .brand { display: flex; gap: 10px; align-items: center; font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1.15; }
-    .mark { width: 38px; height: 38px; border-radius: 11px; background: conic-gradient(from 200deg, var(--c-debt), var(--accent), var(--c-investing), var(--c-living), var(--c-balance), var(--c-debt)); display: grid; place-items: center; flex: none; box-shadow: 0 6px 16px -6px rgba(123, 47, 247, .55); }
-    .mark svg { width: 24px; }
-    .name { font-size: 20px; }
-    nav { display: grid; gap: 2px; }
-    nav a { text-decoration: none; color: var(--ink-2); padding: 8px 10px; border-radius: 9px; font-size: 14px; font-weight: 500; }
-    nav a:hover { background: var(--rule-2); color: var(--ink); }
-    nav a.on { background: var(--accent-wash); color: var(--ink); font-weight: 700; box-shadow: inset 4px 0 0 var(--accent); }
-    .acct { border-top: 1px solid var(--rule); padding-top: 18px; }
-    .theme { margin-top: auto; align-self: start; border: 0; background: none; color: var(--ink-3); font: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; }
-    .theme:hover { color: var(--ink); }
-    .topbar { display: none; }
-    main { min-width: 0; padding: 32px clamp(16px, 3.5vw, 44px) 64px; }
+    .bar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 18px 28px; flex-wrap: wrap;
+      padding: 12px clamp(16px, 3.5vw, 44px);
+      background: linear-gradient(180deg, #05140f, #0a2219);
+      border-bottom: 1px solid var(--brass-lo);
+      box-shadow: 0 1px 0 rgba(236, 208, 126, .12), 0 10px 30px -12px #000;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--brass-hi); font-family: var(--font-display); font-size: 24px; line-height: 1; }
+    .coin {
+      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      font: 600 20px var(--font-num); color: var(--brass-ink);
+      background: radial-gradient(circle at 35% 30%, var(--brass-hi), var(--brass) 55%, var(--brass-lo));
+      box-shadow: inset 0 0 0 2px rgba(29, 21, 5, .35), inset 0 0 0 4px rgba(236, 208, 126, .5);
+    }
+    nav { display: flex; gap: 2px; flex-wrap: wrap; }
+    nav a { white-space: nowrap; color: var(--ink-2); text-decoration: none; padding: 7px 12px; font-size: 16px; border-bottom: 2px solid transparent; }
+    nav a:hover { color: var(--ink); }
+    nav a.on { color: var(--brass-hi); border-bottom-color: var(--brass); }
+    .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .status { color: var(--ink-3); }
+    .acct { position: relative; }
+    .pop {
+      position: absolute; right: 0; top: calc(100% + 8px); width: 300px; padding: 16px;
+      background: var(--panel); border: 1px solid var(--brass-lo); border-radius: 3px; box-shadow: 0 20px 50px -10px #000;
+    }
+    main { padding: 34px clamp(16px, 3.5vw, 44px) 40px; min-height: calc(100vh - 140px); }
+    footer { padding: 18px clamp(16px, 3.5vw, 44px) 28px; color: var(--ink-3); font-size: 14px; border-top: 1px solid var(--rule-2); }
+    footer p { max-width: 1240px; margin: 0 auto; }
+    footer a { margin-left: 6px; }
 
-    @media (max-width: 900px) {
-      .shell { grid-template-columns: 1fr; }
-      .topbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--rule); background: var(--paper-2); position: sticky; top: 0; z-index: 20; }
-      .menu { border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 8px; width: 36px; height: 36px; font-size: 16px; cursor: pointer; }
-      .brand-sm { font-family: var(--font-display); font-weight: 600; }
-      .side { position: fixed; z-index: 30; inset: 0 auto 0 0; width: 280px; transform: translateX(-100%); transition: transform .2s; visibility: hidden; }
-      .side.open { transform: none; visibility: visible; box-shadow: 0 0 40px rgba(0,0,0,.2); }
-      main { padding-top: 20px; }
+    @media (max-width: 860px) {
+      .bar { gap: 10px 16px; }
+      nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; margin: 0 -12px; }
+      .status { display: none; }
     }
   `,
 })
 export class App {
-  readonly theme = signal<Theme>(initialTheme());
-  readonly menuOpen = signal(false);
+  readonly sb = inject(SupabaseService);
+  private readonly pf = inject(PfStore);
+  private readonly mtg = inject(MortgageStore);
+  private readonly host = inject(ElementRef);
+  readonly acctOpen = signal(false);
 
-  constructor() {
-    effect(() => {
-      document.documentElement.dataset['theme'] = this.theme();
-      try {
-        localStorage.setItem('tfb-theme', this.theme());
-      } catch {}
-    });
+  readonly status = computed(() => {
+    const a = this.pf.saveStatus().kind;
+    const b = this.mtg.saveStatus().kind;
+    if (a === 'saving' || b === 'saving') return 'saving';
+    if (this.pf.dirty() || this.mtg.dirty()) return a === 'error' || b === 'error' ? 'error' : 'dirty';
+    return 'saved';
+  });
+
+  async saveAll() {
+    const jobs: Promise<void>[] = [];
+    if (this.pf.dirty()) jobs.push(this.pf.save());
+    if (this.mtg.dirty()) jobs.push(this.mtg.save());
+    await Promise.all(jobs);
   }
 
-  toggleTheme() {
-    this.theme.update((t) => (t === 'dark' ? 'light' : 'dark'));
+  outside(e: MouseEvent) {
+    const acct = (this.host.nativeElement as HTMLElement).querySelector('.acct');
+    if (this.acctOpen() && acct && !acct.contains(e.target as Node)) this.acctOpen.set(false);
   }
 }
